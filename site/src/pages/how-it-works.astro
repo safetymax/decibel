@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import JoinFlow from '../components/diagrams/JoinFlow.astro';
+import Fingerprint from '../components/diagrams/Fingerprint.astro';
+import Identities from '../components/diagrams/Identities.astro';
+import ServerLabel from '../components/diagrams/ServerLabel.astro';
+import Effects from '../components/diagrams/Effects.astro';
+import Ownership from '../components/diagrams/Ownership.astro';
+---
+<Base title="How it works" description="How Decibel keeps your identity yours: joining, fingerprints, identities, server labels and safe profile effects.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Simple ideas, shown in pictures</h1>
+      <p>Decibel has no company in the middle. Here is what that means in practice.</p>
+    </div>
+
+    <section class="section" id="who-holds-what">
+      <h2>Who holds what</h2>
+      <p>Your device keeps your keys. A server keeps what is said inside it. Nobody keeps an account database, because there is none.</p>
+      <Ownership />
+    </section>
+
+    <section class="section" id="joining">
+      <h2>Joining a server</h2>
+      <p>You join with an invite link. The link carries the server's address and its fingerprint, which is like a name tag that can not be faked. Decibel checks the tag before it does anything else.</p>
+      <JoinFlow />
+    </section>
+
+    <section class="section" id="fingerprint">
+      <h2>The fingerprint check</h2>
+      <p>The first time you connect, Decibel remembers the server's fingerprint. Every time after, it checks again. If the fingerprint is different, you get a full stop and a clear warning.</p>
+      <p>The check is part of Decibel itself. It does not depend on a browser or a website.</p>
+      <Fingerprint />
+    </section>
+
+    <section class="section" id="identities">
+      <h2>One person, many identities</h2>
+      <p>Your main account is you, everywhere: friends recognise you on every server. When you want a place kept apart, join it with another account. That server sees only that account's key and can not tell it is you.</p>
+      <p>You switch between accounts with one key press.</p>
+      <Identities />
+    </section>
+
+    <section class="section" id="label">
+      <h2>The server label</h2>
+      <p>Before you join, Decibel shows the server's label. It is made from the server's real settings, not written by hand. The label says plainly that the host can read what is said in their channels.</p>
+      <ServerLabel />
+    </section>
+
+    <section class="section" id="effects">
+      <h2>Profile effects without risk</h2>
+      <p>Your profile can have a banner, a frame and soft effects. An effect is a small data file, not a program. The app checks it, draws it, and rejects anything that would flash.</p>
+      <p>You can reduce motion or turn off other people's effects at any time.</p>
+      <Effects />
+    </section>
+
+    <section class="section" id="private">
+      <h2>Private messages</h2>
+      <p>Chats with friends and group chats are end-to-end encrypted. They are locked on your device and only unlocked on the devices of the people in the chat. Servers that pass them along, and keep them until your friend is online, only ever hold locked mail.</p>
+      <p>You do not even need a shared server: a friend link is enough. Compare a safety number once, and you know nobody sits in between.</p>
+    </section>
+
+    <section class="section">
+      <div class="card" style="max-width:720px">
+        <h3>Ready to try it?</h3>
+        <p>The step-by-step guide takes about ten minutes.</p>
+        <div class="btn-row" style="margin-top:12px"><a class="btn primary" href="/get-started">Get started</a><a class="btn" href="/faq">Read the FAQ</a></div>
+      </div>
+    </section>
+  </div>
+</Base>

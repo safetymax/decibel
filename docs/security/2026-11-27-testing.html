@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decibel safety testing</title>
+<style>
+  :root { --bg:#15131c; --panel:#1d1a26; --line:#2e2a3a; --text:#ece8f4; --text2:#b4adc4; --coral:#ff8f7e; --butter:#f3d67a; --sky:#9db7d5; --green:#8fd1b0; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f2f8; --panel:#fff; --line:#e0dbea; --text:#1d1a26; --text2:#5a5468; --coral:#c4473a; --butter:#9a6c00; --sky:#2f5f94; --green:#2b7a52; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font: 600 28px Georgia, serif; margin: 0 0 6px; }
+  h2 { font: 600 20px Georgia, serif; margin: 36px 0 10px; }
+  p { color: var(--text2); margin: 0 0 10px; }
+  .meta { color: var(--text2); font-size: 13px; }
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+  .sum div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .sum b { display: block; font-size: 24px; }
+  .f { background: var(--panel); border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+  .f.high { border-left-color: var(--coral); } .f.med { border-left-color: var(--butter); } .f.low { border-left-color: var(--sky); } .f.fixed { border-left-color: var(--green); }
+  .f h3 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid currentColor; }
+  .high .tag { color: var(--coral); } .med .tag { color: var(--butter); } .low .tag { color: var(--sky); } .fixed .tag { color: var(--green); }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+  dt { color: var(--text2); } dd { margin: 0; }
+  ul.ok { padding-left: 18px; color: var(--text2); } ul.ok li { margin: 4px 0; } ul.ok b { color: var(--text); }
+  code { font: 13px ui-monospace, monospace; background: color-mix(in srgb, var(--line) 60%, transparent); padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body><main>
+<h1>Decibel safety testing</h1>
+<p class="meta">2026-11-27 evening · desktop 0.13.7, server 0.13.6 · by Claude, for Max · second pass after the security review</p>
+<p>Question: beyond reading the code, what happens when someone actually tries to break things? I wrote tests that attack the server and the app on purpose, ran them, and fixed what they found. All of these tests stay in the code and run again with every change.</p>
+<div class="sum"><div><b>8</b>problems found and fixed</div><div><b>6</b>new kinds of automatic tests</div><div><b>~16 M</b>random inputs thrown at the parsers</div><div><b>0</b>crashes</div></div>
+
+<h2>What the new tests do</h2>
+<ul class="ok">
+<li><b>Write sweep.</b> A normal member calls every one of the server's 135 request types, aimed at the owner's things: messages, every kind of channel, polls, events, wiki pages, roles, invites, webhooks, with voice on. Afterwards the test compares the whole database row by row. Result: nothing that belonged to someone else changed. Only the member's own messages, votes, reports, bookmarks and events were added.</li>
+<li><b>Garbage sweep.</b> The owner (who reaches the most code) sends nonsense to every request type: empty values, negative and huge numbers, wrong types, lists nested 200 deep, long text. Result: no crash, no "server error", and the server keeps answering.</li>
+<li><b>Fuzzing.</b> Automatic random-input tests for everything that comes from outside: profiles, profile effects, pictures (including GIF bombs), message signatures, directory lists, shared ban lists, link codes, webhook posts and account codes. About 16 million inputs, no crash.</li>
+<li><b>App fuzzing.</b> Random message text never turns into anything but safe links. Random profiles, signed so they pass the signature check, never get past the app's checks.</li>
+<li><b>Content policy run.</b> 27 of the normal app tests run under the desktop app's strict content policy, plus a self-test inside the real Linux app.</li>
+<li><b>Hidden channel sweep</b> (from the first review). Nothing from a hidden channel reaches someone who can't see it.</li>
+</ul>
+
+<h2>Found and fixed</h2>
+<div class="f fixed"><h3><span class="tag">fixed</span> Anyone could tie the server up with silent connections</h3>
+<dl><dt>What</dt><dd>Opening thousands of connections that never say hello kept each one alive for 90 seconds, with no limit.</dd>
+<dt>Fix</dt><dd>At most 16 unfinished connections per address and 512 in total. A connection must say hello within 15 seconds. Test: TestPendingHandshakesCapped.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> One account could open unlimited connections</h3>
+<dl><dt>Fix</dt><dd>At most 10 per account: a new one closes the oldest, and that window says why instead of reconnecting. DM deliveries from other servers are capped at 256 at once.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> Voice could be used to flood everyone</h3>
+<dl><dt>What</dt><dd>The voice relay copied whatever a sender pushed to every listener. A modified app could send far more "audio" than any voice needs and fill everyone's connection.</dd>
+<dt>Fix</dt><dd>Per sender: audio up to 640 kbit/s (more than the best Opus voice), screen video up to twice the server's share limit. Anything above that is dropped. Real voice and screen share tests still pass.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> The app trusted the types inside other people's profiles</h3>
+<dl><dt>What</dt><dd>The server checks profiles, but a dishonest server could pass one on unchecked. A profile color like <code>url(https://tracker/…)</code> would have become a tracking picture behind avatars in the browser version. A name that isn't text could break the screen.</dd>
+<dt>Fix</dt><dd>The app checks types and formats itself: colors must be #rrggbb, pictures must be file ids, text must be text. Found by the new app fuzz test.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> Server addresses inside the app could point somewhere else</h3>
+<dl><dt>What</dt><dd>The app's internal server address could carry hidden characters (an encoded "/" or "@") that send a request to another host.</dd>
+<dt>Fix</dt><dd>Only host:port characters are accepted. Rust test added.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> Find communities broke under the new content policy</h3>
+<dl><dt>Fix</dt><dd>Directory lists now load through the app's Rust side: https only, 2 MB at most. Found by the content policy test run before you would have hit it.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> A late DM edit could overwrite a newer one</h3>
+<dl><dt>Fix</dt><dd>An edit now only applies if it is newer than what is shown.</dd></dl></div>
+<div class="f fixed"><h3><span class="tag">fixed</span> Music bot: YouTube refusals</h3>
+<dl><dt>Fix</dt><dd>With your OK, the bot downloads deno, a JavaScript runtime YouTube now expects, and gives it to yt-dlp. The download is checked against deno's published checksum.</dd></dl></div>
+
+<h2>Checked and fine</h2>
+<ul class="ok">
+<li><b>Copying someone's public key</b> gets you nothing. Every connection must sign a fresh challenge with the private key, profiles are signed, and messages are now signed too.</li>
+<li><b>DM encryption.</b> Messages only open with sessions from devices on the friend's signed device list. Each message is also signed by the friend's account. Replays and duplicates are dropped. The safety number covers both account keys.</li>
+<li><b>The server's trust check</b> (fingerprint pinning). Existing tests cover a wrong key, a changed key, and a certificate signed by another key.</li>
+<li><b>Size limits.</b> Every place the server reads a request body has a size limit. Oversized frames close only that one connection.</li>
+<li><b>Voice and screen permissions.</b> Joining, speaking on stage, sharing and moderating are all permission-checked (existing tests).</li>
+</ul>
+
+<h2>Still open</h2>
+<ul class="ok">
+<li><b>Release signing keys</b> (needs you): give them a passphrase and delete the unencrypted backup.</li>
+<li><b>Windows-only parts</b> (installer, overlay window) aren't covered by automatic tests. They're only checked when you use the Windows app.</li>
+<li>Preview pictures still carry the session token in their address, and the browser version has no optional passphrase for accounts (both low).</li>
+<li>Bots don't sign their messages yet, so they never get the new warnings.</li>
+</ul>
+</main></body></html>

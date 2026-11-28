@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+const ORDER = ['Basics', 'Privacy and safety', 'Accounts and keys', 'Hosting', 'Moving from Discord', 'Bots and apps', 'Compared with others'];
+const groups = [...new Set(entries.map((e) => e.data.group))].sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+<Base title="FAQ" description="Answers about privacy, keys, backups, hosts and how Decibel compares to Discord, TeamSpeak and Matrix.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Questions, answered plainly</h1>
+      <p>If something here is not built yet, we say so.</p>
+    </div>
+    {groups.map((g) => (
+      <section class="section" style="padding-top:28px">
+        <h2>{g}</h2>
+        {rendered.filter((r) => r.e.data.group === g).map(({ e, Content }) => (
+          <details class="faq" id={e.id === '15' ? 'ai' : undefined}>
+            <summary>{e.data.question}</summary>
+            <div class="prose"><Content /></div>
+          </details>
+        ))}
+      </section>
+    ))}
+  </div>
+</Base>

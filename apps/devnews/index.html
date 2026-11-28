@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dev News</title>
+<link rel="stylesheet" href="style.css" />
+<script src="decibel-app.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero" aria-live="polite">
+    <div id="moth" class="hero-moth" aria-hidden="true"></div>
+    <div class="eyebrow">Latest version</div>
+    <div class="vrow"><h1 id="ver">…</h1><span id="date" class="faint"></span></div>
+    <div id="vtitle" class="vtitle"></div>
+    <div id="notes" class="notes"></div>
+    <div class="row"><button id="gh" class="btn ghost" hidden>Open on GitHub</button><span id="fetched" class="faint small"></span></div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="bugs" aria-selected="true">Bug reports <span class="cnt" id="n-bugs"></span></button>
+    <button role="tab" data-tab="wishes">Wishlist <span class="cnt" id="n-wishes"></span></button>
+    <button role="tab" data-tab="changelog">Changelog</button>
+    <button role="tab" data-tab="issues">GitHub issues <span class="cnt" id="n-issues"></span></button>
+  </nav>
+
+  <section data-panel="bugs">
+    <form class="card form" data-coll="bugs">
+      <h2>Report a bug</h2>
+      <p class="faint small">What happened, and what did you expect? The developers read every report.</p>
+      <input name="title" maxlength="120" placeholder="Short summary, e.g. 'Voice cuts out after 10 minutes'" required />
+      <textarea name="text" rows="4" maxlength="3000" placeholder="Steps, what you saw, what you expected"></textarea>
+      <div class="two">
+        <input name="version" maxlength="20" placeholder="Version (e.g. 0.5.0)" />
+        <select name="where"><option value="">Where?</option><option>Windows app</option><option>Linux app</option><option>Browser</option><option>Server</option></select>
+      </div>
+      <div class="row"><button class="btn" type="submit">Send report</button><span class="msg faint small"></span></div>
+    </form>
+    <ul class="items" id="list-bugs"></ul>
+  </section>
+
+  <section data-panel="wishes" hidden>
+    <form class="card form" data-coll="wishes">
+      <h2>Wish for a feature</h2>
+      <p class="faint small">What would make Decibel better for your group?</p>
+      <input name="title" maxlength="120" placeholder="Short summary, e.g. 'Soundboard in voice'" required />
+      <textarea name="text" rows="4" maxlength="3000" placeholder="How would you use it?"></textarea>
+      <div class="row"><button class="btn" type="submit">Add wish</button><span class="msg faint small"></span></div>
+    </form>
+    <ul class="items" id="list-wishes"></ul>
+  </section>
+
+  <section data-panel="changelog" hidden><ul class="releases" id="releases"></ul></section>
+  <section data-panel="issues" hidden><ul class="items" id="issues"></ul></section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+[package]
+name = "decibel-rpc-core"
+version = "0.1.0"
+edition = "2021"
+description = "A Discord-compatible local Rich Presence server: games report what you're playing to Decibel."
+
+[dependencies]
+tokio = { version = "1", features = ["rt", "net", "io-util", "sync", "macros", "time"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }

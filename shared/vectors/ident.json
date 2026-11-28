@@ -1,0 +1,31 @@
+{
+  "keys": [
+    {
+      "seed": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+      "pub": "03a107bff3ce10be1d70dd18e74bc09967e4d6309ba50d5f1ddc8664125531b8",
+      "fingerprint": "56475AA75463474C0285DF5DBF2BCAB7",
+      "formatted": "5647-5AA7-5463-474C-0285-DF5D-BF2B-CAB7",
+      "token": "db1-aoqqpp7tzyil4hlq3umoos6atft6jvrqtosq2xy53sdgiesvgg4a"
+    },
+    {
+      "seed": "25262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f4041424344",
+      "pub": "f12ccf276e4fdacc02ce4f011a77262d057359e7ed0a4f4c9aa41d008c0c932f",
+      "fingerprint": "D98538EF8985FE413EB3500479E5AD09",
+      "formatted": "D985-38EF-8985-FE41-3EB3-5004-79E5-AD09",
+      "token": "db1-6ewm6j3oj7nmyawoj4aru5zgfucxgwph5ufe6te2uqoqbdamsmxq"
+    },
+    {
+      "seed": "4a4b4c4d4e4f505152535455565758595a5b5c5d5e5f60616263646566676869",
+      "pub": "8cd555d1ec03e59a465f3e14d1d2f7f82f9aa61f73445885213f4dd0c68e9c51",
+      "fingerprint": "6C546D6A56129A5CB5E321FCA436770F",
+      "formatted": "6C54-6D6A-5612-9A5C-B5E3-21FC-A436-770F",
+      "token": "db1-rtkvlupmapszurs7hyknduxx7axzvjq7oncfrbjbh5g5bruotriq"
+    }
+  ],
+  "persona": {
+    "master_seed": "6465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f80818283",
+    "server_fp": "56475AA75463474C0285DF5DBF2BCAB7",
+    "persona_seed": "96d0d6aa37c7c7027bbc207c1b97a117e0ce862b2236b2c91793c18a2610fecb",
+    "persona_pub": "d3f916728f78feed1ef107087a15f0e1b34797c51fe180105e50f576d0c3938e"
+  }
+}

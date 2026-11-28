@@ -1,0 +1,9 @@
+{
+  "id": "sketch",
+  "name": "Sketch & guess",
+  "description": "A drawing party game: one draws a secret word, everyone else guesses. Best in a voice room.",
+  "entry": "index.html",
+  "contexts": ["voice", "channel"],
+  "live": true,
+  "state": { "max_bytes": 16384 }
+}

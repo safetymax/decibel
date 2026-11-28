@@ -1,0 +1,17 @@
+{
+  "v": 1,
+  "name": "Friday \"Club\" \u003c\u0026\u003e Ü",
+  "about": "Games, voice\nand more",
+  "tags": [
+    "games",
+    "de"
+  ],
+  "lang": "de",
+  "members": 40,
+  "online": 5,
+  "link": "decibel://friday.example:7700/?fp=139E3940E64B5491722088D9A0D74162\u0026i=pub1",
+  "fingerprint": "139E3940E64B5491722088D9A0D74162",
+  "at": 1795780000000,
+  "key": "O2onvM62pC1io6jQKm8Nc2UyFXcd4kOmOsBIoYtZ2ik=",
+  "sig": "pvbYnj8jwWeqGbZ+Q1TGC6Fv3M2OW+s1X6z0vLjsCb4bRkQifx3QzQ5OVRzW+y5lgg22d7MaxTX0zwibvjwTBA=="
+}

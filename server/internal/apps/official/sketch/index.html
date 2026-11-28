@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sketch &amp; guess</title>
+<link rel="stylesheet" href="style.css" />
+<script src="decibel-app.js"></script>
+<script src="words.js"></script>
+</head>
+<body>
+<header class="top">
+  <span id="round" class="round"></span>
+  <span id="hint" class="hint" aria-live="polite"></span>
+  <span id="timer" class="timer"></span>
+</header>
+<div class="main">
+  <div class="left">
+    <div id="stagebox" class="stagebox">
+      <div id="stage" class="stage">
+        <canvas id="pic" width="800" height="600"></canvas>
+        <div id="overlay" class="overlay"></div>
+      </div>
+    </div>
+    <div id="tools" class="tools" hidden>
+      <span id="colors" class="colors"></span>
+      <button class="size on" data-w="4" aria-label="Thin"><i style="width:4px;height:4px"></i></button>
+      <button class="size" data-w="12" aria-label="Thick"><i style="width:10px;height:10px"></i></button>
+      <span class="grow"></span>
+      <button id="wipe" class="txt">Clear drawing</button>
+    </div>
+    <form id="guessform" class="guess" hidden autocomplete="off">
+      <input id="guess" maxlength="40" placeholder="Type your guess" aria-label="Your guess" />
+      <button class="btn" type="submit">Guess</button>
+    </form>
+  </div>
+  <aside class="side">
+    <ol id="players" class="players" aria-label="Players"></ol>
+    <ul id="feed" class="feed" aria-live="polite" aria-label="Guesses"></ul>
+  </aside>
+</div>
+<p id="old" class="msg" hidden>This needs a newer Decibel to work. Updating Decibel adds it.</p>
+<script src="app.js"></script>
+</body>
+</html>

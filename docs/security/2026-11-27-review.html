@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decibel security review</title>
+<style>
+  :root { --bg:#15131c; --panel:#1d1a26; --line:#2e2a3a; --text:#ece8f4; --text2:#b4adc4; --coral:#ff8f7e; --butter:#f3d67a; --sky:#9db7d5; --green:#8fd1b0; }
+  @media (prefers-color-scheme: light) { :root { --bg:#f4f2f8; --panel:#fff; --line:#e0dbea; --text:#1d1a26; --text2:#5a5468; --coral:#c4473a; --butter:#9a6c00; --sky:#2f5f94; --green:#2b7a52; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.55 system-ui, sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+  h1 { font: 600 28px Georgia, serif; margin: 0 0 6px; }
+  h2 { font: 600 20px Georgia, serif; margin: 36px 0 10px; }
+  p { color: var(--text2); margin: 0 0 10px; }
+  .meta { color: var(--text2); font-size: 13px; }
+  .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+  .sum div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .sum b { display: block; font-size: 24px; }
+  .f { background: var(--panel); border: 1px solid var(--line); border-left-width: 4px; border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+  .f.high { border-left-color: var(--coral); } .f.med { border-left-color: var(--butter); } .f.low { border-left-color: var(--sky); } .f.fixed { border-left-color: var(--green); }
+  .f h3 { margin: 0 0 6px; font-size: 16px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; border: 1px solid currentColor; }
+  .high .tag { color: var(--coral); } .med .tag { color: var(--butter); } .low .tag { color: var(--sky); } .fixed .tag { color: var(--green); }
+  dl { display: grid; grid-template-columns: 110px 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: 14px; }
+  dt { color: var(--text2); } dd { margin: 0; }
+  ul.ok { padding-left: 18px; color: var(--text2); } ul.ok li { margin: 4px 0; } ul.ok b { color: var(--text); }
+  code { font: 13px ui-monospace, monospace; background: color-mix(in srgb, var(--line) 60%, transparent); padding: 1px 5px; border-radius: 4px; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dt { margin-top: 6px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Decibel security review</h1>
+<p class="meta">2026-11-27 · desktop 0.13.4, server 0.13.3 · by Claude, for Max</p>
+<p>Question: how could a <b>server</b> (its host), a <b>member</b>, or an <b>outsider</b> abuse Decibel to steal data, steal accounts, make people download or run things without knowing, or knock servers over? Method: reading the code at every place where outside data comes in, plus two new automated checks. The first calls all 133 server request types as a member who can't see a channel. The second is an accessibility and keyboard sweep from earlier today.</p>
+<div class="sum">
+  <div><b>3</b>high</div><div><b>7</b>medium</div><div><b>5</b>low</div><div><b>1</b>fixed during the review</div><div><b>13</b>areas checked and fine</div>
+</div>
+
+<h2>Fixed during the review</h2>
+<div class="f fixed"><h3><span class="tag">fixed</span> A tiny GIF could crash the server ("GIF bomb")</h3>
+<dl><dt>Who</dt><dd>Any member (profile picture, emoji, banner), or anyone who can load <code>/f/&lt;hash&gt;?still=1</code> of a chat GIF.</dd>
+<dt>What</dt><dd>A few-byte GIF can claim a 65535×65535 canvas. The flash check and the still frame decoded it fully, which allocates gigabytes, so the server runs out of memory.</dd>
+<dt>Fix (done)</dt><dd>The server reads the GIF's size first and refuses anything over 4096×4096 or with too many large frames (still frames are then served as-is). Test <code>TestGIFBombRefused</code>. Commit "security: refuse GIF bombs". Ships with the next server release; already in the code.</dd></dl></div>
+
+<h2>High</h2>
+<div class="f high"><h3><span class="tag">high</span> Release signing keys sit unencrypted on the release machine and its backup</h3>
+<dl><dt>Who</dt><dd>Anyone who gets a copy of <code>~/.decibel-signing/</code> (stolen laptop, malware, a compromised backup machine).</dd>
+<dt>What</dt><dd>These keys sign desktop updates and server self-updates, and every app and server installs anything they sign automatically. Today the desktop key has an empty password. A leak means malware on every Decibel install.</dd>
+<dt>Fix</dt><dd>1) Give both keys a passphrase, kept in the GNOME keyring; the release scripts read it with <code>secret-tool</code>. 2) Delete the plain backup; keep an encrypted offline copy (USB stick or paper). 3) Later: have the apps trust two keys, so a lost key can be replaced without stranding users. <b>Needs you</b> for the passphrase and the offline copy.</dd>
+<dt>Effort</dt><dd>~1 hour, mostly yours.</dd></dl></div>
+
+<div class="f high"><h3><span class="tag">high</span> The desktop app has no Content Security Policy</h3>
+<dl><dt>Who</dt><dd>A malicious server or member, but only if they ever find a way to inject HTML into the app.</dd>
+<dt>What</dt><dd>I found no such injection: messages never render raw HTML and profiles are strictly checked. But <code>tauri.conf.json</code> has <code>"csp": null</code>, so if one ever slips in, outside scripts could load and ask the app for the vault, meaning <b>every account key</b>. That one setting is the difference between "a display bug" and "all accounts stolen".</dd>
+<dt>Fix</dt><dd>Set a strict CSP: scripts only from the app itself, connections only to the app's own channels (IPC, <code>dbnet://</code>), frames only for youtube-nocookie and the local relay, pictures from <code>dbnet:</code>/<code>data:</code>/<code>blob:</code>. Then test every e2e in the app build. Later and bigger: keep account seeds inside Rust (sign there), so the webview never holds them.</dd>
+<dt>Effort</dt><dd>Half a day with testing. I can do it next.</dd></dl></div>
+
+<div class="f high"><h3><span class="tag">high</span> No warning before downloading programs</h3>
+<dl><dt>Who</dt><dd>Any member (or a linked server) posting a file.</dd>
+<dt>What</dt><dd><code>setup.exe</code>, <code>.bat</code>, <code>.scr</code>, <code>.lnk</code>, <code>.AppImage</code>, <code>.docm</code> and similar download with one click like a picture, the classic "free game mod" trap. Decibel never runs them itself, but nothing says "this is a program".</dd>
+<dt>Fix</dt><dd>1) Mark program and script types in the message ("Program file: only open it if you trust Alice"), and ask once before saving. 2) On Windows, tag saved files as "from the internet" (Mark of the Web) so SmartScreen checks them when opened. 3) Never open downloaded files automatically (already true; keep it).</dd>
+<dt>Effort</dt><dd>2–3 hours.</dd></dl></div>
+
+<h2>Medium</h2>
+<div class="f med"><h3><span class="tag">medium</span> A malicious host can drop the app sandbox's network ban</h3>
+<dl><dt>Who</dt><dd>A host serving its own app channels.</dd>
+<dt>What</dt><dd>App pages run sealed (no access to your account), and an honest server forbids them any network access through a header. A malicious server can leave that header out, so its app could load trackers from third parties. Those third parties would then see viewers' addresses; the host sees them anyway.</dd>
+<dt>Fix</dt><dd>Enforce it in the client: the desktop app adds the strict header itself when it serves <code>/apps/</code> pages, and the browser client sets the iframe's <code>csp</code> attribute.</dd>
+<dt>Effort</dt><dd>1–2 hours.</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> Hosts can change what people wrote</h3>
+<dl><dt>Who</dt><dd>A server's host (by design: messages in channels aren't signed).</dd>
+<dt>What</dt><dd>Members can't tell a real message from one the host forged "from" them, or quietly edited. The label says hosts can read; it doesn't say they can write as you.</dd>
+<dt>Fix</dt><dd>Sign each message with the writer's key (profiles already work this way). Clients show a small warning on messages whose signature doesn't check out. Short term: add "can change or fake messages" to the label line, so people know.</dd>
+<dt>Effort</dt><dd>Label line: minutes. Signing: 1–2 days (server, client, imports, bots, webhooks, links).</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> Pretending to be someone (same name and picture)</h3>
+<dl><dt>Who</dt><dd>Any member.</dd>
+<dt>What</dt><dd>Someone can copy a moderator's or friend's name and picture and ask for things in DMs or chat.</dd>
+<dt>Fix</dt><dd>When two members share a name, show a short hint ("2 people are called Max") and the account code in the card; friends get a "your friend" mark (key-based); an optional server setting refuses names equal to staff names.</dd>
+<dt>Effort</dt><dd>2–3 hours.</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> yt-dlp download only checked against its own release</h3>
+<dl><dt>Who</dt><dd>Whoever could take over the yt-dlp GitHub releases (supply chain).</dd>
+<dt>What</dt><dd>Servers with the music bot download yt-dlp and run it. The checksum file comes from the same release, so it catches broken downloads but not a malicious release.</dd>
+<dt>Fix</dt><dd>Also check yt-dlp's GPG signature on the checksum file against their published key, pinned in Decibel; refuse when it doesn't match.</dd>
+<dt>Effort</dt><dd>1–2 hours.</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> A followed ban list could lock people out</h3>
+<dl><dt>Who</dt><dd>A followed server, or someone who took it over.</dd>
+<dt>What</dt><dd>In "Keep them out" mode, a list that suddenly names many accounts stops all of them from joining. The default ("Tell moderators"), opt-in following and fingerprint pinning already limit this.</dd>
+<dt>Fix</dt><dd>Pause a list that grows by more than ~50 entries in a day and ask the owner (owner notice); log which list refused a join.</dd>
+<dt>Effort</dt><dd>1 hour.</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> A linked server can flood a channel</h3>
+<dl><dt>Who</dt><dd>The other server of a linked channel.</dd>
+<dt>What</dt><dd>Linked messages have no rate limit (files do count against an upload budget), so a hostile partner can spam.</dd>
+<dt>Fix</dt><dd>Limit each link to about 60 messages a minute, and add "Mute this link" next to Unlink.</dd>
+<dt>Effort</dt><dd>1 hour.</dd></dl></div>
+
+<div class="f med"><h3><span class="tag">medium</span> "Official support" phishing</h3>
+<dl><dt>Who</dt><dd>Anyone running a server, or a member in DMs.</dd>
+<dt>What</dt><dd>Someone claims to be "Decibel Support" and asks for a backup file and its passphrase, which is everything needed to take an account.</dd>
+<dt>Fix</dt><dd>Say it where it matters: next to backup export ("Decibel never asks for this. There are no official servers."), on the Safety page, and on the join screen when a server's name contains "Decibel", "official" or "support".</dd>
+<dt>Effort</dt><dd>1 hour.</dd></dl></div>
+
+<h2>Low</h2>
+<div class="f low"><h3><span class="tag">low</span> Browser-based local client: accounts are only as safe as the browser profile</h3>
+<dl><dt>What</dt><dd>The <code>decibel client</code> page encrypts the vault with a key scripts can't export, but anyone who copies that browser profile gets the accounts.</dd><dt>Fix</dt><dd>An optional passphrase lock for the vault there; recommend the desktop app (OS keychain).</dd></dl></div>
+<div class="f low"><h3><span class="tag">low</span> Session token in link-preview picture addresses</h3>
+<dl><dt>What</dt><dd>Preview pictures carry <code>?t=&lt;session&gt;</code>, which can end up in logs.</dd><dt>Fix</dt><dd>Short-lived signed picture addresses instead of the session token.</dd></dl></div>
+<div class="f low"><h3><span class="tag">low</span> Admin panel's local listener doesn't check the Host header</h3>
+<dl><dt>What</dt><dd>DNS-rebinding attacks are already stopped (the cookie is bound to 127.0.0.1, and changes need a special header), but a Host check is a cheap second wall.</dd><dt>Fix</dt><dd>Refuse requests to the local listener whose Host isn't 127.0.0.1 or localhost.</dd></dl></div>
+<div class="f low"><h3><span class="tag">low</span> Directory entries are self-described</h3>
+<dl><dt>What</dt><dd>The signature proves a server agreed to be listed, not that its name or member count is honest.</dd><dt>Fix</dt><dd>One line in Find communities: "Names and numbers are what each server says about itself."</dd></dl></div>
+<div class="f low"><h3><span class="tag">low</span> File addresses aren't checked for shape in the client</h3>
+<dl><dt>What</dt><dd><code>fileUrl()</code> doesn't check that a hash is 64 hex characters. It only ever points at the same server, so nothing leaks, but it's tidier to check.</dd><dt>Fix</dt><dd>Accept only 64-hex hashes.</dd></dl></div>
+
+<h2>Checked and fine</h2>
+<ul class="ok">
+  <li><b>Hidden channels don't leak.</b> New test <code>TestHiddenChannelSweep</code> calls all 133 server request types as a member without access, aimed at a hidden channel's messages, threads, pins, polls and search. No secret text comes back or is pushed.</li>
+  <li><b>No HTML injection paths found.</b> Messages render as a parsed tree (no raw HTML); links open only http(s)/mailto, checked again in Rust; raw HTML is used only for built-in moth drawings with whitelisted inputs.</li>
+  <li><b>Profiles can't track you.</b> Colors must be <code>#rrggbb</code>, fonts and moths come from fixed lists, and pictures only load from your own server.</li>
+  <li><b>Uploaded files can't run in the app.</b> They're served with <code>nosniff</code> and a sandbox policy, and anything not on a short safe list is a download. Path tricks are tested.</li>
+  <li><b>Link previews can't reach private networks</b> (checked when connecting, so DNS tricks and redirects fail too).</li>
+  <li><b>Admin panel sign-in:</b> one-time 144-bit codes valid for 10 minutes, SameSite=Strict cookie, and a custom header on every change (blocks CSRF).</li>
+  <li><b>App channels</b> run in a sandboxed frame without same-origin rights, and the app's internal commands aren't available to remote pages.</li>
+  <li><b>Desktop account storage</b> is encrypted with a key in the OS keychain; backups use a passphrase-derived AES-GCM key.</li>
+  <li><b>DMs</b> are end-to-end encrypted, and the device lists are signed by the account key, so a server can't add a fake device.</li>
+  <li><b>Server to server</b> (linked channels, directories, ban lists): signed data, fingerprint-pinned TLS, single-use link codes, per-link secrets. Tests cover a wrong fingerprint, a changed key and a wrong secret.</li>
+  <li><b>Music bot</b> only takes YouTube or Spotify song links (strict prefix check), and arguments go after <code>--</code>, so nothing can be injected into yt-dlp.</li>
+  <li><b>Joining</b> needs proof-of-work and an invite, with rate limits and a raid lock.</li>
+  <li><b>Updates</b> (desktop and server) are signature-checked before installing. The risk is the key itself; see the first high finding.</li>
+</ul>
+
+<h2>Not covered yet</h2>
+<p>Next pass, if you want it: the Rust fingerprint check's edge cases, the DM crypto details (vodozemac use, safety numbers), Windows-only parts (installer, overlay window), resource limits on websocket frames and huge messages, the full "who may edit what" permission matrix beyond visibility, and voice server abuse (fake audio, flooding).</p>
+
+<h2>Suggested order</h2>
+<p>1) Signing keys (needs you) · 2) desktop CSP · 3) program-file warning · 4) app CSP enforced by the client · 5) phishing lines and the label line · 6) link rate limit and ban list pause · 7) yt-dlp signature · 8) message signing (bigger) · then the low ones.</p>
+</main>
+</body>
+</html>

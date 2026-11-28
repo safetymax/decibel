@@ -1,0 +1,31 @@
+{
+  "server_fp": "56475AA75463474C0285DF5DBF2BCAB7",
+  "seed": "2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a",
+  "pub": "GX9rI-FshTLGq8g4-s1ep4m-DHaykgM0A5v6iz02jWE",
+  "cases": [
+    {
+      "name": "valid",
+      "doc": "{\"accent\":\"#ff8800\",\"bio\":\"hi <b>there</b>\",\"effect\":{\"duration_ms\":4000,\"layers\":[{\"color\":\"#ffd27f\",\"kind\":\"frame\",\"style\":\"glow\",\"target\":\"avatar\",\"width\":3}],\"loop\":true,\"trigger\":\"always\",\"v\":1},\"name\":\"Max \u00e9\u00e8 \ud83d\udd25\",\"server_fp\":\"56475AA75463474C0285DF5DBF2BCAB7\",\"status\":\"playing\",\"updated_at\":1763800000000,\"v\":1}",
+      "sig": "2BqFryF6xrN7yo6rtuynZUlZWFjD1_1G0_fVRKVqrKph_HweGLfWnsHmi0K6RlaOnfx5xFIZRJcYbSmrBv4wBA",
+      "error": null
+    },
+    {
+      "name": "rejects profile for other server",
+      "doc": "{\"accent\":\"#ff8800\",\"bio\":\"hi <b>there</b>\",\"effect\":{\"duration_ms\":4000,\"layers\":[{\"color\":\"#ffd27f\",\"kind\":\"frame\",\"style\":\"glow\",\"target\":\"avatar\",\"width\":3}],\"loop\":true,\"trigger\":\"always\",\"v\":1},\"name\":\"Max \u00e9\u00e8 \ud83d\udd25\",\"server_fp\":\"00000000000000000000000000000000\",\"status\":\"playing\",\"updated_at\":1763800000000,\"v\":1}",
+      "sig": "LldJT2-TdMI4S_Hepla190WFVaD9CL_OBGmnSZUglET6TUtmzb0PrCPt_EBixtF5fDiUIonhp8I0w-IE-WXNAQ",
+      "error": "wrong_server"
+    },
+    {
+      "name": "tampered",
+      "doc": "{\"accent\":\"#ff8800\",\"bio\":\"hi <b>there</b>\",\"effect\":{\"duration_ms\":4000,\"layers\":[{\"color\":\"#ffd27f\",\"kind\":\"frame\",\"style\":\"glow\",\"target\":\"avatar\",\"width\":3}],\"loop\":true,\"trigger\":\"always\",\"v\":1},\"name\":\"Max \u00e9\u00e8 \ud83d\udd25\",\"server_fp\":\"56475AA75463474C0285DF5DBF2BCAB7\",\"status\":\"hacking\",\"updated_at\":1763800000000,\"v\":1}",
+      "sig": "2BqFryF6xrN7yo6rtuynZUlZWFjD1_1G0_fVRKVqrKph_HweGLfWnsHmi0K6RlaOnfx5xFIZRJcYbSmrBv4wBA",
+      "error": "bad_sig"
+    },
+    {
+      "name": "no context",
+      "doc": "{\"accent\":\"#ff8800\",\"bio\":\"hi <b>there</b>\",\"effect\":{\"duration_ms\":4000,\"layers\":[{\"color\":\"#ffd27f\",\"kind\":\"frame\",\"style\":\"glow\",\"target\":\"avatar\",\"width\":3}],\"loop\":true,\"trigger\":\"always\",\"v\":1},\"name\":\"Max \u00e9\u00e8 \ud83d\udd25\",\"server_fp\":\"56475AA75463474C0285DF5DBF2BCAB7\",\"status\":\"playing\",\"updated_at\":1763800000000,\"v\":1}",
+      "sig": "t5fSe9CBogHZsr2VgP4kmyFjvycguSIeHwvmNUQQ9JEAADrTIZTKxHZezAME3dbIfWrcbk-aSuxFNUjP1IMODg",
+      "error": "bad_sig"
+    }
+  ]
+}

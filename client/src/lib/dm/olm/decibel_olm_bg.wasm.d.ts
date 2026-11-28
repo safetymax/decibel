@@ -1,0 +1,35 @@
+/* tslint:disable */
+/* eslint-disable */
+export const memory: WebAssembly.Memory;
+export const __wbg_device_free: (a: number, b: number) => void;
+export const __wbg_inbound_free: (a: number, b: number) => void;
+export const __wbg_olmsession_free: (a: number, b: number) => void;
+export const device_curve25519: (a: number, b: number) => void;
+export const device_ed25519: (a: number, b: number) => void;
+export const device_inbound: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const device_mark_published: (a: number) => void;
+export const device_new: () => number;
+export const device_new_fallback_key: (a: number, b: number) => void;
+export const device_new_one_time_keys: (a: number, b: number, c: number) => void;
+export const device_outbound: (a: number, b: number, c: number, d: number, e: number, f: number) => void;
+export const device_pickle: (a: number, b: number, c: number, d: number) => void;
+export const device_restore: (a: number, b: number, c: number, d: number, e: number) => void;
+export const device_sign: (a: number, b: number, c: number, d: number) => void;
+export const inbound_plaintext: (a: number, b: number) => void;
+export const inbound_session: (a: number, b: number) => void;
+export const olmsession_decrypt: (a: number, b: number, c: number, d: number, e: number) => void;
+export const olmsession_encrypt: (a: number, b: number, c: number, d: number) => void;
+export const olmsession_id: (a: number, b: number) => void;
+export const olmsession_matches: (a: number, b: number, c: number, d: number, e: number) => number;
+export const olmsession_pickle: (a: number, b: number, c: number, d: number) => void;
+export const olmsession_restore: (a: number, b: number, c: number, d: number, e: number) => void;
+export const verify_ed25519: (a: number, b: number, c: number, d: number, e: number, f: number) => number;
+export const __wbindgen_export: (a: number) => void;
+export const __wbindgen_export2: () => number;
+export const __wbindgen_externrefs: WebAssembly.Table;
+export const __wbindgen_add_to_stack_pointer: (a: number) => number;
+export const __wbindgen_export3: (a: number, b: number, c: number) => void;
+export const __wbindgen_export4: (a: number, b: number) => number;
+export const __wbindgen_export5: (a: number, b: number, c: number, d: number) => number;
+export const __wbindgen_export6: (a: number) => void;
+export const __wbindgen_start: () => void;

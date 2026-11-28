@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Decibel Server</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="admin.css">
+<script src="admin.js" defer></script>
+</head>
+<body>
+<div id="signin" class="signin" hidden>
+  <div class="card signin-card">
+    <img src="mark.svg" alt="" class="mark-lg">
+    <h1>Decibel Server</h1>
+    <p id="signin-msg" class="muted">Signing you in…</p>
+    <div id="signin-help" hidden>
+      <p>To manage this server, open its admin panel with a sign-in link:</p>
+      <ol>
+        <li><b>In the Decibel app:</b> open the server's menu (the server name at the top left) and choose <b>Admin panel</b>.</li>
+        <li><b>On the computer the server runs on:</b> use the <b>Decibel Server</b> shortcut, or run <code>decibel admin-link --open</code>.</li>
+      </ol>
+      <p class="faint">Links work once and only for a few minutes, so nobody can reuse an old one.</p>
+    </div>
+  </div>
+</div>
+
+<div id="app" class="app" hidden>
+  <aside class="side">
+    <div class="brand"><img src="mark.svg" alt=""><div><b id="srv-name">Decibel Server</b><small class="faint">Admin panel</small></div></div>
+    <nav id="nav" aria-label="Pages">
+      <h2 class="navh">Your server</h2>
+      <a href="#overview" data-page="overview"><svg viewBox="0 0 24 24"><path d="M3 12 12 4l9 8M5 10v10h14V10"/></svg>Overview</a>
+      <a href="#health" data-page="health"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Health</a>
+      <a href="#storage" data-page="storage"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Storage</a>
+      <a href="#backups" data-page="backups"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 17v3h16v-3"/></svg>Backups</a>
+      <a href="#updates" data-page="updates"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8M21 3v5h-5"/></svg>Updates</a>
+      <a href="#logs" data-page="logs"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Logs</a>
+      <h2 class="navh">People</h2>
+      <a href="#invites" data-page="invites"><svg viewBox="0 0 24 24"><path d="M15 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM4 20a8 8 0 0 1 16 0M19 4v6M16 7h6"/></svg>Invites</a>
+      <a href="#banlists" data-page="banlists"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Ban lists</a>
+      <h2 class="navh">Getting in</h2>
+      <a href="#reach" data-page="reach"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/></svg>Reachability</a>
+      <a href="#directories" data-page="directories"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/><circle cx="19" cy="19" r="2"/></svg>Directories</a>
+      <h2 class="navh">Extras</h2>
+      <a href="#music" data-page="music"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Bots</a>
+      <a href="#discord" data-page="discord"><svg viewBox="0 0 24 24"><path d="M4 12h12M12 6l6 6-6 6M20 4v16"/></svg>From Discord</a>
+      <div class="navgap"></div>
+      <a href="#settings" data-page="settings"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a>
+    </nav>
+    <div class="side-foot">
+      <button id="theme" class="link" type="button">Light mode</button>
+      <button id="logout" class="link" type="button">Sign out</button>
+    </div>
+  </aside>
+  <main id="main" class="main" tabindex="-1"></main>
+</div>
+</body>
+</html>

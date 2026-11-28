@@ -1,0 +1,24 @@
+<figure class="fig" data-steps role="group" aria-label="A normal connection compared with an identity changed warning">
+  <div class="pair">
+    <div style="--n:1" data-step>
+      <h5>The normal case</h5>
+      <div class="mock">
+        <h4><span class="dot"></span>Connected</h4>
+        <p class="mock-sub">Friday Club answered with the fingerprint you saved.</p>
+        <div class="field mono"><small>Server fingerprint</small>7F3A 91C2 05DE B8A4</div>
+        <p class="hint">Same as last time. You do not have to do anything.</p>
+      </div>
+    </div>
+    <div style="--n:2" data-step>
+      <h5>If something is wrong</h5>
+      <div class="mock danger">
+        <h4><span class="dot bad"></span>This server's identity changed</h4>
+        <p class="mock-sub">Someone may be pretending to be this server. Decibel stopped before sending anything.</p>
+        <div class="field mono"><small>You saved</small>7F3A 91C2 05DE B8A4</div>
+        <div class="field mono bad"><small>It answered with</small>E4D1 6B20 9A77 31CF</div>
+        <div class="chips"><span class="chip primary">Leave</span><span class="chip">I have a new invite</span></div>
+      </div>
+    </div>
+  </div>
+  <figcaption>The check happens inside Decibel itself, so it works the same on every device. A changed fingerprint always stops you. It never gets clicked away by accident.</figcaption>
+</figure>

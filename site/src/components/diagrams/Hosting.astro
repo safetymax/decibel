@@ -1,0 +1,20 @@
+---
+const paths = [
+  { name: 'Router port', status: 'Most homes', built: true, route: ['Friend', 'Router', 'Your server'], text: 'The server asks your router to open its port. Friends join with the app, which checks the fingerprint.' },
+  { name: 'Tailscale', status: 'Available', built: true, route: ['Friend', 'Tailnet', 'Your server'], text: 'Everyone joins the same private network. For homes the internet can not reach directly.' },
+  { name: 'Rented server', status: 'Available', built: true, route: ['Friend', 'Your VPS'], text: 'A small rented machine with a public address. The Linux installer sets it up in one line.' },
+  { name: 'Tunnel', status: 'Text only', built: false, route: ['Friend', 'Tunnel', 'Your server'], text: 'For example Cloudflare Tunnel. Chat and files work behind any router. Voice still needs one of the others.' },
+];
+---
+<figure class="fig" data-steps role="group" aria-label="Four ways people can reach a server you host">
+  <div class="paths">
+    {paths.map((p, i) => (
+      <div class={`path ${p.built ? '' : 'planned'}`} style={`--n:${i + 1}`} data-step>
+        <h3>{p.name} <span class={`tag ${p.built ? 'built' : 'planned'}`}>{p.status}</span></h3>
+        <div class="route">{p.route.map((r, j) => (<>{j > 0 && <u>to</u>}<i>{r}</i></>))}</div>
+        <p>{p.text}</p>
+      </div>
+    ))}
+  </div>
+  <figcaption>Pick one that fits you. Decibel never needs a company-run server in the middle.</figcaption>
+</figure>

@@ -1,0 +1,9 @@
+{
+  "id": "watch",
+  "name": "Watch Together",
+  "description": "Paste YouTube links and watch them in sync with everyone here: one shared queue, play, pause and skip for all.",
+  "entry": "index.html",
+  "contexts": ["channel", "voice"],
+  "embeds": ["youtube"],
+  "state": { "max_bytes": 16384 }
+}

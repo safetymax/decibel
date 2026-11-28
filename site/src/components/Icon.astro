@@ -1,0 +1,21 @@
+---
+// One stroke style (2px, round). Paths are 24x24.
+const P: Record<string, string> = {
+  download: 'M12 4v11m0 0l-4-4m4 4l4-4M5 19h14',
+  key: 'M14 10a4 4 0 1 0-3.9 4L21 14v3h-3v-2h-2.5l-1.5-1.5M7 10h.01',
+  shield: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z',
+  server: 'M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 20c0-4 3-6 7-6s7 2 7 6',
+  users: 'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 19c0-3 3-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M18 14c2 .4 3 2 3 4',
+  check: 'M5 12.5l4.5 4.5L19 7.5',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2',
+  lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',
+  swap: 'M7 8h12m0 0l-3-3m3 3l-3 3M17 16H5m0 0l3-3m-3 3l3 3',
+  palette: 'M12 4a8 8 0 1 0 0 16c1.5 0 2-1 1.5-2s0-2 1.5-2h2a3 3 0 0 0 3-3c0-5-4-9-8-9zM8 11h.01M11 8h.01M15 9h.01',
+  chat: 'M5 5h14v10H10l-4 4v-4H5z',
+  mic: 'M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4M9 21h6',
+  book: 'M5 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H5zM19 5h-6',
+};
+const { name, size = 22 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d={P[name]} /></svg>

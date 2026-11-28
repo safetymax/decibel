@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import { OPERATOR as O } from '../data/legal';
+---
+<Base title="Impressum" description="Impressum (legal notice) for decibelchat.de.">
+  <div class="wrap legal">
+    <div class="page-head">
+      <h1>Impressum</h1>
+      <p class="muted">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
+    </div>
+    <h2>Anbieter</h2>
+    <p>{O.name}<br />{O.street}<br />{O.city}<br />{O.country}</p>
+    <h2>Kontakt</h2>
+    <p>E-Mail: <a href={`mailto:${O.email}`}>{O.email}</a></p>
+    <h2>Was diese Seite ist</h2>
+    <p>decibelchat.de ist die Projektseite der freien Software Decibel. Decibel wird ohne Gewinnabsicht entwickelt und kostenlos unter der GNU Affero General Public License 3.0 bereitgestellt. Es gibt keinen zentralen Dienst: Server werden von ihren jeweiligen Betreibern selbst betrieben und moderiert. Für Inhalte auf diesen Servern ist der jeweilige Betreiber verantwortlich, nicht der Anbieter dieser Seite.</p>
+    <h2>Haftung für Links</h2>
+    <p>Diese Seite verlinkt auf externe Seiten, etwa GitHub für Downloads. Für deren Inhalte sind die jeweiligen Anbieter verantwortlich. Wenn uns ein rechtswidriger Inhalt auf einer verlinkten Seite bekannt wird, entfernen wir den Link.</p>
+    <h2>Streitbeilegung</h2>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+  </div>
+</Base>

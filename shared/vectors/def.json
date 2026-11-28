@@ -1,0 +1,787 @@
+{
+  "note": "Expected results for validateDEF. error = expected error code, or null for valid. Flash rule: reject if any 1000 ms window has more than 2 luminance transitions of >= 0.1 (at most 1 flash per second).",
+  "cases": [
+    {
+      "name": "valid minimal",
+      "error": null,
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#3a1c71ff",
+                "at": 0
+              },
+              {
+                "color": "#d76d77ff",
+                "at": 1000
+              }
+            ],
+            "angle": 135
+          }
+        ]
+      }
+    },
+    {
+      "name": "valid all kinds",
+      "error": null,
+      "def": {
+        "v": 1,
+        "duration_ms": 6000,
+        "loop": true,
+        "trigger": "hover",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#000000ff",
+                "at": 0
+              },
+              {
+                "color": "#222244ff",
+                "at": 1000
+              }
+            ],
+            "angle": 90
+          },
+          {
+            "kind": "image",
+            "asset": "b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9",
+            "x": 0,
+            "y": 0,
+            "w": 1000,
+            "h": 1000,
+            "opacity": 500
+          },
+          {
+            "kind": "particles",
+            "shape": "spark",
+            "color": "#ffd27f",
+            "rate": 12,
+            "max": 40,
+            "life_ms": 1800,
+            "speed": 300,
+            "gravity": -200,
+            "area": "card"
+          },
+          {
+            "kind": "frame",
+            "target": "avatar",
+            "color": "#ffd27f",
+            "width": 3,
+            "style": "glow"
+          },
+          {
+            "kind": "name",
+            "colors": [
+              "#ffd27f",
+              "#ff7fbf"
+            ],
+            "glow": 400,
+            "easing": "ease",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 500,
+                "x": 40
+              },
+              {
+                "at": 1000,
+                "x": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "slow 1.5s pulse ok",
+      "error": null,
+      "def": {
+        "v": 1,
+        "duration_ms": 1500,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "opacity": 0
+              },
+              {
+                "at": 500,
+                "opacity": 1000
+              },
+              {
+                "at": 1000,
+                "opacity": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "slow hue spin ok",
+      "error": null,
+      "def": {
+        "v": 1,
+        "duration_ms": 20000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ff0000",
+            "width": 2,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "hue": 0
+              },
+              {
+                "at": 1000,
+                "hue": 360
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "2 Hz white blink",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 500,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 12,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "opacity": 0
+              },
+              {
+                "at": 500,
+                "opacity": 1000
+              },
+              {
+                "at": 1000,
+                "opacity": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fast multi-key strobe",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 1000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#ffffffff",
+                "at": 0
+              },
+              {
+                "color": "#ffffffff",
+                "at": 1000
+              }
+            ],
+            "angle": 0,
+            "keys": [
+              {
+                "at": 0,
+                "opacity": 0
+              },
+              {
+                "at": 90,
+                "opacity": 1000
+              },
+              {
+                "at": 180,
+                "opacity": 0
+              },
+              {
+                "at": 270,
+                "opacity": 1000
+              },
+              {
+                "at": 360,
+                "opacity": 0
+              },
+              {
+                "at": 450,
+                "opacity": 1000
+              },
+              {
+                "at": 540,
+                "opacity": 0
+              },
+              {
+                "at": 630,
+                "opacity": 1000
+              },
+              {
+                "at": 720,
+                "opacity": 0
+              },
+              {
+                "at": 810,
+                "opacity": 1000
+              },
+              {
+                "at": 900,
+                "opacity": 0
+              },
+              {
+                "at": 1000,
+                "opacity": 1000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fast hue spin on saturated red",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 400,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "name",
+            "colors": [
+              "#ff0000"
+            ],
+            "glow": 0,
+            "keys": [
+              {
+                "at": 0,
+                "hue": 0
+              },
+              {
+                "at": 1000,
+                "hue": 360
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "loop jump counts",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 400,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 4,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "opacity": 0
+              },
+              {
+                "at": 1000,
+                "opacity": 1000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "9 layers",
+      "error": "def_layers",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 1,
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "no layers",
+      "error": "def_layers",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": []
+      }
+    },
+    {
+      "name": "4 keyed layers",
+      "error": "def_keys",
+      "def": {
+        "v": 1,
+        "duration_ms": 8000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#808080",
+            "width": 1,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 1000,
+                "x": 10
+              }
+            ]
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#808080",
+            "width": 1,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 1000,
+                "x": 10
+              }
+            ]
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#808080",
+            "width": 1,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 1000,
+                "x": 10
+              }
+            ]
+          },
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#808080",
+            "width": 1,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 1000,
+                "x": 10
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "particle rate 41",
+      "error": "def_field",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "particles",
+            "shape": "dot",
+            "color": "#ffffff",
+            "rate": 41,
+            "max": 10,
+            "life_ms": 1000,
+            "speed": 100,
+            "gravity": 0,
+            "area": "avatar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bad color string",
+      "error": "def_color",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "red; background:url(x)",
+            "width": 2,
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown kind",
+      "error": "def_kind",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "script",
+            "src": "x"
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown field",
+      "error": "def_field",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2,
+            "style": "solid",
+            "css": "x"
+          }
+        ]
+      }
+    },
+    {
+      "name": "duration 300",
+      "error": "def_duration",
+      "def": {
+        "v": 1,
+        "duration_ms": 300,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2,
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "float number",
+      "error": "def_field",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2.5,
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "version 2",
+      "error": "def_version",
+      "def": {
+        "v": 2,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2,
+            "style": "solid"
+          }
+        ]
+      }
+    },
+    {
+      "name": "keys out of order",
+      "error": "def_keys",
+      "def": {
+        "v": 1,
+        "duration_ms": 4000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "frame",
+            "target": "card",
+            "color": "#ffffff",
+            "width": 2,
+            "style": "solid",
+            "keys": [
+              {
+                "at": 600,
+                "x": 1
+              },
+              {
+                "at": 200,
+                "x": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "sliding bright layer strobe",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 400,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#ffffffff",
+                "at": 0
+              },
+              {
+                "color": "#ffffffff",
+                "at": 1000
+              }
+            ],
+            "angle": 0,
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 500,
+                "x": 1000
+              },
+              {
+                "at": 1000,
+                "x": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "scale pop strobe",
+      "error": "def_flash",
+      "def": {
+        "v": 1,
+        "duration_ms": 400,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#ffffffff",
+                "at": 0
+              },
+              {
+                "color": "#ffffffff",
+                "at": 1000
+              }
+            ],
+            "angle": 0,
+            "keys": [
+              {
+                "at": 0,
+                "scale": 1000
+              },
+              {
+                "at": 500,
+                "scale": 0
+              },
+              {
+                "at": 1000,
+                "scale": 1000
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "slow small slide ok",
+      "error": null,
+      "def": {
+        "v": 1,
+        "duration_ms": 8000,
+        "loop": true,
+        "trigger": "always",
+        "layers": [
+          {
+            "kind": "gradient",
+            "stops": [
+              {
+                "color": "#ffffffff",
+                "at": 0
+              },
+              {
+                "color": "#ffffffff",
+                "at": 1000
+              }
+            ],
+            "angle": 0,
+            "easing": "ease",
+            "keys": [
+              {
+                "at": 0,
+                "x": 0
+              },
+              {
+                "at": 500,
+                "x": 200
+              },
+              {
+                "at": 1000,
+                "x": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

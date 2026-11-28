@@ -1,0 +1,14 @@
+{
+  "id": "devnews",
+  "name": "Dev News",
+  "description": "Latest Decibel release, changelogs and open issues, plus bug reports and wishes for the developers.",
+  "entry": "index.html",
+  "feeds": {
+    "releases": { "url": "https://api.github.com/repos/safetymax/decibel-releases/releases?per_page=15", "every_min": 10 },
+    "issues": { "url": "https://api.github.com/repos/safetymax/decibel-releases/issues?state=open&per_page=30", "every_min": 10 }
+  },
+  "collections": {
+    "bugs": { "fields": ["title", "text", "version", "where"], "max_chars": 3000, "per_day": 25 },
+    "wishes": { "fields": ["title", "text"], "max_chars": 3000, "per_day": 25 }
+  }
+}

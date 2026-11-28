@@ -1,0 +1,49 @@
+---
+import Icon from '../Icon.astro';
+const { kind } = Astro.props;
+---
+{kind === 'account' && (
+  <div class="mock" role="img" aria-label="Illustration: the Create your account screen with a name field and a Create account button">
+    <h4>Create your account</h4>
+    <p class="mock-sub">Your account is a key stored on this device. No email, no phone number.</p>
+    <div class="field"><small>What should we call this account?</small>Main</div>
+    <p class="hint">Only you see this label. Each server gets its own display name later.</p>
+    <div class="chips"><span class="chip primary">Create account</span><span class="chip">I have a backup file</span></div>
+  </div>
+)}
+{kind === 'backup' && (
+  <div class="mock" role="img" aria-label="Illustration: the backup screen with a passphrase field and a Save backup button">
+    <h4>Back up your accounts</h4>
+    <p class="mock-sub">If this device breaks, the backup file brings your accounts back.</p>
+    <div class="field"><small>Passphrase for the file</small>••••••••••••</div>
+    <div class="chips"><span class="chip primary">Save backup file</span></div>
+    <p class="hint">Keep the file and the passphrase in two safe places.</p>
+  </div>
+)}
+{kind === 'join' && (
+  <div class="mock" role="img" aria-label="Illustration: the Join a server screen with an invite link and the server fingerprint to compare">
+    <h4>Join a server</h4>
+    <div class="field mono"><small>Invite link</small>decibel://club.example:7700/?fp=7F3A91C2…</div>
+    <div class="field mono hot"><small>Server fingerprint: compare with your host</small>7F3A 91C2 05DE B8A4</div>
+    <p class="hint">Ask the host to read theirs out. If it matches, go on.</p>
+    <div class="field"><small>Join as</small>Main <span class="muted">(your main identity)</span></div>
+    <div class="chips"><span class="chip primary">Join</span></div>
+  </div>
+)}
+{kind === 'profile' && (
+  <div class="mock" role="img" aria-label="Illustration: the profile editor with a picture, a name and an effect choice">
+    <div class="person"><div class="avatar"></div><div><b>Fern</b><span class="muted">Shown on Friday Club</span></div></div>
+    <div class="field"><small>Display name</small>Fern</div>
+    <div class="field"><small>About me</small>Reads too much. Plays on Fridays.</div>
+    <div class="chips"><span class="chip primary">Calm glow</span><span class="chip">Soft frame</span><span class="chip">No effect</span></div>
+  </div>
+)}
+{kind === 'switch' && (
+  <div class="mock" role="img" aria-label="Illustration: the account switcher listing Main and Quiet, with a keyboard shortcut">
+    <h4>Switch account</h4>
+    <p class="mock-sub">Press <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>A</kbd> any time.</p>
+    <div class="field"><span class="dot you"></span><b>Main</b> &nbsp;<span class="muted">in use</span></div>
+    <div class="field"><span class="dot" style="background:var(--db-text-3)"></span><b>Quiet</b> &nbsp;<span class="muted">2 servers</span></div>
+    <div class="chips"><span class="chip">New account</span></div>
+  </div>
+)}

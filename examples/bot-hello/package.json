@@ -1,0 +1,11 @@
+{
+  "name": "decibel-bot-hello",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The smallest useful Decibel bot: answers !hello and shows a button. See https://decibelchat.de/developers/bots/",
+  "type": "module",
+  "main": "bot.mjs",
+  "scripts": { "start": "node bot.mjs" },
+  "dependencies": { "ws": "^8.18.0" },
+  "license": "MIT"
+}

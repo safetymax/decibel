@@ -1,0 +1,12 @@
+[Unit]
+Description=Decibel server
+After=network-online.target tailscaled.service
+
+[Service]
+WorkingDirectory=%h/decibel-server
+ExecStart=%h/decibel-server/decibel --config %h/decibel-server/decibel.toml
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

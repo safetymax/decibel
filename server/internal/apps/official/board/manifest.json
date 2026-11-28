@@ -1,0 +1,9 @@
+{
+  "id": "board",
+  "name": "Board",
+  "description": "A shared whiteboard: draw and stick notes together, everyone sees it live.",
+  "entry": "index.html",
+  "contexts": ["channel", "voice"],
+  "live": true,
+  "log": { "max_entries": 20000 }
+}

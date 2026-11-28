@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Watch Together</title>
+<link rel="stylesheet" href="style.css" />
+<script src="decibel-app.js"></script>
+</head>
+<body>
+<main>
+  <form id="add" class="add" autocomplete="off">
+    <input id="link" type="text" placeholder="Paste a YouTube link" aria-label="YouTube link" />
+    <button class="btn" type="submit" id="addbtn">Add</button>
+  </form>
+  <p id="msg" class="msg" role="status" hidden></p>
+
+  <section id="now" class="now" hidden aria-label="Now playing">
+    <div class="nowtext">
+      <div class="eyebrow">Now playing</div>
+      <div id="ntitle" class="ntitle"></div>
+      <div id="nmeta" class="faint small"></div>
+    </div>
+    <div class="controls">
+      <button class="icon" id="back" title="Back 10 seconds" aria-label="Back 10 seconds"><svg viewBox="0 0 24 24"><path d="M11 7 6 12l5 5M18 7l-5 5 5 5"/></svg></button>
+      <button class="icon big" id="pp" title="Play" aria-label="Play"><svg viewBox="0 0 24 24" id="ppicon"><path d="M8 5v14l11-7z"/></svg></button>
+      <button class="icon" id="fwd" title="Forward 10 seconds" aria-label="Forward 10 seconds"><svg viewBox="0 0 24 24"><path d="m13 7 5 5-5 5M6 7l5 5-5 5"/></svg></button>
+      <button class="icon" id="next" title="Next in the queue" aria-label="Next in the queue"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+    </div>
+    <div class="bar">
+      <span id="tnow" class="time">0:00</span>
+      <div id="track" class="track" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0"><div id="fill" class="fill"></div></div>
+      <span id="tdur" class="time">0:00</span>
+    </div>
+  </section>
+
+  <section class="queue" aria-label="Queue">
+    <div class="qhead"><h2>Up next</h2><span id="qcount" class="faint small"></span></div>
+    <ol id="queue" class="items"></ol>
+    <div id="empty" class="empty">Paste a YouTube link above to start. Everyone here sees the same video at the same moment.</div>
+  </section>
+  <p id="old" class="msg" hidden>This needs a newer Decibel to work. Updating Decibel adds it.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

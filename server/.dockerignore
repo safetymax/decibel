@@ -1,0 +1,5 @@
+decibel
+decibel.exe
+*.db
+data/
+e2e/

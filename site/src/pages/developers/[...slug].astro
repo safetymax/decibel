@@ -1,0 +1,68 @@
+---
+// Developer docs: one Markdown file per page in src/content/dev (index.md = /developers/).
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const pages = (await getCollection('dev')).sort((a, b) => a.data.order - b.data.order);
+  return pages.map((page) => ({ params: { slug: page.id === 'index' ? undefined : page.id }, props: { page, pages } }));
+}
+const { page, pages } = Astro.props;
+const { Content, headings } = await render(page);
+const href = (id: string) => (id === 'index' ? '/developers/' : `/developers/${id}/`);
+const i = pages.findIndex((p) => p.id === page.id);
+const next = pages[i + 1];
+---
+<Base title={page.data.title} description={page.data.summary}>
+  <div class="wrap">
+    <div class="dev-layout">
+      <nav class="dev-nav" aria-label="Developer docs">
+        <p class="dev-kicker">Developers</p>
+        <ol>
+          {pages.map((p) => (
+            <li><a href={href(p.id)} aria-current={p.id === page.id ? 'page' : undefined}>{p.data.nav}</a></li>
+          ))}
+        </ol>
+        {headings.filter((h) => h.depth === 2).length > 2 && (
+          <>
+            <p class="dev-kicker">On this page</p>
+            <ol class="dev-sub">
+              {headings.filter((h) => h.depth === 2).map((h) => (<li><a href={`#${h.slug}`}>{h.text}</a></li>))}
+            </ol>
+          </>
+        )}
+      </nav>
+      <article class="dev-main">
+        <div class="page-head">
+          <h1>{page.data.title}</h1>
+          <p>{page.data.summary}</p>
+        </div>
+        <div class="prose dev-prose"><Content /></div>
+        {next && <p class="dev-next"><a href={href(next.id)}>Next: {next.data.title}</a></p>}
+      </article>
+    </div>
+  </div>
+</Base>
+<style is:global>
+  .dev-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 24px; }
+  @media (min-width: 900px) { .dev-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 48px; } }
+  .dev-nav { align-self: start; font-size: .95rem; }
+  @media (min-width: 900px) { .dev-nav { position: sticky; top: 16px; } }
+  .dev-kicker { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--db-text-3); }
+  .dev-nav ol { margin: 0 0 18px; padding: 0; list-style: none; border-left: 1px solid var(--db-border); }
+  .dev-nav a { display: block; padding: 5px 14px; color: var(--db-text-2); text-decoration: none; }
+  .dev-nav a:hover { color: var(--db-text); background: var(--db-hover); }
+  .dev-nav a[aria-current='page'] { color: var(--db-text); border-left: 2px solid var(--db-accent); margin-left: -1px; font-weight: 600; }
+  .dev-sub a { font-size: .875rem; padding: 3px 14px; }
+  @media (max-width: 899px) { .dev-nav ol { display: flex; flex-wrap: wrap; gap: 6px; border: 0; } .dev-nav a { border: 1px solid var(--db-border); border-radius: var(--db-radius); } .dev-sub { display: none !important; } .dev-nav .dev-kicker:nth-of-type(2) { display: none; } .dev-nav a[aria-current='page'] { border: 1px solid var(--db-accent); margin-left: 0; } }
+  .dev-main { min-width: 0; }
+  .dev-main .page-head { padding-top: 0; }
+  .dev-prose table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: .925rem; display: block; overflow-x: auto; }
+  .dev-prose th, .dev-prose td { text-align: left; vertical-align: top; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--db-border); }
+  .dev-prose th { font-weight: 600; color: var(--db-text-2); }
+  .dev-prose pre { padding: 14px 16px; border-radius: var(--db-radius); overflow-x: auto; font-size: .85rem; line-height: 1.5; border: 1px solid var(--db-border); }
+  .dev-prose code { font-family: 'JetBrains Mono Variable', ui-monospace, monospace; font-size: .9em; }
+  .dev-prose h2 { margin-top: 2em; }
+  .dev-next { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--db-border); }
+  .dev-next a { font-weight: 600; }
+</style>

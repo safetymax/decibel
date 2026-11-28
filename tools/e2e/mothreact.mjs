@@ -1,0 +1,41 @@
+// Built-in moth reactions: the picker's Moth section, reacting through the UI, the server accepting
+// ':moth-hi:', the chip drawing the viewer's moth (switching the mascot to Luna redraws it).
+// Run via: tools/e2e/voice.sh <out> tools/e2e/mothreact.mjs
+import { chromium } from 'playwright'
+const [link, base, out = '/tmp'] = process.argv.slice(2)
+setTimeout(() => { console.error('WATCHDOG: mothreact.mjs took over 60 s'); process.exit(1) }, 60000).unref()
+const b = await chromium.launch(); const errs = []
+const p = await (await b.newContext({ viewport: { width: 1300, height: 800 } })).newPage()
+p.on('pageerror', (e) => errs.push(String(e)))
+await p.goto(base + '/?invite=' + encodeURIComponent(link))
+await p.getByPlaceholder('e.g. Main, Gaming, Work').fill('Alice')
+await p.getByRole('button', { name: 'Create account' }).click()
+await p.getByRole('button', { name: /Claim server|Join server/ }).click()
+await p.waitForFunction(() => window.decibel?.app?.active?.status === 'ready', null, { timeout: 20000 })
+await p.evaluate(() => { const s = window.decibel.app.active; window.decibel.app.openChannel(s, s.channels.find((c) => c.name === 'general').id) })
+const box = p.getByPlaceholder(/Message #/)
+await box.fill('moth test'); await box.press('Enter')
+const msg = p.locator('.msg', { hasText: 'moth test' }).last()
+await msg.hover()
+await msg.getByTitle('Add reaction').click()
+const pickerMoths = await p.locator('.picker [data-e^=":moth-"]').count()
+await p.waitForTimeout(300); await p.locator('.picker').first().screenshot({ path: out + '/mothreact-picker.png' })
+await p.locator('.picker [data-e=":moth-hi:"]').first().click()
+await p.waitForSelector('.react .mr', { timeout: 5000 })
+const label = await p.locator('.react .mr').first().getAttribute('aria-label')
+const before = await p.locator('.react .mr').first().innerHTML()
+await p.evaluate(() => { window.decibel.app.settings.mascot = 'luna' })
+await p.waitForTimeout(200)
+const after = await p.locator('.react .mr').first().innerHTML()
+await msg.screenshot({ path: out + '/mothreact.png' })
+// moth emote inside a message (Max 2026-11-26: they showed as plain ':moth-hi:')
+await p.getByTitle('Emoji', { exact: true }).click()
+await p.locator('.picker [data-e=":moth-yay:"]').first().click()
+await box.press('Enter')
+const emoteShown = await p.locator('.msg .moth-emote svg').last().waitFor({ timeout: 5000 }).then(() => true, () => false)
+const noPlain = (await p.locator('.msg').filter({ hasText: ':moth-yay:' }).count()) === 0
+await p.locator('.msg').last().screenshot({ path: out + '/mothreact-text.png' }).catch(() => {})
+const checks = { emoteShown, noPlain, pickerMoths: pickerMoths === 8, chip: label === 'Moth: Hi', redraws: before !== after && after.includes('Luna'), noErrors: !errs.length }
+const ok = Object.values(checks).every(Boolean)
+console.log(JSON.stringify({ ok, checks, errs }))
+await b.close(); process.exit(ok ? 0 : 1)

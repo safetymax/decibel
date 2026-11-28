@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Board</title>
+<link rel="stylesheet" href="style.css" />
+<script src="decibel-app.js"></script>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="Tools">
+  <button class="tool on" data-tool="pen" title="Pen" aria-label="Pen"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16z"/></svg></button>
+  <button class="tool" data-tool="note" title="Sticky note" aria-label="Sticky note"><svg viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z M14 20v-5h5"/></svg></button>
+  <span class="sep"></span>
+  <span id="colors" class="colors" role="radiogroup" aria-label="Color"></span>
+  <span class="sep"></span>
+  <button class="size on" data-w="3" title="Thin" aria-label="Thin line"><i style="width:4px;height:4px"></i></button>
+  <button class="size" data-w="8" title="Thick" aria-label="Thick line"><i style="width:9px;height:9px"></i></button>
+  <span class="grow"></span>
+  <span id="who" class="who" aria-live="polite"></span>
+  <button id="undo" class="txt" title="Undo your last change">Undo</button>
+  <button id="clear" class="txt danger" title="Clear the board (moderators)">Clear</button>
+</div>
+<p id="msg" class="msg" role="status" hidden></p>
+<div id="wrap" class="wrap">
+  <div id="stage" class="stage">
+    <canvas id="ink" width="1600" height="1000"></canvas>
+    <canvas id="live" width="1600" height="1000"></canvas>
+    <div id="notes" class="notes"></div>
+    <div id="cursors" class="cursors"></div>
+  </div>
+</div>
+<p id="old" class="msg" hidden>This needs a newer Decibel to work. Updating Decibel adds it.</p>
+<script src="app.js"></script>
+</body>
+</html>

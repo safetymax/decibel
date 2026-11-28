@@ -1,0 +1,50 @@
+---
+import { tailPath } from '../../lib/shape';
+const acc = [
+  { x: 5, label: 'Main' },
+  { x: 170, label: 'Quiet' },
+];
+const srv = [
+  { x: 0, name: 'Max', on: 'Friends', key: 'db1-7f3a', from: 82 },
+  { x: 114, name: 'Max', on: 'Game night', key: 'db1-7f3a', from: 82 },
+  { x: 228, name: 'Fern', on: 'Book club', key: 'db1-4b91', from: 247 },
+];
+---
+<figure class="fig" data-steps role="group" aria-label="One person with a main account on two servers and a separate account on a third">
+  <div class="frame">
+    <svg class="svg-fig" viewBox="0 0 330 300" role="img" aria-labelledby="idn-t idn-d">
+      <title id="idn-t">One person, many identities</title>
+      <desc id="idn-d">Your device holds two accounts, Main and Quiet. Main joins two servers with the same name and key, so friends recognise it. Quiet joins a third server with its own key, so that server cannot tell it is the same person.</desc>
+      <text x="5" y="16" class="dim">On your device</text>
+      <g style="--n:1" data-step>
+        {acc.map((a) => (
+          <g>
+            <path class="box you" d={tailPath(a.x, 26, 155, 44, 14, 4)} />
+            <text x={a.x + 14} y={53} class="disp">Account: {a.label}</text>
+          </g>
+        ))}
+      </g>
+      <g style="--n:2" data-step>
+        {srv.map((s) => (
+          <path class="wire a" d={`M${s.from} 70 C${s.from} 110 ${s.x + 51} 100 ${s.x + 51} 140`} />
+        ))}
+      </g>
+      <g style="--n:3" data-step>
+        {srv.map((s) => (
+          <g>
+            <path class="box srv" d={tailPath(s.x, 140, 102, 78, 14, 4)} />
+            <text x={s.x + 10} y={162} class="disp">{s.name}</text>
+            <text x={s.x + 10} y={180} class="dim">on {s.on}</text>
+            <text x={s.x + 10} y={202} class="mono">{s.key}</text>
+          </g>
+        ))}
+      </g>
+      <g style="--n:4" data-step>
+        <text x="5" y="248" class="disp">Main is the same you on both servers.</text>
+        <text x="5" y="268" class="dim">Quiet has its own key. Book club can not</text>
+        <text x="5" y="288" class="dim">tell it is you, unless you say so.</text>
+      </g>
+    </svg>
+  </div>
+  <figcaption>Your main account is you everywhere. A second account keeps a place apart.</figcaption>
+</figure>

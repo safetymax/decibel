@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { OPERATOR as O } from '../data/legal';
+---
+<Base title="Datenschutz" description="Datenschutzerklärung (privacy policy) for decibelchat.de and what the Decibel app sends.">
+  <div class="wrap legal">
+    <div class="page-head">
+      <h1>Datenschutz­erklärung</h1>
+      <p class="muted">Kurz gesagt: Diese Seite setzt keine Cookies, nutzt kein Tracking und lädt nichts von fremden Servern. Nur der Webhoster protokolliert Zugriffe, damit der Server sicher läuft.</p>
+    </div>
+
+    <h2>Verantwortlicher</h2>
+    <p>{O.name}, {O.street}, {O.city}, {O.country}<br />E-Mail: <a href={`mailto:${O.email}`}>{O.email}</a></p>
+
+    <h2>Beim Besuch dieser Seite</h2>
+    <p>Die Seite liegt bei der STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin, die sie in unserem Auftrag ausliefert (Auftragsverarbeitung nach Art. 28 DSGVO). Bei jedem Aufruf verarbeitet der Webserver technisch notwendige Daten: IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, übertragene Datenmenge, Referrer sowie Browser und Betriebssystem. Das dient der Auslieferung der Seite und der Sicherheit des Servers, etwa gegen Angriffe. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren, funktionierenden Angebot (Art. 6 Abs. 1 lit. f DSGVO). Die Protokolle werden von STRATO nach kurzer Zeit gelöscht. Wir werten sie nicht aus und führen sie nicht mit anderen Daten zusammen.</p>
+    <p>Es gibt keine Cookies, keine Analyse-Tools, keine Werbung, keine eingebetteten Inhalte und keine Schriftarten oder Skripte von anderen Servern. Wenn du das Farbschema umschaltest, merkt sich dein Browser diese Wahl lokal (localStorage). Das bleibt auf deinem Gerät und wird nicht übertragen.</p>
+
+    <h2>Downloads über GitHub</h2>
+    <p>Die Download-Knöpfe führen zu GitHub (GitHub, Inc., USA), wo die Programmdateien liegen. Erst wenn du einen solchen Link anklickst, baut dein Browser eine Verbindung zu GitHub auf. Dann gilt die Datenschutzerklärung von GitHub.</p>
+
+    <h2>Wenn du uns schreibst</h2>
+    <p>Schreibst du uns eine E-Mail, verarbeiten wir deine Adresse und deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. f DSGVO). Wir löschen sie, wenn das Gespräch erledigt ist und keine Aufbewahrungspflicht besteht.</p>
+
+    <h2>Die Decibel-App und Decibel-Server</h2>
+    <p>Die App sendet uns keine Daten: kein Konto, keine Telemetrie, keine Absturzberichte. Sie verbindet sich nur mit den Servern, denen du beitrittst. Für Daten auf einem Server ist dessen Betreiber verantwortlich, nicht wir. Die Desktop-App prüft bei GitHub, ob es ein Update gibt. Dabei sieht GitHub deine IP-Adresse.</p>
+
+    <h2>Deine Rechte</h2>
+    <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib uns dafür an die oben genannte Adresse.</p>
+    <p>Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+
+    <p class="faint">Stand: November 2026</p>
+  </div>
+</Base>

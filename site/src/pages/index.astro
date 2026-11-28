@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Waveform from '../components/art/Waveform.astro';
+import Moth from '../components/art/Moth.astro';
+import releasesJson from '../data/releases.json';
+import { loadReleases, find, INSTALL_SH } from '../lib/releases';
+
+const { desktop, server } = loadReleases(releasesJson);
+const winServer = find(server, 'windows', 'installer');
+
+const features = [
+  ['Text', 'Replies, threads, forums, polls, events, pins, search, files and link previews.'],
+  ['Voice and screen share', 'Voice rooms with push-to-talk and noise filtering. Share a screen or a single window.'],
+  ['Private messages', 'With friends and in groups, end-to-end encrypted on all your devices.'],
+  ['Profiles', 'Pictures, banners, themes and effects. Anything that flashes is refused.'],
+  ['Several accounts', 'A second account for places you want kept apart. Switch with Ctrl+Alt+A.'],
+  ['Server label', 'Before you join: who can read what, how long messages stay, what is logged.'],
+];
+const compare = [
+  ['Your account', 'A key on your device', 'Email, often a phone number', 'A key on your device'],
+  ['Who runs the server', 'You or someone you know', 'Discord', 'You or a hosting company'],
+  ['Paid extras', 'None', 'Nitro subscription', 'License above 32 slots'],
+  ['Private text messages', 'End-to-end encrypted', 'Readable by Discord', 'Readable by the server'],
+  ['Source code', 'Open, AGPL-3.0', 'Closed', 'Closed'],
+];
+---
+<Base title="Decibel" description="Decibel is a free, open-source chat app for friends and communities: text, voice and screen sharing on servers that you or your friends run.">
+  <section class="hero wrap">
+    <!-- The moth perches on the last word of the heading (Max 2026-11-26, option 3 of docs/brand/moth-placement).
+         It is positioned off the word, so it never changes how the heading wraps; pointing at it makes it wave. -->
+    <h1>A chat app for friends and <span class="last">communities<span class="head-moth" title="Hello!"><span class="rest"><Moth pose="perched" size={120} /></span><span class="wave-hi"><Moth pose="hello" size={120} /></span></span></span></h1>
+    <div class="hero-side">
+      <p class="lead">Text, voice and screen sharing on servers that you or your friends run. Free and open source.</p>
+      <div class="btn-row">
+        <a class="btn primary big" href="/download" id="hero-dl"><Icon name="download" size={20} /> <span>Download</span></a>
+        <a class="btn big" href="/host">Run a server</a>
+      </div>
+      {desktop.version && <p class="facts">Version {desktop.version}, Windows and Linux</p>}
+    </div>
+  </section>
+
+  <div class="bleed">
+    <Waveform />
+  </div>
+
+  <section class="wrap shot">
+    <img src="/shots/chat.png" width="1280" height="600" alt="The Decibel app: the server Friday Club, channel game-night, where Mira, Jonas, Ana and Theo plan a Valheim evening." />
+  </section>
+
+  <section class="wrap row">
+    <h2>What's in it</h2>
+    <dl class="grid-lines">
+      {features.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="wrap row">
+    <h2>Compared</h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>Decibel</th><th>Discord</th><th>TeamSpeak</th></tr></thead>
+        <tbody>
+          {compare.map(([k, d, dc, ts]) => (<tr><th scope="row">{k}</th><td class="us">{d}</td><td>{dc}</td><td>{ts}</td></tr>))}
+        </tbody>
+      </table>
+      <p class="faint small note">As of November 2026.</p>
+    </div>
+  </section>
+
+  <section class="wrap row">
+    <h2>Run a server</h2>
+    <div class="host">
+      <p class="muted">Any computer that stays on: a home PC, a Raspberry Pi or a rented server. You moderate it and decide who joins.</p>
+      <pre class="cmd"><code>{INSTALL_SH}</code></pre>
+      <div class="btn-row">
+        {winServer && <a class="btn" href={winServer.url}><Icon name="download" size={18} /> Server for Windows</a>}
+        <a class="btn" href="/host">Hosting guide</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap row">
+    <h2>Build on it</h2>
+    <div class="host">
+      <p class="muted">Write a bot in any language, add a small web app to a channel, or post from scripts with a webhook. No approval, no app store: the host of a server decides what runs there.</p>
+      <div class="btn-row">
+        <a class="btn" href="/developers/bots/">Build a bot</a>
+        <a class="btn" href="/developers/apps/">Build an app</a>
+        <a class="btn" href="/developers/cookbook/">Bot cookbook</a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var ua = navigator.userAgent, os = /Windows/.test(ua) ? 'Windows' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'Linux' : '';
+      var b = document.querySelector('#hero-dl span');
+      if (b && os) b.textContent = 'Download for ' + os;
+    })();
+  </script>
+</Base>
+<style>
+  .hero { display: grid; gap: 24px 56px; align-items: end; padding-top: clamp(48px, 9vh, 104px); padding-bottom: 8px; }
+  @media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 6rem); line-height: .98; letter-spacing: -0.035em; margin: 0; max-width: 14ch;
+    font-variation-settings: "SOFT" 50, "opsz" 144; }
+  .hero-side { padding-bottom: 10px; }
+  .lead { font-size: 1.15rem; color: var(--db-text-2); max-width: 34ch; margin-bottom: 0; }
+  .facts { margin: 14px 0 0; font-size: .9rem; color: var(--db-text-3); }
+  .btn.big { min-height: 50px; padding: 12px 22px; }
+
+  .bleed { margin-top: clamp(32px, 6vh, 64px); }
+  .shot { padding-top: 24px; }
+  .bleed { position: relative; }
+  .hero h1 .last { position: relative; white-space: nowrap; }
+  /* about one letter tall, sitting on the end of the word (the drawing's feet are at ~80% of its box) */
+  .head-moth { position: absolute; left: 100%; bottom: .02em; margin-left: -.04em; display: inline-flex; letter-spacing: 0; }
+  .head-moth :global(svg) { width: .95em; height: .95em; }
+  .head-moth .wave-hi { display: none; }
+  .head-moth:hover .rest { display: none; }
+  .head-moth:hover .wave-hi { display: inline-flex; }
+  .shot img { display: block; width: 100%; height: auto; border-radius: var(--db-radius-lg); border: 1px solid var(--db-border); box-shadow: var(--db-shadow); }
+
+  /* Editorial rows: the heading sits in a narrow left column, a hairline runs across the full row. */
+  .row { display: grid; gap: 12px 56px; padding-top: 28px; margin-top: 88px; position: relative; }
+  .row::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--db-border); }
+  @media (min-width: 1000px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); } }
+  .row h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0; }
+
+  .grid-lines { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+  .grid-lines div { padding: 4px 24px 26px 0; }
+  .grid-lines dt { font: 600 1.08rem var(--db-font-display); margin-bottom: 6px; }
+  .grid-lines dd { margin: 0; color: var(--db-text-2); font-size: .98rem; max-width: 34ch; }
+
+  .table-wrap { overflow-x: auto; }
+  .compare { width: 100%; border-collapse: collapse; font-size: .98rem; min-width: 560px; }
+  .compare th, .compare td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--db-border); vertical-align: top; }
+  .compare thead th { font: 600 1rem var(--db-font-display); padding-top: 0; }
+  .compare tbody th { font-weight: 600; color: var(--db-text-2); width: 24%; padding-left: 0; }
+  .compare td { color: var(--db-text-2); }
+  .compare td.us { color: var(--db-text); }
+  .compare thead th:nth-child(2) { color: var(--db-accent); }
+  .note { margin-top: 10px; }
+
+  .host { max-width: 760px; }
+  .host .muted { margin-top: 0; }
+  .cmd code { white-space: pre-wrap; word-break: break-all; }
+</style>

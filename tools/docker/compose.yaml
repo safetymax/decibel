@@ -1,0 +1,24 @@
+# Decibel Server with Docker Compose. In this folder:
+#   docker compose up -d                  start (and on every boot)
+#   docker compose logs decibel           the setup code + claim link on first start
+#   docker compose exec decibel decibel admin-link --config /srv/decibel/decibel.toml --data /srv/decibel/data
+#                                         a sign-in link for the admin panel
+#   docker compose pull && docker compose up -d   update (your data stays in the volume)
+services:
+  decibel:
+    image: ghcr.io/safetymax/decibel-server:latest
+    # Building from the source instead: uncomment (and run `docker compose up -d --build`).
+    # build: ../../server
+    container_name: decibel
+    restart: unless-stopped
+    # Host networking: voice (UDP) works and the server sees the real addresses. On Linux this is the
+    # simplest. Docker Desktop (Windows/macOS): remove this line and use the ports below instead, and set
+    # [server] public_host in decibel.toml to the address friends use.
+    network_mode: host
+    # ports:
+    #   - "7700:7700/tcp"
+    #   - "7700:7700/udp"
+    volumes:
+      - decibel-data:/srv/decibel
+volumes:
+  decibel-data:

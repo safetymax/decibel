@@ -1,0 +1,23 @@
+// Link preview check: a message with a public link gets a card fetched by the server. Needs internet.
+import { chromium } from 'playwright'
+const [link, base = 'http://127.0.0.1:5422', out = '/tmp'] = process.argv.slice(2)
+const b = await chromium.launch()
+const p = await b.newPage({ viewport: { width: 1300, height: 800 } })
+const errs = []
+p.on('pageerror', (e) => errs.push(String(e)))
+await p.goto(base + '/?invite=' + encodeURIComponent(link))
+await p.getByPlaceholder('e.g. Main, Gaming, Work').fill('Alice')
+await p.getByRole('button', { name: 'Create account' }).click()
+await p.getByRole('button', { name: /Claim server|Join server/ }).click()
+await p.waitForFunction(() => window.decibel?.app?.active?.status === 'ready', null, { timeout: 30000 })
+await p.getByRole('button', { name: 'general' }).click()
+const box = p.getByPlaceholder(/Message #/)
+await box.fill('look at this https://example.com and ||https://secret.example.org||')
+await box.press('Enter')
+await p.waitForSelector('.lp .title', { timeout: 15000 }).catch(() => {})
+const title = await p.locator('.lp .title').first().innerText().catch(() => '')
+const cards = await p.locator('.lp').count()
+await p.screenshot({ path: out + '/preview.png' })
+console.log(JSON.stringify({ title, cards, errs }))
+await b.close()
+process.exit(title.includes('Example') && cards === 1 ? 0 : 1)

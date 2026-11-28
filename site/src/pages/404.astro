@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Moth from '../components/art/Moth.astro';
+---
+<Base title="Page not found · Decibel" description="This page doesn't exist.">
+  <section class="wrap lost">
+    <div class="art">
+      <svg class="trail" viewBox="0 0 320 160" aria-hidden="true"><path d="M10 140 C 60 40, 110 150, 160 80 S 250 20, 300 60" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/></svg>
+      <Moth pose="lost" size={150} class="lost-moth" />
+    </div>
+    <h1>This page flew off</h1>
+    <p class="lead">The moth looked everywhere. Maybe the link is old, or a letter went missing.</p>
+    <div class="btn-row"><a class="btn primary" href="/">Back to the start</a><a class="btn" href="/download">Download Decibel</a></div>
+  </section>
+</Base>
+<style>
+  .lost { padding: 64px 0 96px; display: grid; justify-items: center; text-align: center; gap: 12px; }
+  .art { position: relative; width: 320px; height: 170px; }
+  .trail { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--db-text-3); opacity: .6; }
+  .art :global(.lost-moth) { position: absolute; right: -20px; top: -30px; }
+  h1 { margin: 8px 0 0; }
+  .lead { color: var(--db-text-2); max-width: 46ch; margin: 0; }
+</style>

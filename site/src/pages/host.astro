@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import Hosting from '../components/diagrams/Hosting.astro';
+import { getCollection, render } from 'astro:content';
+
+const entries = (await getCollection('host')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
+---
+<Base title="Host a server" description="Run your own Decibel server: install it on Windows, Linux or a Raspberry Pi, claim it, make it reachable and invite people.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Run a place of your own</h1>
+      <p>Install it, claim it, invite people. The details are below, one section at a time.</p>
+    </div>
+
+    <h2>How people will reach you</h2>
+    <Hosting />
+
+    <div class="host-layout">
+      <nav class="toc" aria-label="On this page">
+        <ol>
+          {rendered.map(({ e }) => (<li><a href={`#${e.data.id}`}>{e.data.title}</a></li>))}
+        </ol>
+      </nav>
+      <div>
+        {rendered.map(({ e, Content }) => (
+          <section class="host-sec" id={e.data.id}>
+            <h2>{e.data.title}</h2>
+            <div class="prose"><Content /></div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</Base>
+<style is:global>
+  .host-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 24px; }
+  @media (min-width: 900px) { .host-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 48px; } }
+  .toc { align-self: start; }
+  @media (min-width: 900px) { .toc { position: sticky; top: 16px; } }
+  .toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--db-border); }
+  .toc a { display: block; padding: 6px 14px; color: var(--db-text-2); text-decoration: none; font-size: .95rem; }
+  .toc a:hover { color: var(--db-text); background: var(--db-hover); }
+  @media (max-width: 899px) { .toc ol { display: flex; flex-wrap: wrap; gap: 4px 0; border: 0; } .toc a { border: 1px solid var(--db-border); border-radius: var(--db-radius); margin-right: 8px; } }
+  .host-sec { margin-bottom: 36px; }
+  .host-sec h2 { margin-top: 0; }
+</style>

@@ -1,0 +1,56 @@
+/* Decibel brand tokens: "Dusk". Source of truth for the client and the website. See brand/BRAND.md. */
+:root {
+  --db-font: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --db-font-display: "Fraunces Variable", "Fraunces", Georgia, serif; /* big headings only */
+  --db-font-name: var(--db-font); /* names, initials, small headers (Max 2026-11-25: no serif there) */
+  --db-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+  --db-font-size: 15px;
+
+  /* Dark (default). Lifted one step 2026-11-24 (feedback: "too dark"). */
+  --db-bg: #1f1c29;          /* chat area */
+  --db-rail: #17151f;        /* server rail */
+  --db-surface: #26222f;     /* sidebars, member list */
+  --db-surface-2: #2f2a3b;   /* inputs, cards, message bubbles */
+  --db-surface-3: #3a3349;   /* selected rows, strong hover */
+  --db-hover: rgba(239, 234, 246, 0.05);
+  --db-active: rgba(239, 234, 246, 0.09);
+  --db-border: #363044;
+  --db-text: #efeaf6;
+  --db-text-2: #b3abc4;
+  --db-text-3: #9a92ab;      /* faint labels: never on surface-3 */
+  --db-accent: #ff8f7e;      /* coral: you, now, primary action */
+  --db-accent-text: #2a0f0b;
+  --db-accent-soft: rgba(255, 143, 126, 0.14);
+  --db-highlight: #f3d67a;   /* butter: look here (unread, mentions) */
+  --db-mention: #352c1d;
+  --db-mention-edge: #5a4a22;
+  --db-ok: #8fd1b0;          /* mint: online, success */
+  --db-info: #9db7d5;        /* sky: links, info */
+  --db-warn: #f3d67a;
+  --db-danger: #ff7a8a;
+  --db-danger-soft: rgba(255, 122, 138, 0.14);
+  --db-shadow: 0 14px 44px rgba(5, 3, 10, 0.5);
+
+  /* Signature shape (rail icons, Home tile, avatars, app icon only): one tight corner bottom-left */
+  --db-radius-sm: 6px;       /* rows, chips, reactions */
+  --db-radius: 8px;          /* buttons, inputs, menus, cards */
+  --db-radius-lg: 12px;      /* dialogs, large panels */
+  --db-tail: 16px 16px 16px 5px;
+  --db-tail-lg: 22px 22px 22px 7px;
+  --db-shape-avatar: 38% 38% 38% 14%;
+  --db-shape-server: 32% 32% 32% 12%;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { color-scheme: light; }
+}
+:root[data-theme="light"], [data-theme="light"] {
+  /* "Dawn": pale lavender light with a raspberry accent (the morning side of Dusk) */
+  --db-bg: #f2f0f8; --db-rail: #e4e0ee; --db-surface: #faf9fd; --db-surface-2: #e9e5f2; --db-surface-3: #dcd5ea;
+  --db-hover: rgba(28, 23, 41, 0.04); --db-active: rgba(28, 23, 41, 0.08); --db-border: #d8d2e4;
+  --db-text: #1c1729; --db-text-2: #524a66; --db-text-3: #655d7a;
+  --db-accent: #b8325a; --db-accent-text: #ffffff; --db-accent-soft: rgba(184, 50, 90, 0.11);
+  --db-highlight: #7a5800; --db-mention: #f4ead0; --db-mention-edge: #d9be6c;
+  --db-ok: #1d7352; --db-info: #2f5d96; --db-warn: #7a5800; --db-danger: #9e2a1f; --db-danger-soft: rgba(158, 42, 31, 0.1);
+  --db-shadow: 0 14px 44px rgba(40, 30, 70, 0.14);
+}

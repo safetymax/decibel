@@ -1,0 +1,6 @@
+---
+const { lines } = Astro.props;
+---
+<div class="term" role="img" aria-label={lines.map((l: any) => l.t).join('. ')}>
+  {lines.map((l: any) => (<div aria-hidden="true">{l.p && <span class="p">$ </span>}<span class={l.p ? '' : 'o'}>{l.t}</span></div>))}
+</div>

@@ -1,0 +1,42 @@
+---
+import Icon from '../Icon.astro';
+---
+<figure class="fig" data-steps role="group" aria-label="Who holds what: your device, a server, and nobody">
+  <div class="own">
+    <div class="col" style="--n:1" data-step>
+      <h3><Icon name="user" /> Your device</h3>
+      <p class="sub">You hold the important things.</p>
+      <ul>
+        <li>Your identity keys</li>
+        <li>All your accounts, on every device you use</li>
+        <li>The keys that unlock your private messages</li>
+        <li>Your signed profile originals</li>
+        <li>Your themes and settings</li>
+        <li>Your backups</li>
+      </ul>
+    </div>
+    <div class="col server" style="--n:2" data-step>
+      <h3><Icon name="server" /> A server</h3>
+      <p class="sub">The host holds what is said in their place.</p>
+      <ul>
+        <li>The messages in its channels</li>
+        <li>Members' public tokens (never private keys)</li>
+        <li>Copies of members' signed profiles</li>
+        <li>Uploaded files</li>
+        <li>Its audit log</li>
+        <li>Locked mail waiting for members (it can not open it)</li>
+      </ul>
+    </div>
+    <div class="col nobody" style="--n:3" data-step>
+      <h3><Icon name="lock" /> Nobody</h3>
+      <p class="sub">What does not exist at all.</p>
+      <ul>
+        <li>A company holding an account database</li>
+        <li>An email address or phone number on file</li>
+        <li>A central list of servers</li>
+        <li>A single switch that turns Decibel off</li>
+      </ul>
+    </div>
+  </div>
+  <figcaption>A server can read the messages in its own channels, and it can say so on its label. It never gets your keys.</figcaption>
+</figure>

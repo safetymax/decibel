@@ -1,0 +1,20 @@
+// Words to draw: things most people can sketch in a minute. Lowercase, letters and spaces only.
+window.SKETCH_WORDS = `apple, banana, pear, cherry, grapes, lemon, carrot, pumpkin, mushroom, pizza, burger, cake, cookie, donut,
+ice cream, sandwich, egg, bread, cheese, popcorn, coffee, teapot, cup, bottle, fork, spoon, knife, plate, bowl, candle, lamp,
+chair, table, bed, sofa, door, window, house, castle, tent, bridge, tower, lighthouse, igloo, fence, ladder, stairs, key, lock,
+clock, watch, phone, camera, computer, keyboard, guitar, piano, drum, trumpet, violin, microphone, headphones, book, pencil,
+scissors, paintbrush, backpack, umbrella, glasses, hat, crown, boot, sock, shoe, glove, scarf, shirt, dress, tie, ring,
+necklace, wallet, coin, gift, balloon, kite, football, basketball, skateboard, bicycle, car, bus, train, airplane, helicopter,
+rocket, boat, ship, submarine, tractor, truck, motorcycle, traffic light, map, compass, anchor, sword, shield, bow and arrow,
+hammer, saw, axe, shovel, bucket, rope, magnet, battery, light bulb, robot, ghost, dragon, unicorn, mermaid, wizard, pirate,
+ninja, knight, king, queen, angel, alien, zombie, vampire, snowman, scarecrow, cat, dog, fish, bird, owl, penguin, duck,
+chicken, cow, pig, sheep, horse, rabbit, mouse, frog, snake, turtle, lizard, crocodile, dinosaur, elephant, giraffe, lion,
+tiger, bear, panda, monkey, kangaroo, zebra, camel, whale, dolphin, shark, octopus, crab, snail, butterfly, bee, spider, ant,
+ladybug, worm, bat, flamingo, parrot, peacock, swan, sun, moon, star, cloud, rain, snowflake, rainbow, lightning, tornado,
+volcano, mountain, island, beach, desert, forest, tree, flower, rose, cactus, leaf, palm tree, river, waterfall, cave, fire,
+ice cube, campfire, earth, planet, comet, telescope, moth, feather, nest, spider web, bone, skull, heart, tooth, eye, nose, ear,
+hand, foot, brain, bandage, toothbrush, soap, towel, bathtub, toilet, mirror, comb, broom, washing machine, fridge, oven,
+toaster, kettle, sink, garden, mailbox, envelope, newspaper, calendar, trophy, medal, flag, sleeping bag, fishing rod,
+treasure chest, pyramid, statue, windmill, ferris wheel, roller coaster, circus, clown, magician, hot air balloon, parachute,
+traffic cone, fire truck, police car, ambulance, hospital, school, farm, barn, sushi, noodles, taco, hot dog, pancake, waffle`
+  .split(',').map((w) => w.trim()).filter(Boolean)

@@ -1,0 +1,40 @@
+// Unread markers survive a reload: Bob posts in #general while Alice is elsewhere; after a reload
+// #general is still unread; after reading it and reloading, it is read. Headless.
+import { chromium } from 'playwright'
+const [link, base = 'http://127.0.0.1:5422'] = process.argv.slice(2)
+const b = await chromium.launch()
+async function client(name, invite) {
+  const ctx = await b.newContext()
+  const p = await ctx.newPage()
+  await p.goto(base + '/?invite=' + encodeURIComponent(invite))
+  await p.getByPlaceholder('e.g. Main, Gaming, Work').fill(name)
+  await p.getByRole('button', { name: 'Create account' }).click()
+  await p.getByRole('button', { name: /Claim server|Join server/ }).click()
+  await p.waitForFunction(() => window.decibel?.app?.active?.status === 'ready', null, { timeout: 30000 })
+  return p
+}
+const a = await client('Alice', link)
+a.on('pageerror', (e) => console.log('PAGEERR', String(e), e.stack?.split('\n').slice(0,4).join(' | ')))
+a.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text()))
+await a.getByRole('button', { name: 'random' }).click()
+const inv = await a.evaluate(async () => (await window.decibel.app.active.conn.request('invite.create', { max_uses: 1 })).link)
+const c = await client('Bob', inv)
+await c.evaluate(async () => { const s = window.decibel.app.active; await s.send(s.channels.find((x) => x.name === 'general').id, 'new stuff') })
+await a.waitForTimeout(1200)
+const ready = () => a.waitForFunction(() => window.decibel?.app?.active?.status === 'ready', null, { timeout: 30000 })
+const unreadGeneral = () => a.evaluate(() => { const s = window.decibel.app.active; return !!s.unread[s.channels.find((x) => x.name === 'general').id] })
+await a.reload(); await ready(); await a.waitForTimeout(800)
+const afterReload = await unreadGeneral()
+await a.getByRole('button', { name: 'general' }).click()
+await a.waitForTimeout(1500)
+await a.reload(); await ready(); await a.waitForTimeout(800)
+const afterRead = await unreadGeneral()
+// Typing indicator: Bob types in #general while Alice reads it.
+await a.getByRole('button', { name: 'general' }).click()
+await a.waitForTimeout(300)
+await c.evaluate(async () => { const s = window.decibel.app.active; await s.conn.request('typing', { channel_id: s.channels.find((x) => x.name === 'general').id }) })
+await a.waitForTimeout(700)
+const typing = await a.locator('.typing').innerText()
+console.log(JSON.stringify({ afterReload, afterRead, typing }))
+await b.close()
+process.exit(afterReload && !afterRead && typing.includes('Bob is typing') ? 0 : 1)

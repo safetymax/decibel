@@ -1,0 +1,55 @@
+/* Colors come from the Decibel client (decibel.on('theme')); these are Dusk fallbacks. */
+:root { --bg: #15131c; --surface: #1e1b27; --surface2: #282433; --text: #ece8f4; --text2: #c3bdd0; --text3: #8f889e; --accent: #ff8f7e; --accent-text: #1a1220;
+  --border: #322d3e; --ok: #8fd19e; --warn: #f3d67a; --danger: #ff7a7a; --radius: 10px; --font: system-ui, sans-serif; --font-name: var(--font); --font-display: Georgia, serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 var(--font); }
+main { max-width: 860px; margin: 0 auto; padding: 20px 20px 40px; }
+h1, h2 { margin: 0; font-family: var(--font-display); }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.1rem; margin-bottom: 4px; }
+.faint { color: var(--text3); }
+.small { font-size: 0.8rem; }
+.eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+.hero { padding: 18px 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.vrow { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.vtitle { font: 600 1.05rem var(--font-name); margin: 2px 0 8px; }
+.notes { color: var(--text2); }
+.notes ul { margin: 4px 0; padding-left: 20px; }
+.notes p { margin: 4px 0; }
+.row { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.btn { font: 600 0.9rem var(--font); padding: 7px 14px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-text); cursor: pointer; }
+.btn.ghost { background: var(--surface2); color: var(--text); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.tabs { display: flex; gap: 4px; margin: 18px 0 12px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.tabs button { font: 600 0.9rem var(--font); background: none; border: 0; color: var(--text3); padding: 8px 12px; border-bottom: 2px solid transparent; cursor: pointer; }
+.tabs button[aria-selected='true'] { color: var(--text); border-bottom-color: var(--accent); }
+.cnt { font-size: 0.75rem; color: var(--text3); }
+.card { padding: 14px 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.form { display: grid; gap: 8px; margin-bottom: 14px; }
+.form p { margin: 0; }
+input, textarea, select { width: 100%; font: inherit; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+textarea { resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.items, .releases { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.item { display: grid; grid-template-columns: 32px 1fr; gap: 10px; padding: 10px 12px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.av { width: 32px; height: 32px; border-radius: 30%; background: var(--surface2); object-fit: cover; display: grid; place-items: center; font: 600 0.8rem var(--font-name); }
+.ihead { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.ihead b { font-family: var(--font-name); }
+.ititle { font-weight: 600; }
+.itext { white-space: pre-wrap; color: var(--text2); margin-top: 2px; overflow-wrap: anywhere; }
+.chip { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 1px 7px; border-radius: 999px; background: var(--surface2); color: var(--text2); }
+.chip.fixed, .chip.done { background: color-mix(in srgb, var(--ok) 22%, transparent); color: var(--ok); }
+.chip.planned, .chip.working { background: color-mix(in srgb, var(--warn) 22%, transparent); color: var(--warn); }
+.chip.wontfix { background: color-mix(in srgb, var(--danger) 18%, transparent); color: var(--danger); }
+.note { margin-top: 6px; padding: 6px 10px; border-left: 2px solid var(--accent); color: var(--text2); font-size: 0.85rem; }
+.rel { padding: 12px 14px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.rel summary { cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+.rel summary b { font-family: var(--font-name); }
+.empty { padding: 14px; text-align: center; color: var(--text3); }
+a.lnk, button.lnk { color: var(--accent); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; }
+@media (max-width: 560px) { .two { grid-template-columns: 1fr; } }
+
+/* The release's moth (from the release notes). */
+.hero { position: relative; }
+.hero-moth { position: absolute; right: 0; top: 0; }
+summary .moth { vertical-align: middle; margin-right: 6px; }

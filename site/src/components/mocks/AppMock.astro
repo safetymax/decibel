@@ -1,0 +1,32 @@
+---
+import Mark from '../Mark.astro';
+---
+<figure class="fig" role="img" aria-label="Illustration of the Decibel app: Home at the top of the server rail, channels with small markers, and messages that run the full width">
+  <div class="app" aria-hidden="true">
+    <div class="rail">
+      <div class="ico home"><Mark size={26} /></div>
+      <div class="sep"></div>
+      <div class="ico active">F</div>
+      <div class="ico">B<span class="unread"></span></div>
+      <div class="ico">G</div>
+    </div>
+    <div class="side">
+      <h5>Friday Club</h5>
+      <div class="ch new"><i></i>general</div>
+      <div class="ch sel"><i></i>game-night</div>
+      <div class="ch"><i></i>music</div>
+      <div class="ch"><i></i>pictures</div>
+    </div>
+    <div class="main">
+      <div class="head"><i></i>game-night</div>
+      <div class="msgs">
+        <div class="msg"><b>Fern</b><time>19:02</time><p>Server is up. Come on in.</p></div>
+        <div class="msg"><b>Jo</b><time>19:03</time><p>On my way. Saving the good seat for you, Max.</p></div>
+        <div class="msg mention"><b>Max</b><time>19:04</time><p>Be there in five. Start without me.</p></div>
+        <div class="msg"><b>Fern</b><time>19:05</time><p>Never.</p></div>
+      </div>
+      <div class="composer">Say something to game-night</div>
+    </div>
+  </div>
+  <figcaption>An illustration of the app. Home sits at the top of your server rail. The server you are in is coral. A butter dot means something new.</figcaption>
+</figure>

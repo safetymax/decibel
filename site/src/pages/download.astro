@@ -1,0 +1,133 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import releasesJson from '../data/releases.json';
+import { loadReleases, find, binaries, humanSize, archLabel, OS_LABEL, INSTALL_SH, type Asset } from '../lib/releases';
+
+const { desktop, server } = loadReleases(releasesJson);
+const win = find(desktop, 'windows', 'installer');
+const appimage = find(desktop, 'linux', 'appimage');
+const deb = find(desktop, 'linux', 'deb');
+const winServer = find(server, 'windows', 'installer');
+const bins = binaries(server);
+const hasBuilds = desktop.assets.length > 0;
+const row = (a: Asset, label: string) => ({ a, label });
+const appRows = [win && row(win, 'Windows installer'), appimage && row(appimage, 'Linux AppImage'), deb && row(deb, 'Linux .deb (Debian, Ubuntu, Mint)')].filter(Boolean) as { a: Asset; label: string }[];
+---
+<Base title="Download" description="Download the Decibel desktop app for Windows and Linux, and the Decibel Server for your own place.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Get Decibel</h1>
+      <p>The app runs on your own computer and updates itself.</p>
+    </div>
+
+    {!hasBuilds && (
+      <div class="callout"><p><strong>No builds yet.</strong> Nothing has been published here so far. Check back soon.</p></div>
+    )}
+
+    {hasBuilds && (
+      <section id="app">
+        <p class="faint mono small">App version {desktop.version}</p>
+        <div class="grid cols-2">
+          {win && (
+            <div class="card dl-card">
+              <h3><Icon name="download" /> Windows</h3>
+              <p class="muted">Windows 10 or 11.</p>
+              <a class="btn primary big" href={win.url}><Icon name="download" size={20} /> Download for Windows</a>
+              <p class="faint meta-line">{humanSize(win.size)}</p>
+            </div>
+          )}
+          {appimage && (
+            <div class="card dl-card">
+              <h3><Icon name="download" /> Linux</h3>
+              <p class="muted">One file for most systems.</p>
+              <a class="btn primary big" href={appimage.url}><Icon name="download" size={20} /> Download for Linux</a>
+              <p class="faint meta-line">{humanSize(appimage.size)}{deb && <> · or the <a href={deb.url}>.deb package</a> for Debian and Ubuntu</>}</p>
+            </div>
+          )}
+        </div>
+        <p class="faint small" style="margin-top:14px">No Mac app yet: a Mac can run the browser client from the <a href="#all">server files</a> with <code>decibel client --open</code>. New here? <a href="/get-started">Get started</a> walks you through your first steps.</p>
+      </section>
+    )}
+
+    {hasBuilds && (
+      <section class="section" id="server">
+        <h2>Host a place</h2>
+        <p class="muted">Only if you want to run a server for others. The <a href="/host">hosting guide</a> explains everything. <span class="faint mono small">Server {server.version}</span></p>
+        <div class="grid cols-2">
+          {winServer && (
+            <div class="card dl-card">
+              <h3><Icon name="server" /> Windows</h3>
+              <p class="muted">Installs, starts with Windows, opens the admin panel.</p>
+              <a class="btn" href={winServer.url}><Icon name="download" size={20} /> Download Server for Windows</a>
+              <p class="faint meta-line">{humanSize(winServer.size)}</p>
+            </div>
+          )}
+          <div class="card dl-card">
+            <h3><Icon name="server" /> Linux, Raspberry Pi, rented server</h3>
+            <p class="muted">Paste into a terminal. Run it again to update.</p>
+            <pre class="one-line"><code>{INSTALL_SH}</code></pre>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {hasBuilds && (
+      <details class="section fold" id="all">
+        <summary><h2>All files and checksums</h2></summary>
+        <p class="muted">Every file with its size and SHA-256 checksum. Files are hosted on GitHub.</p>
+        <h3>App {desktop.version}, {desktop.date}</h3>
+        <div class="dl-list">
+          {appRows.map(({ a, label }) => (
+            <div class="dl-row">
+              <div><b>{label}</b><div class="meta">{a.file} - {humanSize(a.size)}</div><span class="sha">SHA-256 {a.sha256}</span></div>
+              <a class="btn" href={a.url}>Download</a>
+            </div>
+          ))}
+        </div>
+        <h3 style="margin-top:1.4em">Server {server.version}, {server.date}</h3>
+        <div class="dl-list">
+          {winServer && (
+            <div class="dl-row">
+              <div><b>Windows installer</b><div class="meta">{winServer.file} - {humanSize(winServer.size)}</div><span class="sha">SHA-256 {winServer.sha256}</span></div>
+              <a class="btn" href={winServer.url}>Download</a>
+            </div>
+          )}
+          {bins.map((a) => (
+            <div class="dl-row">
+              <div><b>{OS_LABEL[a.os]}, {archLabel(a.os, a.arch)}</b><div class="meta">{a.file} - {humanSize(a.size)}. Plain program, also runs the browser client.</div><span class="sha">SHA-256 {a.sha256}</span></div>
+              <a class="btn" href={a.url}>Download</a>
+            </div>
+          ))}
+        </div>
+      </details>
+    )}
+
+    <details class="section fold" id="verify">
+      <summary><h2>Check a download</h2></summary>
+      <p>A checksum is a short fingerprint of a file. If yours matches the one above, the file arrived exactly as published.</p>
+      <div class="prose">
+        <p><b>Windows (PowerShell)</b></p>
+        <pre><code>Get-FileHash .\Downloads\{win?.file ?? 'Decibel_x64-setup.exe'} -Algorithm SHA256</code></pre>
+        <p><b>Linux</b></p>
+        <pre><code>sha256sum {appimage?.file ?? 'Decibel_amd64.AppImage'}</code></pre>
+      </div>
+      <p class="faint">The app checks the signature of every update before it installs it. The installers themselves are not code-signed yet, so Windows may show a SmartScreen warning the first time: choose "More info", then "Run anyway".</p>
+    </details>
+  </div>
+</Base>
+<style>
+  .dl-card { display: flex; flex-direction: column; gap: 10px; }
+  .dl-card .btn { align-self: flex-start; }
+  .dl-card h3 { font-size: 1.5rem; }
+  .btn.big { min-height: 50px; padding: 12px 22px; }
+  .meta-line { margin: 0; font-size: .9rem; }
+  .fold summary { cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; }
+  .fold summary::-webkit-details-marker { display: none; }
+  .fold summary h2 { margin: 0; font-size: 1.35rem; }
+  .fold summary::after { content: "+"; color: var(--db-accent); font-size: 1.3rem; }
+  .fold[open] summary::after { content: "\2212"; }
+  .fold[open] summary { margin-bottom: 14px; }
+  .fold { border-top: 1px solid var(--db-border); padding-top: 20px; margin-top: 28px; }
+  .one-line { margin: 0; font-size: .85rem; white-space: pre-wrap; word-break: break-all; }
+</style>

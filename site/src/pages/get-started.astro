@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import Terminal from '../components/mocks/Terminal.astro';
+import StepMock from '../components/mocks/StepMock.astro';
+import AppMock from '../components/mocks/AppMock.astro';
+---
+<Base title="Get started" description="A beginner guide to Decibel: get the client, create your account, make a backup, join a server, set up your profile and switch accounts.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>From zero to chatting</h1>
+      <p>Five small steps. Take your time. The pictures below are illustrations of the app, so yours may look a little different.</p>
+    </div>
+
+    <div class="callout">
+      <p><strong>You will need</strong> a computer, about ten minutes, and an invite link from someone who runs a server. You can do steps 1 and 2 without the link.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step" id="client">
+        <div>
+          <h3>Install the app</h3>
+          <p>The app is what you chat with. It runs on your own computer, so your keys stay with you. It updates itself when a new version is out.</p>
+          <ol>
+            <li>Open the <a href="/download">Download page</a>.</li>
+            <li><b>Windows:</b> run the installer. <b>Linux:</b> take the AppImage, allow it to run as a program, then open it.</li>
+            <li>Decibel opens and greets you.</li>
+          </ol>
+          <p class="note">The installer is not code-signed yet, so Windows may show a blue SmartScreen box. Choose "More info", then "Run anyway". You can check the file with the checksum on the download page.</p>
+          <div class="btn-row"><a class="btn primary" href="/download">Go to Download</a></div>
+        </div>
+        <div>
+          <Terminal lines={[
+            { p: true, t: 'chmod +x Decibel_amd64.AppImage' },
+            { p: true, t: './Decibel_amd64.AppImage' },
+          ]} />
+          <p class="faint" style="font-size:.9rem;margin-top:10px">Only needed on Linux if double-clicking does not work. On a Mac, run the server download with <code>decibel client --open</code> and Decibel opens in your browser, from your own computer.</p>
+        </div>
+      </li>
+
+      <li class="step" id="account">
+        <div>
+          <h3>Create your account, and make a backup</h3>
+          <p>Your account is a key, made on your device. There is no email and no phone number. Pick any label you like. Only you see it.</p>
+          <p>Then make a backup. Open Settings, choose Export backup and pick a passphrase. The file holds all your accounts. Restore it on your laptop too, and your private messages reach both devices.</p>
+          <p class="note">If you lose this device and have no backup, your accounts are gone. Nobody can restore them for you, because nobody else has them. Keep the file and the passphrase in two different safe places.</p>
+        </div>
+        <div style="display:grid;gap:16px">
+          <StepMock kind="account" />
+          <StepMock kind="backup" />
+        </div>
+      </li>
+
+      <li class="step" id="join">
+        <div>
+          <h3>Join with an invite, and compare the fingerprint</h3>
+          <p>Paste the invite link into Decibel. You will see the server's label and its fingerprint, a short string of letters and numbers.</p>
+          <p>Ask the host to read their fingerprint to you, by voice or in another chat. If the two match, you are talking to the real server. Then press Join.</p>
+          <p>You join as your main identity, so friends recognise you on every server. If you want a server kept apart from the rest, join it with a separate account: Decibel offers "New account just for this server" right there.</p>
+          <p class="note">If it does not match, do not join. Tell the host.</p>
+        </div>
+        <StepMock kind="join" />
+      </li>
+
+      <li class="step" id="profile">
+        <div>
+          <h3>Set up your profile</h3>
+          <p>Open your profile. Add a picture, a name and a few words about you. You can pick a calm effect too, or none.</p>
+          <p>Your profile belongs to you. Each server only shows a copy, and you can change what it sees at any time.</p>
+        </div>
+        <StepMock kind="profile" />
+      </li>
+
+      <li class="step" id="switch">
+        <div>
+          <h3>Switch accounts</h3>
+          <p>Want a quiet account for one place and a main account for others? Make another account and switch with one key press, <code>Ctrl+Alt+A</code>, or from the account list.</p>
+          <p>Each account keeps its own servers, friends and messages. The app keeps them apart for you.</p>
+        </div>
+        <StepMock kind="switch" />
+      </li>
+    </ol>
+
+    <section class="section">
+      <h2>You are in</h2>
+      <p>This is what you will see. Home is at the top of the rail on the left, with your friends and private messages. Your servers sit below it.</p>
+      <AppMock />
+      <div class="grid cols-2" style="margin-top:20px">
+        <div class="card"><h3>Want your own server?</h3><p>Hosting takes one download and a few settings.</p><div class="btn-row" style="margin-top:12px"><a class="btn" href="/host">Host a server</a></div></div>
+        <div class="card"><h3>Questions?</h3><p>Lost keys, privacy, what the host can see, and more.</p><div class="btn-row" style="margin-top:12px"><a class="btn" href="/faq">Read the FAQ</a></div></div>
+      </div>
+    </section>
+  </div>
+</Base>

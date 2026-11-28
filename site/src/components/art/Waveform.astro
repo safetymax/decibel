@@ -1,0 +1,58 @@
+---
+// A recorded-voice waveform over a decibel scale: the name, drawn. Bars are generated from a fixed
+// seed, so the picture is the same on every build. The loud part sits under "game night".
+const N = 260, W = 1600, H = 170, mid = 76;
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+// Envelope: quiet start (whisper), talk, a loud burst (game night), trailing off.
+const env = (t: number) =>
+  0.08 + 0.25 * Math.exp(-((t - 0.25) ** 2) / 0.012) + 0.42 * Math.exp(-((t - 0.52) ** 2) / 0.02) + 0.95 * Math.exp(-((t - 0.76) ** 2) / 0.006);
+const bars = Array.from({ length: N }, (_, i) => {
+  const t = i / (N - 1);
+  const a = Math.min(1, env(t) * (0.55 + 0.45 * rnd()));
+  // Gentle idle movement (Max 2026-11-26): each bar breathes slowly with its own timing; not real audio.
+  // Gentle idle movement (Max 2026-11-26): one slow swell travels across the bars (neighbors move
+  // together, so it reads smooth, not jittery). Not real audio.
+  return { x: (i + 0.5) * (W / N), h: Math.max(1.5, a * 66), t, d: (-(t * 2.5) * 7).toFixed(2) };
+});
+const scale = [
+  { db: 0, t: 0.0 }, { db: 30, t: 0.25, word: 'whisper' }, { db: 60, t: 0.52, word: 'conversation' },
+  { db: 85, t: 0.76, word: 'game night' }, { db: 110, t: 0.95, word: 'concert' },
+];
+const tone = (t: number) => (t > 0.7 && t < 0.82 ? 'hot' : t > 0.42 && t < 0.62 ? 'warm' : 'cool');
+---
+<figure class="wave" aria-label="A voice recording as a waveform over a decibel scale: whisper at 30 dB, conversation at 60 dB, game night at 85 dB, concert at 110 dB.">
+  <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    {bars.map((b) => (
+      <rect class={tone(b.t)} x={b.x - 1.7} y={mid - b.h} width="3.4" height={b.h * 2} rx="1.7" style={`--d:${b.d}s`} />
+    ))}
+    <line class="axis" x1="0" x2={W} y1={H - 30} y2={H - 30} />
+    {Array.from({ length: 49 }, (_, i) => (
+      <line class="tick" x1={(i / 48) * W} x2={(i / 48) * W} y1={H - 30} y2={H - 30 + (i % 4 ? 5 : 10)} />
+    ))}
+  </svg>
+  <div class="labels">
+    {scale.map((s) => (
+      <span style={`left:${s.t * 100}%`} class={s.t > 0.9 ? 'end' : s.t === 0 ? 'start' : ''}><b>{s.db} dB</b>{s.word && <i>{s.word}</i>}</span>
+    ))}
+  </div>
+</figure>
+<style>
+  .wave { margin: 0; position: relative; }
+  .wave svg { display: block; width: 100%; height: clamp(100px, 12vw, 190px); }
+  rect { transform-box: fill-box; transform-origin: center; animation: swell 7s ease-in-out var(--d) infinite; }
+  @keyframes swell { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.72); } }
+  @media (prefers-reduced-motion: reduce) { rect { animation: none; } }
+  rect.cool { fill: var(--db-text-3); opacity: .45; }
+  rect.warm { fill: var(--db-highlight); opacity: .85; }
+  rect.hot { fill: var(--db-accent); }
+  .axis { stroke: var(--db-border); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .tick { stroke: var(--db-text-3); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .6; }
+  .labels { position: relative; height: 2.6em; margin-top: -14px; font: .78rem/1.25 var(--db-font-mono); color: var(--db-text-3); }
+  .labels span { position: absolute; transform: translateX(-50%); white-space: nowrap; text-align: center; }
+  .labels span.start { transform: none; text-align: left; padding-left: var(--gutter, 16px); }
+  .labels span.end { transform: translateX(-100%); text-align: right; padding-right: var(--gutter, 16px); }
+  .labels b { display: block; font-weight: 600; color: var(--db-text-2); }
+  .labels i { font-style: normal; }
+  @media (max-width: 640px) { .labels span:nth-child(1), .labels span:nth-child(3), .labels span:nth-child(5) { display: none; } }
+</style>

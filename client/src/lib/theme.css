@@ -1,0 +1,75 @@
+/* Brand tokens (colors, fonts, radii) live in tokens.css = brand/tokens.css. This file adds layout/motion tokens and base styles. */
+:root {
+  --db-rail-width: 72px;
+  --db-sidebar-width: 248px;
+  --db-members-width: 248px;
+  --db-dur-micro: 120ms;
+  --db-dur-fast: 160ms;
+  --db-dur-base: 220ms;
+  --db-dur-panel: 280ms;
+  --db-ease: cubic-bezier(0.2, 0, 0, 1);
+  --db-ease-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --db-ease-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --db-transition: var(--db-dur-micro) var(--db-ease);
+}
+
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; margin: 0; }
+body { background: var(--db-bg); color: var(--db-text); font: var(--db-font-size)/1.45 var(--db-font); -webkit-font-smoothing: antialiased; overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: var(--db-text); }
+a { color: var(--db-accent); }
+::selection { background: var(--db-accent-soft); }
+:focus-visible { outline: 2px solid var(--db-accent); outline-offset: 2px; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--db-surface-3); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+
+.btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; background: var(--db-surface-3); color: var(--db-text); padding: 8px 14px; border-radius: var(--db-radius); transition: background var(--db-transition); white-space: nowrap; }
+.btn:hover { background: #30333f; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn.primary { background: var(--db-accent); color: var(--db-accent-text); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.danger { background: var(--db-danger-soft); color: var(--db-danger); }
+.btn.ghost { background: transparent; }
+.btn.ghost:hover { background: var(--db-hover); }
+.btn.small { padding: 4px 10px; font-size: 0.8125rem; }
+.icon-btn { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 0; background: transparent; color: var(--db-text-2); border-radius: var(--db-radius); }
+.icon-btn:hover { background: var(--db-hover); color: var(--db-text); }
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.field > span { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--db-text-2); }
+.field small { color: var(--db-text-3); font-size: 0.7812rem; }
+.input { background: var(--db-bg); border: 1px solid var(--db-border); border-radius: var(--db-radius); padding: 9px 11px; outline: none; width: 100%; }
+.input:focus { border-color: var(--db-accent); }
+.check { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; cursor: pointer; }
+.check input { margin-top: 3px; accent-color: var(--db-accent); }
+.muted { color: var(--db-text-2); }
+.faint { color: var(--db-text-3); }
+.mono { font-family: var(--db-font-mono); }
+.error-text { color: var(--db-danger); font-size: 0.8438rem; }
+.ok-text { color: var(--db-text-2); font-size: 0.8438rem; }
+.overlay { position: fixed; inset: 0; background: rgba(4, 5, 8, 0.72); display: grid; place-items: center; z-index: 50; padding: 16px; }
+.modal { background: var(--db-surface); border: 1px solid var(--db-border); border-radius: var(--db-radius-lg); box-shadow: var(--db-shadow); width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; }
+.modal header { padding: 20px 22px 8px; }
+.modal h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.modal .body { padding: 8px 22px 16px; }
+.modal footer { position: sticky; bottom: 0; z-index: 1; display: flex; justify-content: flex-end; gap: 8px; padding: 14px 22px; background: var(--db-surface-2); border-top: 1px solid var(--db-border); border-radius: 0 0 var(--db-radius-lg) var(--db-radius-lg); }
+.fp-grid { display: grid; grid-template-columns: repeat(4, auto); gap: 6px 10px; justify-content: start; font-family: var(--db-font-mono); font-size: 0.9375rem; letter-spacing: 0.04em; }
+.fp-grid span { background: var(--db-bg); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--db-border); }
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.75rem; background: var(--db-surface-3); color: var(--db-text-2); }
+/* Entrances: transform + opacity only. */
+@keyframes db-pop { from { opacity: 0; transform: translateY(6px) scale(0.98); } }
+@keyframes db-fade { from { opacity: 0; } }
+.modal, .menu-pop { animation: db-pop var(--db-dur-base) var(--db-ease-enter); }
+.overlay { animation: db-fade var(--db-dur-fast) var(--db-ease); }
+/* Reduced motion (OS or in-app toggle): no movement, only short fades. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: var(--db-dur-micro) !important; transition-property: opacity, background-color, color !important; }
+  .modal, .menu-pop { animation: db-fade var(--db-dur-micro) linear; }
+}
+html[data-reduce-motion] *, html[data-reduce-motion] *::before, html[data-reduce-motion] *::after { transition-duration: var(--db-dur-micro) !important; transition-property: opacity, background-color, color !important; }
+html[data-reduce-motion] .modal, html[data-reduce-motion] .menu-pop { animation: db-fade var(--db-dur-micro) linear; }
+html[data-plain-headings] { --db-font-display: var(--db-font); }
+/* Channel drag (lib/drag.svelte.ts): the lifted row follows the pointer. */
+.drag-ghost { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; list-style: none; background: var(--db-surface-3); border-radius: var(--db-radius-sm); box-shadow: var(--db-shadow); opacity: 0.95; }
+.drag-ghost .gear, .drag-ghost .grip, .drag-ghost .btn { visibility: hidden; }
+html.dragging-channel, html.dragging-channel * { cursor: grabbing !important; user-select: none !important; }

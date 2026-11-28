@@ -1,0 +1,6 @@
+{
+  "identifier": "overlay",
+  "description": "Voice overlay window: only receives the voice state from the main window",
+  "windows": ["overlay"],
+  "permissions": ["core:event:default"]
+}

@@ -1,0 +1,51 @@
+:root { --bg: #15131c; --surface: #1e1b27; --surface2: #282433; --text: #ece8f4; --text2: #c3bdd0; --text3: #8f889e; --accent: #ff8f7e; --accent-text: #1a1220;
+  --border: #322d3e; --ok: #8fd19e; --warn: #f3d67a; --danger: #ff7a7a; --radius: 10px; --font: system-ui, sans-serif; --font-name: var(--font); --font-display: Georgia, serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 var(--font); overflow: hidden; }
+body { display: flex; flex-direction: column; }
+.top { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.round { color: var(--text3); font-size: 0.8rem; min-width: 80px; }
+.hint { flex: 1; text-align: center; font: 600 1.15rem var(--font-name); letter-spacing: 0.25em; }
+.hint.word { letter-spacing: 0.04em; color: var(--accent); }
+.timer { min-width: 80px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text2); }
+.timer.low { color: var(--warn); }
+.main { flex: 1; min-height: 0; display: flex; gap: 10px; padding: 10px; }
+.left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.stagebox { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.stage { position: relative; aspect-ratio: 4 / 3; width: min(100%, calc((100vh - 150px) * 4 / 3)); background: #fbfaf7; border-radius: var(--radius); overflow: hidden; touch-action: none; }
+.stage.drawer { cursor: crosshair; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; color: #2a2433; background: rgb(251 250 247 / .92); }
+.overlay:empty { display: none; }
+.overlay h2 { margin: 0; font: 600 1.4rem var(--font-display); }
+.overlay p { margin: 0; color: #5a5366; }
+.overlay .choices { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.overlay button, .btn { font: 600 0.95rem var(--font); padding: 8px 16px; border-radius: 8px; border: 0; background: var(--accent); color: var(--accent-text); cursor: pointer; }
+.overlay button.ghost { background: #e9e5ef; color: #2a2433; }
+.tools { display: flex; align-items: center; gap: 6px; }
+.tools button { border: 0; background: var(--surface2); color: var(--text); border-radius: 8px; cursor: pointer; font: 600 0.85rem var(--font); }
+.size { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; }
+.size.on { background: var(--accent); color: var(--accent-text); }
+.size i { display: block; border-radius: 50%; background: currentColor; }
+.txt { padding: 7px 12px; }
+.grow { flex: 1; }
+.colors { display: flex; gap: 4px; }
+.colors button { width: 26px; height: 26px; border-radius: 50%; padding: 0; border: 2px solid transparent; }
+.colors button[aria-checked='true'] { border-color: var(--text); }
+.guess { display: flex; gap: 8px; }
+.guess input { flex: 1; min-width: 0; font: inherit; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+.side { width: 220px; flex: none; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.players { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.players li { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; background: var(--surface); }
+.players li.drawing { box-shadow: inset 0 0 0 2px var(--accent); }
+.players li.solved { background: color-mix(in srgb, var(--ok) 18%, var(--surface)); }
+.players .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-name); }
+.players .pts { font-variant-numeric: tabular-nums; color: var(--text2); }
+.feed { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 0.85rem; }
+.feed li { color: var(--text2); overflow-wrap: anywhere; }
+.feed li b { color: var(--text); font-family: var(--font-name); }
+.feed li.good { color: var(--ok); }
+.feed li.close { color: var(--warn); }
+.msg { margin: 0; padding: 8px 12px; color: var(--text2); }
+@media (max-width: 640px) { .main { flex-direction: column; } .side { width: auto; flex: 0 0 140px; flex-direction: row; } .players, .feed { flex: 1; } }
