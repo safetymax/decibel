@@ -100,7 +100,7 @@
     {/if}
     {#if watched.length + (mine ? 1 : 0) > 1}<button class="btn small" onclick={() => (screen.stage = focus ? null : (watched[0]?.token ?? mine))}><Icon name={focus ? 'list' : 'expand'} size={14} /> {focus ? 'Show all' : 'Focus one'}</button>{/if}
     <button class="btn small" class:on={app.panel === 'voicechat'} onclick={() => (app.panel = app.panel === 'voicechat' ? 'members' : 'voicechat')}>
-      <Icon name="thread" size={14} /> Chat{#if server.unread[voice.channelId] && app.panel !== 'voicechat'}<i class="newdot" title="New messages"></i>{/if}</button>
+      <Icon name="thread" size={14} /> Room chat{#if server.unread[voice.channelId] && app.panel !== 'voicechat'}<i class="newdot" title="New messages"></i>{/if}</button>
     <button class="btn small" onclick={() => (screen.room = false)}><Icon name="hash" size={14} /> Back to chat</button>
   </header>
 
@@ -155,7 +155,8 @@
       <div class="arow">{#each audience as p (p.token)}{@render person(p, true)}{/each}</div>
     </div>
   {:else}
-    <div class="grid" class:many={watched.length + (mine ? 1 : 0) + people.length > 4}>
+    {@const tiles = watched.length + (mine ? 1 : 0) + people.length}
+    <div class="grid" class:many={tiles > 4} class:four={tiles === 4} class:trio={tiles === 3}>
       {#if mine}<StreamTile {server} token={mine} quality={screen.sharing ?? ''} self />{/if}
       {#each watched as p (p.token)}<StreamTile {server} token={p.token} quality={p.share_quality} />{/each}
       {#each people as p (p.token)}{@render person(p)}{/each}
@@ -164,19 +165,29 @@
 </section>
 
 <style>
-  .room { flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--db-rail); }
-  header { height: 48px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--db-border); background: var(--db-bg); color: var(--db-text-2); }
-  h1 { margin: 0; font: 600 1.0625rem var(--db-font-display); color: var(--db-text); }
+  .room { container-type: inline-size; flex: 1; min-height: 0; display: flex; flex-direction: column; background: var(--db-rail); }
+  header { min-height: 48px; padding-block: 4px; flex-wrap: wrap; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--db-border); background: var(--db-bg); color: var(--db-text-2); }
+  h1 { overflow-wrap: anywhere; min-width: 0; margin: 0; font: 600 1.0625rem var(--db-font-display); color: var(--db-text); }
   .grow { flex: 1; }
-  .grid { flex: 1; min-height: 0; overflow: auto; padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(320px, 520px)); grid-auto-rows: minmax(180px, 280px); align-content: center; justify-content: center; }
-  .grid.many { grid-auto-rows: 220px; align-content: start; }
+  .grid { flex: 1; min-height: 0; overflow: auto; padding: 14px; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr)); grid-auto-rows: minmax(160px, 280px); align-content: center; justify-content: center; }
+  .grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.many { grid-auto-rows: 198px; align-content: start; }
+  @container (max-width: 659px) {
+    .grid.trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid.trio > :global(:last-child) { grid-column: 1 / -1; width: calc(50% - 5px); justify-self: center; }
+  }
+  @container (max-width: 370px) {
+    .grid.trio, .grid.four { grid-template-columns: 1fr; }
+    .grid.trio > :global(:last-child) { width: 100%; }
+  }
   .tile { border-radius: var(--db-radius); min-width: 0; min-height: 0; }
   /* Each person's tile takes a soft tint of their picture's edge color (Max), so tiles feel like them. */
-  .person { position: relative; background: linear-gradient(160deg, color-mix(in srgb, var(--tile, var(--db-surface-2)) 34%, var(--db-surface-2)), color-mix(in srgb, var(--tile, var(--db-surface-2)) 14%, var(--db-surface-2))); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 12px; /* room for the speaking ring above the name */ box-shadow: inset 0 0 0 2px transparent; transition: box-shadow 160ms ease; }
+  .person { position: relative; background: linear-gradient(160deg, color-mix(in srgb, var(--tile, var(--db-surface-2)) 34%, var(--db-surface-2)), color-mix(in srgb, var(--tile, var(--db-surface-2)) 14%, var(--db-surface-2))); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 12px; /* room for the speaking ring above the name */ box-shadow: inset 0 0 0 2px transparent;  }
+  .person.speaking { box-shadow: inset 0 0 0 2px var(--db-ok); }
   .net { display: inline-flex; }
   .net.weak { color: var(--db-warn); }
   .net.bad { color: var(--db-danger); }
-  :global([data-reduce-motion]) .person { transition: none; }
+
   .nm { font: 600 0.9375rem var(--db-font-name); color: var(--db-text); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .marks { position: absolute; top: 8px; right: 10px; display: flex; gap: 4px; color: var(--db-danger); }
   .note { font-size: 0.75rem; color: var(--db-accent); }

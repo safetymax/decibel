@@ -1,5 +1,8 @@
 /* Decibel brand tokens: "Dusk". Source of truth for the client and the website. See brand/BRAND.md. */
 :root {
+  --db-poster: #ff8069;
+  --db-poster-ink: #29162a;
+  --db-poster-paper: #ffe8b2;
   --db-font: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
   --db-font-display: "Fraunces Variable", "Fraunces", Georgia, serif; /* big headings only */
   --db-font-name: var(--db-font); /* names, initials, small headers (Max 2026-11-25: no serif there) */

@@ -1,5 +1,6 @@
 import { mount } from 'svelte'
-import '@fontsource-variable/fraunces'
+import '@fontsource-variable/fraunces/full.css'
+import '@fontsource-variable/fraunces/full-italic.css'
 import '@fontsource-variable/atkinson-hyperlegible-next'
 import '@fontsource-variable/jetbrains-mono'
 // Name style fonts (Self Expression Update): bundled, never fetched. Latin only to keep the app small.

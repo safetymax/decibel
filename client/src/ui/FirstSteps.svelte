@@ -44,25 +44,28 @@
 {/if}
 
 <style>
-  .check { display: block; padding: 14px 16px; border: 1px solid var(--db-border); border-radius: var(--db-radius-lg, 12px); background: var(--db-surface); margin-bottom: 16px; }
-  .slimline { display: flex; align-items: center; gap: 12px; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--db-border); border-radius: 0; background: none; font-size: 0.875rem; }
+  /* Setup sits below activity on Home: calm surface, compact, never a billboard. */
+  .check { display: block; padding: 12px 16px; border: 1px solid var(--db-border); border-radius: var(--db-radius-lg, 12px); background: var(--db-surface); margin-bottom: 16px; }
+  .slimline { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 4px; border: 0; border-top: 1px solid var(--db-border); border-radius: 0; background: none; font-size: 0.875rem; }
+  .slimline .icon-btn, .hd .icon-btn { min-width: 28px; min-height: 28px; display: inline-grid; place-items: center; }
   .bar.mini { width: 80px; margin: 0; flex: none; }
   .nx { color: var(--db-text-2); }
   .lnk { border: 0; background: none; padding: 0; color: var(--db-accent); font: inherit; cursor: pointer; text-decoration: underline; }
   .lnk.small { font-size: 0.75rem; color: var(--db-text-3); }
   .dc { margin: 10px 0 0; font-size: 0.8125rem; }
   .hd { display: flex; align-items: baseline; gap: 10px; }
-  h2 { margin: 0; font-size: 1rem; }
+  h2 { margin: 0; font-size: 1rem; font-weight: 700; color: var(--db-text); text-transform: none; letter-spacing: 0; }
   .grow { flex: 1; }
   .small { font-size: 0.75rem; }
   .bar { height: 4px; border-radius: 2px; background: var(--db-surface-3); margin: 8px 0 10px; overflow: hidden; }
-  .bar i { display: block; height: 100%; background: var(--db-ok); transition: width 300ms ease; }
+  .bar i { display: block; height: 100%; background: var(--db-ok); transition: width 220ms ease; }
   :global([data-reduce-motion]) .bar i { transition: none; }
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-  li { display: flex; align-items: center; gap: 10px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 20px; }
+  li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 4px 0; }
+  li .btn { flex: none; }
   .tick { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--db-surface-3); color: var(--db-text-3); }
   li.done .tick { background: color-mix(in srgb, var(--db-ok) 25%, transparent); color: var(--db-ok); }
   li.done b { text-decoration: line-through; color: var(--db-text-3); }
-  .tx { flex: 1; display: flex; flex-direction: column; line-height: 1.3; }
+  .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
   .tx small { font-size: 0.8125rem; }
 </style>

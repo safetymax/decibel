@@ -9,7 +9,7 @@
   let { server, channel = null, parentId = null, kind: startKind = 'text', onclose }:
     { server: ServerState; channel?: Channel | null; parentId?: number | null; kind?: 'text' | 'voice' | 'category' | 'app' | 'forum'; onclose: () => void } = $props()
   const editing = !!channel
-  let kind = $state<'text' | 'voice' | 'category' | 'app' | 'forum' | 'wiki'>(channel?.kind ?? startKind)
+  let kind = $state<Channel['kind']>(channel?.kind ?? startKind)
   // Apps the host installed on this server (folders in data/apps); app channels show one of them.
   let installed = $state<{ id: string; name: string; description: string }[]>([])
   let appId = $state(channel?.app ?? '')

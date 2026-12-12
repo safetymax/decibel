@@ -3,13 +3,22 @@ import Base from '../layouts/Base.astro';
 import Terminal from '../components/mocks/Terminal.astro';
 import StepMock from '../components/mocks/StepMock.astro';
 import AppMock from '../components/mocks/AppMock.astro';
+import PosterStrip from '../components/PosterStrip.astro';
 ---
 <Base title="Get started" description="A beginner guide to Decibel: get the client, create your account, make a backup, join a server, set up your profile and switch accounts.">
-  <div class="wrap">
-    <div class="page-head">
-      <h1>From zero to chatting</h1>
-      <p>Five small steps. Take your time. The pictures below are illustrations of the app, so yours may look a little different.</p>
+  <PosterStrip
+    title="From zero to chatting"
+    eyebrow="Get started"
+    lead="Five small steps: install the app, make your account and its backup, join with an invite, set up your profile and learn to switch accounts."
+    rosie="night-curious"
+  >
+    <div class="btn-row">
+      <a class="btn ink" href="/download">Get the desktop app</a>
+      <a class="btn ink-line" href="#join">Join with an invite</a>
     </div>
+  </PosterStrip>
+  <div class="wrap">
+    <p class="muted intro">Take your time. The pictures below are illustrations of the app, so yours may look a little different.</p>
 
     <div class="callout">
       <p><strong>You will need</strong> a computer, about ten minutes, and an invite link from someone who runs a server. You can do steps 1 and 2 without the link.</p>
@@ -91,3 +100,7 @@ import AppMock from '../components/mocks/AppMock.astro';
     </section>
   </div>
 </Base>
+<style>
+  .intro { margin: 28px 0 18px; }
+  #join { scroll-margin-top: 16px; }
+</style>

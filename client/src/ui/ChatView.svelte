@@ -161,7 +161,7 @@
           </div>
         {/if}
         {#if server.isStandIn(g) && g.origin}
-          <span class="av hook imported" title={isLink(g.origin) ? `From ${originName(g.origin)} (linked channel)` : `Moved over from ${originName(g.origin)}`} style:width={app.settings.compact ? '28px' : '40px'} style:height={app.settings.compact ? '28px' : '40px'}>{g.webhook.slice(0, 1).toUpperCase()}</span>
+          <span class="av hook imported" title={isLink(g.origin) ? `From ${originName(g.origin)} (linked channel)` : `Moved over from ${originName(g.origin)}`} style:width={app.settings.compact ? '28px' : '40px'} style:height={app.settings.compact ? '28px' : '40px'}>{(g.webhook ?? '?').slice(0, 1).toUpperCase()}</span>
         {:else if server.isStandIn(g)}
           <span class="av hook" title="Posted by a webhook" style:width={app.settings.compact ? '28px' : '40px'} style:height={app.settings.compact ? '28px' : '40px'}><Icon name="link" size={app.settings.compact ? 14 : 18} /></span>
         {:else}
@@ -212,7 +212,8 @@
   .on { color: var(--db-text); }
   .scroll { flex: 1; overflow-y: auto; overflow-anchor: none; padding: 8px 0 6px; }
   .start { padding: 16px 16px 20px; }
-  .start h2 { margin: 8px 0 4px; }
+  .start h2 { margin: 8px 0 4px; font: 650 1.5rem/1.15 var(--db-font-display); overflow-wrap: anywhere; }
+  .start::before { content: ''; display: block; width: 32px; height: 4px; background: var(--db-accent); border-radius: 2px; }
   .start p { margin: 0; }
   .group { position: relative; margin-top: 8px; }
   /* Above the message rows: their hover/mention backgrounds span the full width and would paint over it. */

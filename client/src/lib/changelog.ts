@@ -13,6 +13,22 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.14.0',
+    date: '2026-12-12',
+    big: true,
+    title: 'The New Look Update',
+    moth: 'hello',
+    highlights: [
+      { icon: 'palette', title: 'A new look', text: 'A new Decibel logo and app icon, and Rosie the moth has been redrawn. Your theme, accent color and Mascot setting stay as they were.' },
+      { icon: 'signal', title: 'Home shows who is here', text: 'If people are in a voice room, Home puts that room first with their pictures and one button to join or return to the call.' },
+      { icon: 'mic', title: 'Calmer voice rooms', text: 'Tiles fit the window for 1 to 4 people, three people sit side by side, and the chat button now says Room chat.' },
+    ],
+    changes: [
+      'First start and joining with an invite were redone: the account step explains what a local account is, and restoring from a backup file is right next to it.',
+      'Hosts: the admin panel uses the new logo and moth too (needs server 0.14.0).',
+    ],
+  },
+  {
     version: '0.13.11',
     date: '2026-11-28',
     changes: [
@@ -240,6 +256,7 @@ export const CHANGELOG: Release[] = [
   },
   {
     version: '0.10.0',
+    changes: [],
     date: '2026-11-26',
     big: true,
     title: 'The Community Update',

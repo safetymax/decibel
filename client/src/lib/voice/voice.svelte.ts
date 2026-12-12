@@ -157,7 +157,7 @@ export class VoiceState {
 
   private makeEngine(): VoiceEngine {
     const o = this.engineOptions()
-    const e = nativeFactory ? nativeFactory(o) : new BrowserEngine(o)
+    const e: VoiceEngine = nativeFactory ? nativeFactory(o) : new BrowserEngine(o)
     e.onLevel((db) => { this.level = db; this.applyTransmit() })
     e.onGate((open) => { if (this.wantGate() === 'vad') this.transmitting = open })
     this.lastGate = ''

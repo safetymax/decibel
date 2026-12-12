@@ -5,8 +5,15 @@
   --measure: 66ch;
   --wrap: 1440px;
   --gutter: clamp(16px, 4vw, 56px);
+  /* Poster: a fixed local pair, the same in Dusk and Dawn (brand/BRAND.md). Never cream text on coral. */
+  --poster-paper: var(--db-poster);
+  --poster-ink: var(--db-poster-ink);
+  --poster-ink-hover: #3d2340;
+  --poster-cream: var(--db-poster-paper);
+  --poster-gutter: calc(min(100vw, 2100px) * .06);
   color-scheme: dark;
 }
+[hidden] { display: none !important; }
 :root[data-theme="light"] { color-scheme: light; }
 @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { color-scheme: light; } }
 
@@ -42,7 +49,7 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
 .site-header.bare { position: absolute; inset: 0 0 auto 0; background: transparent; border-color: transparent; }
 .bar { display: flex; align-items: center; gap: 8px 18px; padding-top: 12px; padding-bottom: 12px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--db-text); margin-right: auto; }
-.wordmark { font-family: var(--db-font-display); font-weight: 600; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.wordmark { font-family: var(--db-font-display); font-style: normal; font-weight: 640; font-size: 1.45rem; letter-spacing: -0.05em; line-height: 1; }
 .site-header ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 2px; }
 .site-header nav a { display: inline-block; padding: 8px 12px; color: var(--db-text-2); text-decoration: none; border-radius: var(--db-radius); font-size: .98rem; }
 .site-header nav a:hover { background: var(--db-hover); color: var(--db-text); }
@@ -54,6 +61,62 @@ pre code { background: none; border: 0; padding: 0; font-size: .86rem; line-heig
   .bar { flex-wrap: wrap; }
   .site-header nav { order: 3; flex-basis: 100%; }
   .site-header nav a { padding: 6px 10px; }
+}
+
+/* Poster zone: coral paper with plum ink, identical in both themes. */
+.poster-zone { background: var(--poster-paper); color: var(--poster-ink); }
+.poster-zone :focus-visible { outline: 2px solid var(--poster-ink); outline-offset: 2px; }
+.poster-zone a:not(.btn) { color: var(--poster-ink); text-decoration-thickness: 1px; }
+.poster-zone a:not(.btn):hover { color: var(--poster-ink); text-decoration-thickness: 2px; }
+.poster-zone code { background: transparent; border-color: color-mix(in srgb, var(--poster-ink) 45%, transparent); color: var(--poster-ink); }
+/* Signal D on coral sits on a plum tile, with the night colour pair. */
+.mark-tile { display: inline-grid; place-items: center; flex: none; background: var(--poster-ink); padding: 4px; border-radius: 10px 10px 10px 3px; --db-accent: #ff816c; --db-highlight: #ffda87; }
+.mark-tile .mark { display: block; }
+
+/* Poster header: sits on the same coral field as the hero below it. */
+.site-header.poster { background: var(--poster-paper); color: var(--poster-ink); border-bottom-color: transparent; }
+.site-header.poster .bar { max-width: 2100px; padding: max(16px, 1.6vw) var(--poster-gutter) 6px; gap: 10px 12px; }
+.site-header.poster .brand { color: var(--poster-ink); gap: 8px; }
+.site-header.poster .wordmark { font-size: clamp(1.5rem, 2.2vw, 2rem); }
+.site-header.poster ul { gap: 12px; }
+.site-header.poster nav a { color: var(--poster-ink); border: 1px solid var(--poster-ink); padding: 8px 15px; font-weight: 600; font-size: .95rem; }
+.site-header.poster nav a:hover,
+.site-header.poster nav a[aria-current="page"] { background: var(--poster-ink); color: var(--poster-cream); }
+.site-header.poster .nav-dl { background: var(--poster-ink); border-color: var(--poster-ink); color: var(--poster-cream); min-height: 42px; padding: 8px 16px; }
+.site-header.poster .nav-dl:hover { background: var(--poster-ink-hover); filter: none; color: var(--poster-cream); }
+.site-header.poster .theme-toggle { color: var(--poster-ink); border-color: var(--poster-ink); width: 42px; height: 42px; }
+.site-header.poster .theme-toggle:hover { background: var(--poster-ink); color: var(--poster-cream); }
+@media (max-width: 720px) {
+  .site-header.poster .bar { padding: 18px 5vw 4px; }
+  .site-header.poster ul { gap: 6px; flex-wrap: wrap; }
+  .site-header.poster nav a { padding: 5px 11px; font-size: .88rem; }
+  .site-header.poster .nav-dl { min-height: 40px; padding: 6px 13px; }
+  .site-header.poster .theme-toggle { width: 40px; height: 40px; }
+}
+
+/* Poster buttons: solid ink with a cream label, transparent ink outline as the second action. */
+.btn.ink { background: var(--poster-ink); border-color: var(--poster-ink); color: var(--poster-cream); }
+.btn.ink:hover { background: var(--poster-ink-hover); color: var(--poster-cream); }
+.btn.ink-line { background: transparent; border-color: var(--poster-ink); color: var(--poster-ink); }
+.btn.ink-line:hover { background: var(--poster-ink); color: var(--poster-cream); }
+
+/* Poster strip: the compressed composition for page openings (download, get started, host, press). */
+.strip { container-type: inline-size; overflow: hidden; overflow: clip; }
+.strip-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px 32px; padding-top: clamp(28px, 4.5vw, 56px); padding-bottom: clamp(28px, 4.5vw, 52px); }
+.strip-eyebrow { margin: 0 0 6px; font-size: .82rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.strip-title { margin: 0; font-family: var(--db-font-display); font-style: italic; font-weight: 850; font-size: clamp(2.5rem, 7cqw, 5.4rem); line-height: 1; letter-spacing: -0.045em; font-variation-settings: "opsz" 144, "SOFT" 90, "WONK" 1; padding-bottom: .06em; max-width: 16ch; }
+.strip-lead { margin: 12px 0 0; font-size: clamp(1.05rem, 1.6cqw, 1.25rem); line-height: 1.4; max-width: 46ch; }
+.strip-facts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: .88rem; font-weight: 600; }
+.strip-facts li:not(:last-child)::after { content: "\00b7"; padding: 0 10px; }
+.strip .btn-row { margin-top: 20px; gap: 10px; }
+.strip-rosie { display: block; width: clamp(96px, 20cqw, 260px); height: auto; transform: rotate(8deg); pointer-events: none; user-select: none; }
+@container (max-width: 560px) {
+  .strip-in { grid-template-columns: minmax(0, 1fr) 76px; align-items: start; gap: 8px 12px; }
+  .strip-in > .strip-rosie { width: 76px; margin-top: 4px; grid-column: 2; grid-row: 1; }
+  .strip-copy { display: contents; }
+  .strip-copy > :first-child { grid-column: 1; }
+  .strip-copy > :not(:first-child) { grid-column: 1 / -1; }
+  .strip-title { font-size: 11cqw; }
 }
 
 /* Footer */

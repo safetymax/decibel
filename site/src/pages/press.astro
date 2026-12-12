@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import { OPERATOR } from '../data/legal';
+import PosterStrip from '../components/PosterStrip.astro';
+// Screenshots come from tools/site/shots.sh (real app, demo server "Friday Club"). Rerun it after UI changes.
+const SHOTS = [
+  { file: 'chat.png', caption: 'A text channel, dark theme (Dusk)' },
+  { file: 'chat-dawn.png', caption: 'The same channel, light theme (Dawn)' },
+  { file: 'voice.png', caption: 'A voice room with three people talking' },
+  { file: 'home.png', caption: 'Home: friends, servers and what is happening' },
+  { file: 'profile.png', caption: 'A member profile in a text channel' },
+  { file: 'welcome.png', caption: 'Creating an account on this computer' },
+];
+---
+<Base title="Press kit" description="Decibel press kit: short and long description, facts, screenshots, logo and contact.">
+  <PosterStrip
+    title="Press kit"
+    eyebrow="Decibel · self-hosted voice and chat"
+    lead="Your server. Your sound. Everything you need to write about Decibel. All screenshots show the real app. Use them freely."
+    rosie="night-rosie"
+  >
+    <div class="btn-row">
+      <a class="btn ink" href="#screenshots">Screenshots</a>
+      <a class="btn ink-line" href="#logo">Logo and artwork</a>
+    </div>
+  </PosterStrip>
+  <div class="wrap">
+
+    <section class="section prose">
+      <h2>In one sentence</h2>
+      <blockquote><p>Decibel is free, open-source chat and voice for friend groups and communities, on a server they run themselves, with no company in the middle.</p></blockquote>
+
+      <h2>In one paragraph</h2>
+      <p>Decibel is a desktop app for text chat, voice, screen sharing and watching videos together, in the spirit of Discord and TeamSpeak. The difference is who is in charge: there is no Decibel company service. A group runs its own server on a home PC, a Raspberry Pi or a small rented server, with a one-click installer and an admin panel. Accounts are keys stored on the user's own device, so no one asks for an email, a phone number or an ID. Private messages are end-to-end encrypted, and the app tells people plainly what the host of a server can see. Decibel is free software under the AGPL and is made by one developer in Munich, Germany, with Claude, an AI coding assistant.</p>
+
+      <h2>Facts</h2>
+      <table>
+        <tbody>
+          <tr><td>Made by</td><td>One developer in Munich, Germany, with Claude (AI coding assistant)</td></tr>
+          <tr><td>Price</td><td>Free. No subscription, no paid tier, no ads, no tracking</td></tr>
+          <tr><td>Licence</td><td>AGPL-3.0, <a href="https://github.com/safetymax/decibel">source on GitHub</a></td></tr>
+          <tr><td>Desktop app</td><td>Windows and Linux. No Mac app yet</td></tr>
+          <tr><td>Server</td><td>Windows, Linux, Raspberry Pi, Docker</td></tr>
+          <tr><td>Built with</td><td>Go (server), Svelte (app), Tauri/Rust (desktop), WebRTC (voice)</td></tr>
+          <tr><td>Features</td><td>Text channels, threads, forums, voice and screen sharing, watching videos together, encrypted private messages, profiles and themes, bots and apps, moderation tools, Discord server import</td></tr>
+          <tr><td>What the host sees</td><td>Channel posts are stored on the server and readable by its host, who can technically listen to voice too. Direct and group messages are end-to-end encrypted. Each server shows its retention and logging before people join</td></tr>
+          <tr><td>Accounts</td><td>A key made on the user's device. No email or phone number. Users keep their own backup</td></tr>
+          <tr><td>Website</td><td><a href="https://decibelchat.de">decibelchat.de</a></td></tr>
+        </tbody>
+      </table>
+
+      <h2>Why it exists</h2>
+      <p>Many people are tired of chat apps that ask for an ID, sell upgrades and keep every message on one company's servers. Older tools like TeamSpeak and Mumble put the group in charge, but feel dated. Decibel tries to give groups both: their own server and a modern app. <a href="/compare">How it compares with Discord, Stoat, Matrix and others</a>.</p>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="prose"><h2>Screenshots</h2><p>Click for full size (2560 px wide).</p></div>
+      <div class="grid cols-2">
+        {SHOTS.map((s) => (
+          <figure class="card" style="margin:0">
+            <a href={'/shots/' + s.file}><img src={'/shots/' + s.file} alt={s.caption} loading="lazy" style="width:100%;height:auto;display:block;border-radius:var(--db-radius)" /></a>
+            <figcaption class="small faint" style="margin-top:8px">{s.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="logo">
+      <div class="prose">
+        <h2>Logo and artwork</h2>
+        <p>The mark is called Signal D: a heavy D, a dot and one wave. Please don't change its shape or colours. Rosie, the moth, is Decibel's mascot.</p>
+      </div>
+      <div class="assets">
+        <figure class="asset">
+          <a class="asset-art mark-art" href="/mark.svg"><img src="/mark.svg" alt="The Decibel mark, Signal D" width="120" height="120" loading="lazy" /></a>
+          <figcaption><a href="/mark.svg">Signal D mark (SVG)</a></figcaption>
+        </figure>
+        <figure class="asset">
+          <a class="asset-art poster-zone" href="/rosie/night-hey.svg"><img src="/rosie/night-hey.svg" alt="Rosie the moth waving hello" width="480" height="372" loading="lazy" /></a>
+          <figcaption><a href="/rosie/night-hey.svg">Rosie waving (SVG)</a></figcaption>
+        </figure>
+        <figure class="asset">
+          <a class="asset-art poster-zone" href="/rosie/night-rosie.svg"><img src="/rosie/night-rosie.svg" alt="Rosie the moth, neutral pose" width="480" height="372" loading="lazy" /></a>
+          <figcaption><a href="/rosie/night-rosie.svg">Rosie (SVG)</a></figcaption>
+        </figure>
+        <figure class="asset wide">
+          <a class="asset-art" href="/og.png"><img src="/og.png" alt="Decibel social preview card" width="1200" height="630" loading="lazy" /></a>
+          <figcaption><a href="/og.png">Social preview, 1200 × 630 (PNG)</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section prose">
+
+      <h2>Contact</h2>
+      <p>Email <a href={'mailto:' + OPERATOR.email}>{OPERATOR.email}</a>. Happy to answer questions, give a demo or set up a test server for you.</p>
+    </section>
+  </div>
+</Base>
+<style>
+  #screenshots, #logo { scroll-margin-top: 16px; }
+  .assets { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); margin-top: 8px; }
+  .asset { margin: 0; }
+  .asset.wide { grid-column: 1 / -1; max-width: 720px; }
+  .asset-art { display: grid; place-items: center; aspect-ratio: 4 / 3; padding: 20px; border: 1px solid var(--db-border); border-radius: var(--db-radius-lg); background: var(--db-surface); }
+  .asset.wide .asset-art { aspect-ratio: auto; padding: 0; overflow: hidden; }
+  .asset-art img { display: block; max-width: 100%; max-height: 100%; height: auto; }
+  .asset.wide .asset-art img { width: 100%; }
+  .mark-art { background: var(--poster-ink); }
+  .mark-art img { width: 45%; }
+  .asset figcaption { margin-top: 8px; font-size: .92rem; }
+</style>

@@ -1,6 +1,7 @@
 {
   "extends": "@tsconfig/svelte/tsconfig.json",
   "compilerOptions": {
+    "noEmit": true,
     "types": ["svelte", "vite/client", "node"],
     "target": "ESNext",
     "useDefineForClassFields": true,
@@ -17,5 +18,7 @@
     "isolatedModules": true,
     "moduleDetection": "force"
   },
+  // wasm-bindgen supplies decibel_olm.d.ts for the generated JS implementation.
+  "exclude": ["src/lib/dm/olm/decibel_olm.js"],
   "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
 }

@@ -23,7 +23,7 @@
   let frame: HTMLIFrameElement | undefined = $state()
   let calls = 0
   /** What the server says this app may do (embeds, state). */
-  let info = $state<{ name?: string; embeds?: string[]; state?: boolean } | null>(null)
+  let info = $state<{ name?: string; embeds?: string[]; state?: boolean; live?: boolean } | null>(null)
   /** Server clock minus ours (ms), from state.get answers; apps sync playback on server time. */
   let clockSkew = 0
   let player: AppPlayer | undefined = $state()

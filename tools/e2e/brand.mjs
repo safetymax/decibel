@@ -42,7 +42,7 @@ for (const n of names.slice(2)) {
 }
 // Voice settings: dB meter with the threshold slider over it (voice activity mode).
 await a.evaluate(() => window.decibel.app.openSettings('voice'))
-await a.getByRole('meter', { name: 'Microphone level' }).waitFor({ timeout: 5000 })
+await a.getByRole('meter', { name: 'Microphone level' }).waitFor({ state: 'attached', timeout: 5000 })
 const slider = a.getByRole('slider', { name: /Your mic opens at this level/ })
 checks.meter = (await slider.count()) === 1
 if (checks.meter) {

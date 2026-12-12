@@ -1,5 +1,5 @@
-// The Decibel moth (Max 2026-11-26: all four designs, switchable; Rosie by default on dark themes, Dusk on
-// light ones). Drawn from code as SVG (no image files); same drawing as docs/brand/moth.html.
+import { rosie } from './rosie.generated.js'
+
 // Only fixed shapes and colors go into the SVG, so rendering it with {@html} is safe.
 
 export type MothId = 'rosie' | 'luna' | 'dusk' | 'mark'
@@ -10,9 +10,7 @@ interface Pal { name: string; fore: string; foreTop?: string; foreEdge: string; 
 interface Pose { bandage?: boolean; wings?: number; wave?: number; ant?: number; eyes?: 'open' | 'happy' | 'closed'; mouth?: 'smile' | 'o' | 'none'; listen?: boolean; phones?: boolean; size?: number; season?: Season | null }
 let seq = 0
 
-const P: Record<'rosie' | 'luna' | 'dusk', Pal> = {
-  // Rosie 2 (Max 2026-11-26, variant C): soft red rim around body/mane/head, deeper wings, darker stripes, edged band
-  rosie: { name: 'Rosie', foreTop: '#ff9180', legs: '#ff8f7e', fore: '#f27068', foreEdge: '#d9544e', band: '#f6dc84', bandEdge: '#f0b957', line: '#8f3d45', stripe: '#d4a13e', hind: '#ffa597', body: '#f3d67a', fuzz: '#ffe7a3', ant: '#f3d67a', eye: '#26222f', blush: '#ff8f7e', spot: null, tails: false },
+const P: Record<'luna' | 'dusk', Pal> = {
   luna:  { name: 'Luna', foreTop: '#b5cbe4', legs: '#9db7d5', fore: '#93aed0', foreEdge: '#7f9cc0', band: '#cfe0f2', hind: '#b8cde4', body: '#efeaf6', fuzz: '#ffffff', ant: '#f3d67a', eye: '#26222f', blush: '#ff8f7e', spot: '#f3d67a', tails: true, scarf: ['#ff8f7e', '#ffa597', '#8f3d45'] },
   dusk:  { name: 'Dusk', foreTop: '#5a4a78', legs: '#ff8f7e', fore: '#463a5e', foreEdge: '#3a3049', band: '#6b5a8a', hind: '#5a4a75', body: '#d8cde8', fuzz: '#efeaf6', ant: '#ff8f7e', eye: '#1b1824', blush: '#ff8f7e', spot: '#ff8f7e', tails: false },
 }
@@ -138,8 +136,32 @@ export function seasonOf(d: Date = new Date()): Season | null {
   return m === 11 || m <= 1 ? 'winter' : m <= 4 ? 'spring' : m >= 8 ? 'autumn' : null
 }
 
+const nightPoses: Record<MothPose, keyof typeof rosie> = {
+  hello: 'hey', listening: 'rosie', voice: 'voice', caughtup: 'laugh', asleep: 'rest',
+  curious: 'curious', perched: 'rosie', lost: 'curious', hurt: 'curious',
+}
+
+// Keep message reactions distinguishable even at small sizes. Only decorative
+// instances may substitute the simplified neutral pose.
+function nightRosie(pose: MothPose, size: number, season: Season | null, reaction: boolean) {
+  const small = size < 48 && !reaction
+  const body = rosie[small ? 'tiny' : nightPoses[pose]]
+  const extra = small ? '' : ({
+    listening: '<path d="M383 47q23 16 0 32m15-47q40 31 0 62" stroke="#ffd575" stroke-width="12"/>',
+    lost: '<path d="M79 43c0-36 56-30 41 0-5 10-18 7-18 22m0 21v1" stroke="#ffd575" stroke-width="13"/>',
+    hurt: '<g transform="rotate(-18 210 114)"><rect x="177" y="101" width="68" height="27" rx="9" fill="#fff0b5" stroke="#29162e" stroke-width="5"/><path d="M205 114h14" stroke="#eb4354" stroke-width="13"/></g>',
+  } as Partial<Record<MothPose, string>>)[pose] ?? ''
+  const decoration = !season ? '' : {
+    winter: '<path d="M276 248l20 68-32 6-14-67M174 217q64 33 132 0l6 28q-73 37-144 0Z" fill="#9db7d5" stroke="#29162e" stroke-width="7"/>',
+    spring: '<path d="M321 23h40m-20-20v40" stroke="#fff0b5" stroke-width="19" transform="translate(-8 9)"/><circle cx="333" cy="32" r="10" fill="#eb4354"/>',
+    autumn: '<path d="M328 42q-3-39 49-33-4 43-49 33Z" fill="#ff9f45" stroke="#29162e" stroke-width="6"/>',
+  }[season]
+  return `<svg class="m" width="${size}" height="${size}" viewBox="0 0 480 372" fill="none" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Rosie the moth">${body}${extra}${decoration}</svg>`
+}
+
 /** The moth as an SVG string. The flat Mark moth has no poses; the others take any pose (and a seasonal touch). */
-export function mothSvg(id: MothId, pose: MothPose, size: number, lightTheme = false, season: Season | null = null): string {
+export function mothSvg(id: MothId, pose: MothPose, size: number, lightTheme = false, season: Season | null = null, reaction = false): string {
+  if (id === 'rosie') return nightRosie(pose, size, season, reaction)
   if (id === 'mark') return markMoth(size, !lightTheme)
   return moth(P[id], { ...POSES[pose], size, season })
 }

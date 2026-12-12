@@ -1,1 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" stroke-linecap="round"><title>Decibel</title><path d="M0 150C0 56 56 0 150 0h212c94 0 150 56 150 150v212c0 94-56 150-150 150H60c-36 0-60-24-60-60Z" fill="#1b1824"/><g transform="translate(112 96) scale(2.5)"><ellipse cx="38" cy="64" rx="11" ry="12" fill="#ff8f7e"/><path d="M40 36a28 28 0 0 1 0 56" stroke="#f3d67a" stroke-width="10"/><path d="M40 16a48 48 0 0 1 0 96" stroke="#ff8f7e" stroke-width="10"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>Decibel</title>
+  <path d="M0 150C0 56 56 0 150 0h212c94 0 150 56 150 150v212c0 94-56 150-150 150H60c-36 0-60-24-60-60Z" fill="#1f1c29"/>
+  <g transform="translate(68 68) scale(3.76)"><path d="M14 78V22h27a28 28 0 0 1 0 56Z" stroke="#ff816c" stroke-width="15"/><path d="M76 17q31 33 0 66" stroke="#ffda87" stroke-width="11"/><circle cx="40" cy="50" r="10" fill="#ffda87"/></g>
+</svg>

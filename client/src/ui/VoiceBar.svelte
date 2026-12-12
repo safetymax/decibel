@@ -108,6 +108,7 @@
 <style>
   .sharing { color: var(--db-accent); }
   .pick { background: var(--db-surface-2); border-top: 1px solid var(--db-border); padding: 6px; display: grid; gap: 2px; }
+  .tools .icon-btn, .icon-btn.leave { min-width: 40px; min-height: 40px; }
   .pick button { border: 0; background: none; text-align: left; padding: 6px 8px; border-radius: var(--db-radius-sm); display: grid; gap: 1px; }
   .pick button:hover { background: var(--db-hover); }
   .pick small { color: var(--db-text-3); font-size: 0.75rem; }

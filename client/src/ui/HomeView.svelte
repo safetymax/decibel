@@ -1,5 +1,7 @@
 <script lang="ts">
   import FirstSteps from './FirstSteps.svelte'
+  import LiveRoomStrip from './LiveRoomStrip.svelte'
+  import PosterLockup from './PosterLockup.svelte'
   import NewGroupDialog from './NewGroupDialog.svelte'
   import { convOf } from '../lib/dm/dm.svelte'
   import ServerIcon from './ServerIcon.svelte'
@@ -93,6 +95,19 @@
   function setup(id: SectionId) { app.homeView = { kind: 'setup', section: id } }
   function openServer(s: ServerState) { app.activeHost = s.hostPort; app.view = 'chat' }
   function canJoin(s: ServerState, ch: Channel) { return s.voiceEnabled && s.can(P.CONNECT, ch.id) }
+  function isHere(s: ServerState, ch: Channel) { return voice.server === s && voice.channelId === ch.id }
+
+  // One featured room (Poster strip): your current call first, otherwise the busiest room you may join.
+  // Every other room stays listed in its original order; long lists fold behind an explicit "Show all".
+  let feature = $derived.by(() => {
+    const cur = live.find((l) => isHere(l.s, l.ch))
+    if (cur) return cur
+    return [...live].sort((a, b) => Number(canJoin(b.s, b.ch)) - Number(canJoin(a.s, a.ch)) || b.people.length - a.people.length)[0]
+  })
+  let others = $derived(live.filter((l) => l !== feature))
+  const ROOMS = 4
+  let allRooms = $state(false)
+  let shownOthers = $derived(allRooms ? others : others.slice(0, ROOMS))
 </script>
 
 <aside class="side" aria-label="Home navigation">
@@ -148,67 +163,83 @@
 <main class="home">
   <div class="wrap">
     {#if app.servers.length === 0}
-      <section class="first">
-        {#if app.settings.mascot === 'off'}<Mark size={44} />{:else}<Mascot pose="hello" size={120} />{/if}
-        <h1>Welcome to Decibel, {app.activeAccount?.label}</h1>
-        <p class="lead">Decibel has no company in the middle. Every server is run by a person, and you join one with an invite.</p>
-        <ol class="steps">
-          <li><b>Get an invite.</b> Ask the host of a server for an invite link. It starts with <code>decibel://</code>.</li>
-          <li><b>Join.</b> Press the button below and paste it. You see what the server logs and who can read it before you join.</li>
-          <li><b>Talk.</b> Your account stays on this device. Back it up in Accounts & backup so you never lose it.</li>
-        </ol>
-        <div class="cta">
-          <button class="btn primary" onclick={() => (app.joinOpen = true)}><Icon name="link" size={16} /> Join with an invite</button>
-          <button class="btn" onclick={() => setup('accounts')}><Icon name="download" size={16} /> Back up my account</button>
+      <section class="first poster" aria-labelledby="first-h">
+        <PosterLockup />
+        <div class="p-copy">
+          <p class="p-kicker">Self-hosted voice and chat</p>
+          <h1 id="first-h">Welcome, {app.activeAccount?.label}. Your server. Your sound.</h1>
+          <p class="p-lead">One friend runs the server. Everyone else joins with an invite. Talk, chat and share your screen on Decibel.</p>
+          <div class="p-cta">
+            <button class="btn primary" onclick={() => (app.joinOpen = true)}><Icon name="link" size={16} /> Join with an invite</button>
+            <a class="btn outline" href={HOST_URL} target="_blank" rel="noopener noreferrer" onclick={(e) => { if (openExternal(HOST_URL)) e.preventDefault() }}><Icon name="layers" size={16} /> Run a server</a>
+          </div>
         </div>
-        <p class="faint small">Want your own server? Run the Decibel server program on any computer; it walks you through the setup.</p>
       </section>
+
+      <div class="first-calm">
+        <section class="how" aria-labelledby="how-h">
+          <h2 id="how-h">How joining works</h2>
+          <ol class="steps">
+            <li><b>Get an invite.</b> Ask the person who runs a server for an invite link. It starts with <code>decibel://</code>.</li>
+            <li><b>Check, then join.</b> Paste it. Before you join you see the server’s key, what the host can read, what it keeps and its rules.</li>
+            <li><b>Talk.</b> The host can read channel posts and can technically hear voice. Direct and group messages are end-to-end encrypted.</li>
+          </ol>
+        </section>
+        <section class="recover" aria-labelledby="rec-h">
+          <h2 id="rec-h">Your account lives on this device</h2>
+          <p>There is no email or password reset. A backup file brings the account back if this device breaks.</p>
+          <button class="btn" onclick={() => setup('accounts')}><Icon name="download" size={16} /> Back up my account</button>
+          <p class="faint small">Hosting instead? The Decibel server program runs on any computer that stays on and walks you through the setup.</p>
+        </section>
+      </div>
     {:else}
       <header class="hdr">
         <h1>{greeting}, {app.activeAccount?.label}{greeting === 'Still up' ? '?' : ''}</h1>
         <p class="sum">{summary}</p>
       </header>
 
-      <FirstSteps />
-
       <section class="hang" aria-label="Hanging out now">
-        <h2>Hanging out now</h2>
-        {#if live.length === 0 && around.length === 0}
-          <p class="empty">Quiet right now. Hop into a voice channel and your friends will see you here.</p>
-        {/if}
-        {#if live.length}
+        <h2 class="vh">Hanging out now</h2>
+        {#if feature}
           <ul class="cards">
-            {#each live as { s, ch, people } (s.hostPort + ch.id)}
-              {@const here = voice.server === s && voice.channelId === ch.id}
-              <li class="vcard" class:here>
-                <div class="vtop">
-                  <span class="mini-srv"><ServerIcon server={s} size={30} /></span>
-                  <span class="vwhere"><b><Icon name="speaker" size={14} /> {ch.name}</b><small class="faint">{s.server.name}</small></span>
-                </div>
-                <div class="people">
-                  {#each people.slice(0, 8) as p (p.token)}
-                    <span class="pp" title={s.displayName(p.token)}><SpeakingRing speaking={p.speaking && !p.muted && !p.server_muted} size={36}><Avatar server={s} token={p.token} size={36} /></SpeakingRing></span>
+            <LiveRoomStrip s={feature.s} ch={feature.ch} people={feature.people} here={isHere(feature.s, feature.ch)} canJoin={canJoin(feature.s, feature.ch)} names={names(feature.s, feature.people)} />
+          </ul>
+        {:else}
+          <p class="quiet"><Icon name="speaker" size={16} /> <span>Nobody is in voice right now. Join a voice channel on a server and friends will see you here.</span></p>
+        {/if}
+        {#if others.length}
+          <h3 class="sub-h">Other rooms <small class="faint">{others.length}</small></h3>
+          <ul class="rooms">
+            {#each shownOthers as { s, ch, people } (s.hostPort + ch.id)}
+              {@const here = isHere(s, ch)}
+              <li class="vcard room" class:here>
+                <span class="mini-srv"><ServerIcon server={s} size={28} /></span>
+                <span class="vwhere"><b><Icon name="speaker" size={14} /> <span class="rn">{ch.name}</span></b><small class="faint">{s.server.name} · {names(s, people)}</small></span>
+                <span class="people sm">
+                  {#each people.slice(0, 5) as p (p.token)}
+                    <span class="pp" title={s.displayName(p.token)}><SpeakingRing speaking={p.speaking && !p.muted && !p.server_muted} size={26}><Avatar server={s} token={p.token} size={26} /></SpeakingRing></span>
                   {/each}
-                  {#if people.length > 8}<span class="more">+{people.length - 8}</span>{/if}
-                </div>
-                <div class="vfoot">
-                  <small class="faint">{names(s, people)}</small>
-                  {#if here}
-                    <span class="tag ok">You’re here</span>
-                  {:else if canJoin(s, ch)}
-                    <button class="btn primary" onclick={() => voice.join(s, ch.id)}><Icon name="speaker" size={14} /> Join</button>
-                  {/if}
-                </div>
+                  {#if people.length > 5}<span class="more">+{people.length - 5}<span class="vh"> more</span></span>{/if}
+                </span>
+                {#if here}
+                  <span class="tag ok">You’re here</span>
+                {:else if canJoin(s, ch)}
+                  <button class="btn small" aria-label="Join {ch.name} on {s.server.name}" onclick={() => voice.join(s, ch.id)}><Icon name="speaker" size={14} /> Join</button>
+                {/if}
               </li>
             {/each}
           </ul>
+          {#if others.length > ROOMS}
+            <button class="lnk more-rooms" aria-expanded={allRooms} onclick={() => (allRooms = !allRooms)}>{allRooms ? 'Show fewer rooms' : `Show all ${others.length} rooms`}</button>
+          {/if}
         {/if}
         {#if around.length}
+          <h3 class="sub-h">Friends around</h3>
           <ul class="around" aria-label="Friends online">
             {#each around as { f, s, playing } (f.account)}
               <li><button class="fr" title="Message {f.name}" onclick={() => (app.homeView = { kind: 'dm', friend: f.account })}>
-                <span class="fav"><FriendAvatar account={f.account} name={f.name} size={28} /><i class="on"></i></span>
-                <span class="ft"><b>{f.name}</b><small class="faint">{playing ? `Playing ${playing}` : `on ${s.server.name}`}</small></span>
+                <span class="fav"><FriendAvatar account={f.account} name={f.name} size={28} /><i class="on" aria-hidden="true"></i></span>
+                <span class="ft"><b>{f.name}</b><small class="faint">{playing ? `Playing ${playing}` : `Online on ${s.server.name}`}</small></span>
               </button></li>
             {/each}
           </ul>
@@ -218,7 +249,7 @@
       <div class="cols">
         <section class="inbox" aria-label="Inbox">
           <div class="sec-hdr">
-            <h2>Inbox</h2>
+            <h2 class="inbox-h">Inbox</h2>
             {#if counts.all}
               <div class="filters" role="group" aria-label="Show">
                 {#each FILTERS as [id, label] (id)}
@@ -230,7 +261,7 @@
             {/if}
           </div>
           {#if shown.length === 0}
-            <div class="caught"><Mascot pose="caughtup" size={88} /><p class="empty">All caught up. Go make some noise. <button class="lnk" onclick={() => (app.homeView = { kind: 'mentions' })}>Older mentions</button></p></div>
+            <div class="caught"><Mascot pose="caughtup" size={56} /><p class="empty">All caught up. Nothing new in mentions, messages or channels. <button class="lnk" onclick={() => (app.homeView = { kind: 'mentions' })}>Older mentions</button></p></div>
           {:else}
             <ul class="rows">
               {#each shown as r (r.key)}
@@ -283,7 +314,7 @@
                   {@const going = e.going.includes(s.token)}
                   {@const live = isLive(e, minute)}
                   <li class="erow" class:live>
-                    <span class="ebody"><b>{e.title}</b><small class="faint">{when(e.starts_at, minute, undefined, hour12())} · {relative(e, minute)}</small><small class="faint">{s.server.name} · {e.going.length} going</small></span>
+                    <span class="ebody"><b>{e.title}</b><span class="ewhen"><small class="rel">{relative(e, minute)}</small><small class="faint"> · {when(e.starts_at, minute, undefined, hour12())}</small></span><small class="faint">{s.server.name} · {e.going.length} going</small></span>
                     <button class="btn small" class:primary={!going} onclick={() => rsvp(s, e.id, !going)}>{going ? 'Not going' : "I'm going"}</button>
                   </li>
                 {/each}
@@ -310,10 +341,14 @@
               <li><button class="q" onclick={() => (app.joinOpen = true)}><Icon name="link" size={16} /> Join a server</button></li>
               <li><button class="q" onclick={() => (app.homeView = { kind: 'friends' })}><Icon name="users" size={16} /> Add a friend</button></li>
               <li><a class="q" href={HOST_URL} target="_blank" rel="noopener noreferrer" onclick={(e) => { if (openExternal(HOST_URL)) e.preventDefault() }}><Icon name="layers" size={16} /> Host your own server</a></li>
+              <!-- Recovery stays reachable even after First steps is hidden or done. -->
+              <li><button class="q" onclick={() => setup('accounts')}><Icon name="download" size={16} /> <span class="lbl"><span>Account backup</span>{#if !app.settings.backedUp}<small class="st">Not backed up yet</small>{/if}</span></button></li>
             </ul>
           </section>
         </aside>
       </div>
+
+      <div class="setup-below"><FirstSteps /></div>
     {/if}
     <footer class="ver faint">Decibel {__APP_VERSION__} · {desktop ? 'desktop app' : 'web client'} · <button class="lnk" onclick={() => app.openSettings('whatsnew')}>What's new</button> · <button class="lnk" disabled={updBusy} onclick={async () => { updBusy = true; updMsg = await app.checkUpdate(); if (app.updateLater === 'web' || app.updateLater === app.update?.version) app.updateLater = null; updBusy = false }}>{updBusy ? 'Checking…' : 'Check for updates'}</button>{#if updMsg} <span>{updMsg}</span>{/if}</footer>
   </div>
@@ -339,36 +374,43 @@
   .nbadge { margin-left: auto; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--db-highlight); color: var(--db-mention); font-size: 0.6875rem; font-weight: 700; display: inline-grid; place-items: center; }
   .dmr { padding: 5px 10px; }
   .dmr.unread { color: var(--db-text); font-weight: 600; }
-  .dav { width: 24px; height: 24px; flex: none; display: grid; place-items: center; border-radius: var(--db-shape-avatar); background: var(--db-surface-3); font: 600 0.6875rem var(--db-font-name); color: var(--db-text); }
-  .dav.big { width: 32px; height: 32px; font-size: 0.8125rem; }
   .dn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .home { flex: 1; min-width: 0; overflow-y: auto; background: var(--db-bg); }
-  .wrap { max-width: 1120px; padding: 28px 32px 48px; }
-  h1 { margin: 0; font: 600 1.625rem/1.2 var(--db-font-display); }
+  .wrap { max-width: 1120px; padding: 24px 32px 48px; box-sizing: border-box; }
+  @media (max-width: 720px) { .wrap { padding: 20px 16px 40px; } }
+  h1 { margin: 0; font: 650 2rem/1.15 var(--db-font-display); letter-spacing: -0.02em; overflow-wrap: anywhere; }
   .sum { margin: 4px 0 0; color: var(--db-text-2); }
-  .hdr { margin-bottom: 24px; }
+  .hdr { margin-bottom: 18px; }
+  .vh { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .sub-h { margin: 16px 0 8px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--db-text-3); font-weight: 700; display: flex; gap: 6px; align-items: baseline; }
+  .quiet { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border: 1px dashed var(--db-border); border-radius: var(--db-radius-lg); color: var(--db-text-2); font-size: 0.875rem; }
+  .quiet :global(svg) { flex: none; color: var(--db-text-3); }
+  .setup-below { margin-top: 8px; }
   h2 { margin: 0 0 10px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--db-text-3); font-weight: 700; }
   section { margin-bottom: 26px; }
   .caught { display: flex; align-items: center; gap: 14px; padding: 10px 0; }
   .empty { margin: 0; color: var(--db-text-3); font-size: 0.875rem; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 36px; align-items: start; }
   @media (max-width: 1000px) { .cols { grid-template-columns: 1fr; gap: 0; } }
-  .hang { margin-bottom: 30px; }
+  .hang { margin-bottom: 26px; }
 
-  .cards { list-style: none; padding: 0; margin: 0 0 14px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
-  .vcard { border: 1px solid var(--db-border); border-radius: var(--db-radius-lg); padding: 14px; display: grid; gap: 12px; }
-  .vcard.here { border-color: color-mix(in srgb, var(--db-ok) 55%, var(--db-border)); }
-  .vtop { display: flex; align-items: center; gap: 10px; }
-  .mini-srv { width: 30px; height: 30px; flex: none; border-radius: var(--db-shape-server); display: grid; place-items: center; background: var(--db-surface-3); font: 600 0.6875rem var(--db-font-name); }
-  .vwhere { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
-  .vwhere b { display: flex; align-items: center; gap: 5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; }
-  .vwhere small { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .vfoot { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
-  .vfoot small { font-size: 0.7812rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .tag.ok { color: var(--db-ok); background: color-mix(in srgb, var(--db-ok) 14%, transparent); }
-  .people { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 6px; }
+  .cards { list-style: none; padding: 0; margin: 0; }
+  .rooms { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+  .vcard.room { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--db-radius-sm); border: 1px solid transparent; }
+  .vcard.room:hover { background: var(--db-hover); }
+  .vcard.room.here { border-color: color-mix(in srgb, var(--db-ok) 55%, var(--db-border)); }
+  .mini-srv { width: 28px; height: 28px; flex: none; border-radius: var(--db-shape-server); display: grid; place-items: center; background: var(--db-surface-3); font: 600 0.6875rem var(--db-font-name); }
+  .vwhere { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+  .vwhere b { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: 0.9375rem; }
+  .vwhere .rn { min-width: 0; overflow-wrap: anywhere; }
+  .vwhere small { font-size: 0.75rem; overflow-wrap: anywhere; }
+  .tag.ok { color: var(--db-ok); background: color-mix(in srgb, var(--db-ok) 14%, transparent); font-weight: 600; }
+  .people { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .people.sm { flex: none; }
+  @media (max-width: 640px) { .people.sm { display: none; } }
   .pp { display: inline-flex; }
   .more { font-size: 0.75rem; color: var(--db-text-3); }
+  .more-rooms { margin: 6px 10px 0; font-size: 0.8125rem; }
 
   .around { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
   .fr { display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 4px 6px 4px 0; color: var(--db-text); text-align: left; border-radius: var(--db-radius-sm); }
@@ -380,6 +422,8 @@
 
   .sec-hdr { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
   .sec-hdr h2 { margin: 0; }
+  .inbox-h { font: 700 1.125rem/1.3 var(--db-font); text-transform: none; letter-spacing: 0; color: var(--db-text); }
+  .flt { min-height: 28px; }
   .filters { display: flex; gap: 4px; flex-wrap: wrap; }
   .flt { border: 1px solid var(--db-border); background: none; color: var(--db-text-2); border-radius: 999px; padding: 2px 10px; font-size: 0.8125rem; }
   .flt small { color: var(--db-text-3); }
@@ -389,7 +433,8 @@
   .rows li { border-bottom: 1px solid var(--db-border); }
   .row { width: 100%; display: flex; gap: 12px; align-items: flex-start; border: 0; background: none; text-align: left; padding: 10px 10px; color: var(--db-text); }
   .row:hover { background: var(--db-hover); }
-  .row.mention { box-shadow: inset 2px 0 var(--db-highlight); }
+  .row.mention { box-shadow: inset 2px 0 var(--db-highlight); background: color-mix(in srgb, var(--db-mention) 55%, transparent); }
+  .row.mention:hover { background: var(--db-mention); }
   .rbody { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
   .rhead { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
   .rhead small { font-size: 0.75rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -411,13 +456,34 @@
   .st { color: var(--db-warn); }
   .st.bad { color: var(--db-danger); }
 
-  .first { max-width: 620px; margin: 24px auto 0; }
-  .first h1 { margin: 14px 0 8px; }
-  .lead { color: var(--db-text-2); font-size: 1rem; margin: 0 0 18px; }
-  .steps { margin: 0 0 20px; padding-left: 20px; display: grid; gap: 10px; color: var(--db-text-2); }
+  /* First run: full Poster. Fixed coral/plum/cream pair in every theme; shared controls re-mapped to ink. */
+  .poster {
+    --pc: var(--db-poster, #ff8069); --pi: var(--db-poster-ink, #29162a); --pp: var(--db-poster-paper, #ffe8b2);
+    --db-accent: var(--pi); --db-accent-text: var(--pp);
+    background: var(--pc); color: var(--pi); border-radius: 16px; overflow: hidden;
+    padding: clamp(16px, 5.5%, 56px); margin: 0 0 24px; display: grid; gap: 8px;
+  }
+  .poster :global(:focus-visible) { outline: 2px solid var(--pi); outline-offset: 2px; }
+  .p-copy { max-width: 46ch; display: grid; gap: 12px; }
+  .p-kicker { margin: 0; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+  .poster h1 { font: 650 clamp(1.5rem, 3vw, 2.25rem)/1.15 var(--db-font-display); letter-spacing: -0.02em; color: var(--pi); }
+  .p-lead { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+  .p-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .p-cta .btn { min-height: 44px; padding: 10px 18px; font-weight: 700; text-decoration: none; }
+  .p-cta .btn.primary { background: var(--pi); color: var(--pp); }
+  .p-cta .btn.primary:hover { filter: none; background: color-mix(in srgb, var(--pi) 88%, var(--pc)); }
+  .btn.outline { background: transparent; color: var(--pi); border: 1.5px solid var(--pi); }
+  .btn.outline:hover { background: rgba(41, 22, 42, 0.08); }
+  @media (max-width: 560px) { .p-cta { flex-direction: column; align-items: stretch; } .p-cta .btn { justify-content: center; } }
+  .first-calm { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 900px) { .first-calm { grid-template-columns: 1fr; } }
+  .first-calm section { margin: 0; padding: 16px 18px; border: 1px solid var(--db-border); border-radius: var(--db-radius-lg); background: var(--db-surface); }
+  .first-calm h2 { font: 700 1rem/1.3 var(--db-font); text-transform: none; letter-spacing: 0; color: var(--db-text); }
+  .recover p { margin: 0 0 12px; color: var(--db-text-2); }
+  .recover p.faint { margin: 12px 0 0; color: var(--db-text-3); }
+  .steps { margin: 0; padding-left: 20px; display: grid; gap: 10px; color: var(--db-text-2); line-height: 1.45; }
   .steps b { color: var(--db-text); }
   .steps code { font-family: var(--db-font-mono); font-size: 0.8125rem; background: var(--db-surface-2); padding: 1px 5px; border-radius: 4px; }
-  .cta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .small { font-size: 0.8125rem; }
   .sep-row { display: flex; align-items: center; justify-content: space-between; }
   .icon-btn.tiny { padding: 2px; }
@@ -428,5 +494,8 @@
   .erow.live { box-shadow: inset 2px 0 var(--db-ok); padding-left: 10px; }
   .ebody { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .ebody small { font-size: 0.75rem; }
+  .ewhen .rel { color: var(--db-text-2); font-weight: 600; }
+  .erow.live .ewhen .rel { color: var(--db-ok); }
+  .q .lbl { line-height: 1.25; }
   .ebody b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

@@ -1,4 +1,4 @@
-import { CHANGELOG, describe, expect, it } from 'vitest'
+import { describe, expect, it } from 'vitest'
 import { CHANGELOG, cmpVersion, toAnnounce } from './changelog'
 
 describe('changelog', () => {

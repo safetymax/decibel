@@ -23,8 +23,8 @@
   let mediaSound = $state(false)
   // desktop app (canvas view): the sound plays in the native voice mixer when the sharer sends it
   let sharesAudio = $derived(!!server.voice[voice.channelId ?? 0]?.find((p) => p.token === token)?.share_audio)
-  let hasSound = $derived(view?.kind === 'canvas' ? !self && sharesAudio && !!screen.engine?.setStreamVolume : mediaSound)
-  $effect(() => { if (view?.kind === 'canvas' && hasSound) screen.engine?.setStreamVolume?.(token, muted ? 0 : vol) })
+  let hasSound = $derived(view?.kind === 'canvas' ? !self && sharesAudio && screen.hasNativeVolume : mediaSound)
+  $effect(() => { if (view?.kind === 'canvas' && hasSound) screen.setNativeVolume(token, muted ? 0 : vol) })
   let muted = $derived(self || !!screen.muted[token])
   let vol = $derived(screen.volume[token] ?? 1)
   let vid = $state<HTMLVideoElement | null>(null)

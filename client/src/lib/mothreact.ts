@@ -27,7 +27,7 @@ export function reactionMoth(setting: string | undefined, light: boolean): Exclu
 /** SVG for a moth reaction token, or null if it isn't one. */
 export function mothReactionSvg(e: string, size: number, setting: string | undefined, light: boolean): string | null {
   const r = BY.get(e)
-  return r ? mothSvg(reactionMoth(setting, light), r.pose, size, light) : null
+  return r ? mothSvg(reactionMoth(setting, light), r.pose, size, light, null, true) : null
 }
 
 export function mothReactionLabel(e: string): string { return BY.get(e)?.label ?? e }

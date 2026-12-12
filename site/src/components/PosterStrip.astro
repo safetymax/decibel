@@ -1,0 +1,24 @@
+---
+// The Poster strip (brand/BRAND.md, level 2): a compact coral opening with one display title,
+// upright supporting copy and actions, and one decorative Rosie. Actions go in the default slot.
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  facts?: string[];
+  rosie?: 'night-hey' | 'night-rosie' | 'night-voice' | 'night-rest' | 'night-laugh' | 'night-curious';
+}
+const { title, lead, eyebrow, facts = [], rosie } = Astro.props;
+---
+<section class="strip poster-zone">
+  <div class="wrap strip-in">
+    <div class="strip-copy">
+      {eyebrow && <p class="strip-eyebrow">{eyebrow}</p>}
+      <h1 class="strip-title">{title}</h1>
+      {lead && <p class="strip-lead">{lead}</p>}
+      {facts.length > 0 && <ul class="strip-facts">{facts.map((f) => <li>{f}</li>)}</ul>}
+      <slot />
+    </div>
+    {rosie && <img class="strip-rosie" src={`/rosie/${rosie}.svg`} alt="" aria-hidden="true" width="480" height="372" decoding="async" />}
+  </div>
+</section>

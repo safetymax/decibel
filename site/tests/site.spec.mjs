@@ -2,7 +2,9 @@ import { test, expect } from '@playwright/test';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
-const pages = ['/', '/how-it-works', '/get-started', '/download', '/host', '/faq', '/impressum', '/datenschutz'];
+const pages = ['/', '/how-it-works', '/get-started', '/download', '/host', '/faq', '/impressum', '/datenschutz',
+  '/press', '/compare', '/404.html', '/developers/', '/developers/protocol/', '/developers/webhooks/',
+  '/developers/app-reference/', '/developers/bots/', '/developers/apps/', '/developers/cookbook/', '/developers/official/'];
 
 for (const p of pages) {
   test(`no horizontal scroll at 360px: ${p}`, async ({ page }) => {
@@ -24,7 +26,7 @@ for (const p of pages) {
     page.on('requestfailed', (r) => bad.push(r.url()));
     page.on('response', (r) => { if (r.status() >= 400) bad.push(r.url()); });
     const external = [];
-    page.on('request', (r) => { if (!r.url().startsWith('http://127.0.0.1:5430')) external.push(r.url()); });
+    page.on('request', (r) => { if (new URL(r.url()).origin !== 'http://127.0.0.1:5430') external.push(r.url()); });
     await page.goto(p);
     await expect(page.locator('h1')).toHaveCount(1);
     expect(await page.title()).toMatch(/Decibel/);
@@ -56,13 +58,31 @@ test('theme toggle sets data-theme and remembers it', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.dataset.theme)).toBe(t);
 });
 
-test('built output has no external URLs (download links to the GitHub releases are allowed)', () => {
+test('built pages and scripts reference no external resources', async ({ page }) => {
   const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
   const files = walk('dist').filter((f) => /\.(html|css|js)$/.test(f));
   expect(files.length).toBeGreaterThan(5);
   for (const f of files) {
-    const src = readFileSync(f, 'utf8').replace(/xmlns(:\w+)?="https?:\/\/[^"]*"/g, '');
-    const urls = (src.match(/https?:\/\/[^\s"'<)]+/g) ?? []).filter((u) => !u.startsWith('http://www.w3.org/') && !u.startsWith('http://127.0.0.1:5420') && !u.startsWith('https://github.com/safetymax/decibel-releases/'));
+    let src = readFileSync(f, 'utf8');
+    // Inspect attributes and executable content, excluding text examples in developer docs,
+    // ordinary outbound links and the first-party share card read by social crawlers.
+    if (f.endsWith('.html')) src = await page.evaluate((html) => {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const values = [];
+      for (const el of doc.querySelectorAll('*')) {
+        if (el.matches('script,style')) values.push(el.textContent);
+        for (const { name, value } of el.attributes) {
+          if (el.matches('a') && name === 'href') continue;
+          if (el.matches('meta[property="og:image"]') && name === 'content' && value === 'https://decibelchat.de/og.png') continue;
+          if (el.matches('#hero-dl') && ['data-windows', 'data-linux'].includes(name)
+              && value.startsWith('https://github.com/safetymax/decibel-releases/releases/download/')) continue;
+          if (name.startsWith('xmlns') && value.startsWith('http://www.w3.org/')) continue;
+          values.push(value);
+        }
+      }
+      return values.join('\n');
+    }, src);
+    const urls = src.match(/https?:\/\/[^\s"'<)]+/g) ?? [];
     expect(urls, f).toEqual([]);
   }
 });
@@ -70,8 +90,56 @@ test('built output has no external URLs (download links to the GitHub releases a
 test('nav lists every page', async ({ page }) => {
   await page.goto('/');
   const names = await page.$$eval('header nav a', (a) => a.map((x) => x.textContent.trim()));
-  expect(names).toEqual(['How it works', 'Host', 'FAQ']);
+  expect(names).toEqual(['How it works', 'Host', 'Developers', 'FAQ']);
   await expect(page.locator('header a.nav-dl')).toHaveAttribute('href', '/download');
   const foot = await page.$$eval('footer a', (a) => a.map((x) => x.getAttribute('href')));
-  for (const h of ['/impressum', '/datenschutz', '/get-started', '/faq#ai']) expect(foot).toContain(h);
+  for (const h of ['/impressum', '/datenschutz', '/get-started', '/faq#ai', '/press', '/compare', '/developers/']) expect(foot).toContain(h);
 });
+
+for (const width of [320, 390, 768, 1440]) {
+  test(`Poster artwork and navigation fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await page.evaluate(() => document.fonts.ready);
+    const rosie = page.locator('#hero-title img');
+    await expect(rosie).toBeVisible();
+    expect(await rosie.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    const box = await rosie.boundingBox();
+    const header = await page.locator('header').boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    expect(box.y).toBeGreaterThanOrEqual(header.y + header.height);
+    const controls = await page.locator('header a:visible, header button:visible').evaluateAll(nodes =>
+      nodes.map(node => node.getBoundingClientRect().toJSON()));
+    for (const [i, a] of controls.entries()) {
+      for (const b of controls.slice(i + 1)) {
+        expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
+      }
+    }
+  });
+}
+
+test('phone visitors can copy the desktop download page', async ({ browser }) => {
+  const page = await browser.newPage({ userAgent: 'Mozilla/5.0 (iPhone) Mobile Safari', viewport: { width: 390, height: 844 },
+    permissions: ['clipboard-read', 'clipboard-write'] });
+  await page.goto('/');
+  await expect(page.locator('#hero-dl')).toBeHidden();
+  await page.getByRole('button', { name: 'Copy desktop link' }).click();
+  await expect(page.locator('#hero-copy-status')).toContainText('Link copied');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(new URL('/download', page.url()).href);
+  await page.close();
+});
+
+for (const os of ['Windows', 'Linux']) {
+  test(`desktop CTA points directly to the advertised ${os} installer`, async ({ browser }) => {
+    const page = await browser.newPage({ userAgent: 'Mozilla/5.0 (' + os + ')' });
+    await page.goto('/');
+    const link = page.locator('#hero-dl');
+    const url = await link.getAttribute('data-' + os.toLowerCase());
+    if (url) {
+      expect(url.startsWith('https://github.com/safetymax/decibel-releases/releases/download/')).toBe(true);
+      await expect(link).toHaveText('Download for ' + os);
+    }
+    await expect(link).toHaveAttribute('href', url || '/download');
+    await page.close();
+  });
+}

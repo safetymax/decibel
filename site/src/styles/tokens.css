@@ -1,27 +1,31 @@
 /* Decibel brand tokens: "Dusk". Source of truth for the client and the website. See brand/BRAND.md. */
 :root {
-  --db-font: "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --db-font-display: "Fraunces", Georgia, serif;
-  --db-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --db-poster: #ff8069;
+  --db-poster-ink: #29162a;
+  --db-poster-paper: #ffe8b2;
+  --db-font: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --db-font-display: "Fraunces Variable", "Fraunces", Georgia, serif; /* big headings only */
+  --db-font-name: var(--db-font); /* names, initials, small headers (Max 2026-11-25: no serif there) */
+  --db-font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
   --db-font-size: 15px;
 
-  /* Dark (default) */
-  --db-bg: #15131c;          /* chat area */
-  --db-rail: #100e16;        /* server rail */
-  --db-surface: #1b1824;     /* sidebars, member list */
-  --db-surface-2: #242030;   /* inputs, cards, message bubbles */
-  --db-surface-3: #2e2840;   /* selected rows, strong hover */
+  /* Dark (default). Lifted one step 2026-11-24 (feedback: "too dark"). */
+  --db-bg: #1f1c29;          /* chat area */
+  --db-rail: #17151f;        /* server rail */
+  --db-surface: #26222f;     /* sidebars, member list */
+  --db-surface-2: #2f2a3b;   /* inputs, cards, message bubbles */
+  --db-surface-3: #3a3349;   /* selected rows, strong hover */
   --db-hover: rgba(239, 234, 246, 0.05);
   --db-active: rgba(239, 234, 246, 0.09);
-  --db-border: #2a2536;
+  --db-border: #363044;
   --db-text: #efeaf6;
-  --db-text-2: #a59db6;
-  --db-text-3: #8a829b;      /* faint labels: never on surface-3 */
+  --db-text-2: #b3abc4;
+  --db-text-3: #9a92ab;      /* faint labels: never on surface-3 */
   --db-accent: #ff8f7e;      /* coral: you, now, primary action */
   --db-accent-text: #2a0f0b;
   --db-accent-soft: rgba(255, 143, 126, 0.14);
   --db-highlight: #f3d67a;   /* butter: look here (unread, mentions) */
-  --db-mention: #2b2418;
+  --db-mention: #352c1d;
   --db-mention-edge: #5a4a22;
   --db-ok: #8fd1b0;          /* mint: online, success */
   --db-info: #9db7d5;        /* sky: links, info */

@@ -27,7 +27,7 @@ describe('moth decoration', () => {
   it('a moth alone, or with a frame, survives building and reading the signed profile', async () => {
     const tok = accountToken(k.pub)
     for (const decoration of [{ moth: 'rosie' as const }, { style: 'ring' as const, moth: 'dusk' as const }]) {
-      const { doc, sig } = buildProfile(k, 'A'.repeat(32), { name: 'Lea', decoration })
+      const { doc, sig } = buildProfile(k, 'A'.repeat(32), { name: 'Lea', accent: '#ff8069', decoration })
       expect(readProfile(tok, doc, sig, 'A'.repeat(32))?.decoration?.moth).toBe(decoration.moth)
     }
   })

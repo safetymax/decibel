@@ -104,8 +104,8 @@
   function moveWidget(i: number, d: number) { const ws = [...widgets]; const [w] = ws.splice(i, 1); ws.splice(i + d, 0, w); setWidgets(ws) }
 
   // ---- effect ----
-  let effect = $derived(cur.effect ?? null)
-  let effectCheck = $derived(effect ? validateDEF($state.snapshot(effect)) : { ok: true as const })
+  let profileEffect = $derived(cur.effect ?? null)
+  let effectCheck = $derived(profileEffect ? validateDEF($state.snapshot(profileEffect)) : { ok: true as const })
   let effectText = $state('')
   function setEffect(d: DEF | null) { set('effect', d ? structuredClone(d) : null); effectText = d ? JSON.stringify(d, null, 2) : '' }
 
@@ -316,10 +316,10 @@
     <h3>Profile effect {@render over('effect')}</h3>
     <p class="muted small">Effects play on your profile card. They can't run code, and anything that flashes is rejected. <Explain topic="flashCheck" size={13} /></p>
     <div class="presets">
-      <button class="preset" class:on={!effect} onclick={() => setEffect(null)}><b>None</b><small class="faint">No effect</small></button>
-      {#each PRESETS as pr (pr.name)}<button class="preset" class:on={effect && JSON.stringify(effect) === JSON.stringify(pr.def)} onclick={() => setEffect(pr.def)}><b>{pr.name}</b><small class="faint">{pr.description}</small></button>{/each}
+      <button class="preset" class:on={!profileEffect} onclick={() => setEffect(null)}><b>None</b><small class="faint">No profileEffect</small></button>
+      {#each PRESETS as pr (pr.name)}<button class="preset" class:on={profileEffect && JSON.stringify(profileEffect) === JSON.stringify(pr.def)} onclick={() => setEffect(pr.def)}><b>{pr.name}</b><small class="faint">{pr.description}</small></button>{/each}
     </div>
-    <button class="link" onclick={() => { advanced = !advanced; effectText = effect ? JSON.stringify(effect, null, 2) : '' }}>{advanced ? 'Hide' : 'Show'} advanced effect editor (JSON)</button>
+    <button class="link" onclick={() => { advanced = !advanced; effectText = profileEffect ? JSON.stringify(profileEffect, null, 2) : '' }}>{advanced ? 'Hide' : 'Show'} advanced profileEffect editor (JSON)</button>
     {#if advanced}<textarea class="input mono" rows="10" bind:value={effectText} oninput={() => { try { set('effect', effectText.trim() ? JSON.parse(effectText) : null) } catch { /* keep typing */ } }}></textarea>{/if}
 
     {#each problems as p}<p class="error-text">{p}</p>{/each}

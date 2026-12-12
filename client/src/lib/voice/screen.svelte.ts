@@ -173,6 +173,9 @@ class ScreenState {
     if (this.stage === token) this.stage = null
   }
 
+  get hasNativeVolume() { return !!this.engine?.setStreamVolume }
+  setNativeVolume(token: string, value: number) { this.engine?.setStreamVolume?.(token, value) }
+
   watchStats(token: string) { return this.engine?.watchStats(token) ?? Promise.resolve({}) }
   /** Show my own stream in the voice room (local preview). */
   preview = $state(true)

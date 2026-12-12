@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import releasesJson from '../data/releases.json';
+import PosterStrip from '../components/PosterStrip.astro';
 import { loadReleases, find, binaries, humanSize, archLabel, OS_LABEL, INSTALL_SH, type Asset } from '../lib/releases';
 
 const { desktop, server } = loadReleases(releasesJson);
@@ -11,15 +12,27 @@ const deb = find(desktop, 'linux', 'deb');
 const winServer = find(server, 'windows', 'installer');
 const bins = binaries(server);
 const hasBuilds = desktop.assets.length > 0;
+const platforms = [win && 'Windows', (appimage || deb) && 'Linux'].filter(Boolean) as string[];
 const row = (a: Asset, label: string) => ({ a, label });
 const appRows = [win && row(win, 'Windows installer'), appimage && row(appimage, 'Linux AppImage'), deb && row(deb, 'Linux .deb (Debian, Ubuntu, Mint)')].filter(Boolean) as { a: Asset; label: string }[];
 ---
 <Base title="Download" description="Download the Decibel desktop app for Windows and Linux, and the Decibel Server for your own place.">
+  <PosterStrip
+    title="Get Decibel"
+    eyebrow="Self-hosted voice and chat"
+    lead="The desktop app runs on your own computer and asks before it installs an update. To run a server for friends, the server download is further down."
+    facts={(hasBuilds ? [platforms.join(' & '), desktop.version && `App ${desktop.version}`, 'Free and open source'] : ['Free and open source']).filter(Boolean) as string[]}
+    rosie="night-hey"
+  >
+    {hasBuilds && (
+      <div class="btn-row">
+        <a class="btn ink" href="#app">Desktop app</a>
+        <a class="btn ink-line" href="#server">Run a server</a>
+      </div>
+    )}
+  </PosterStrip>
   <div class="wrap">
-    <div class="page-head">
-      <h1>Get Decibel</h1>
-      <p>The app runs on your own computer and updates itself.</p>
-    </div>
+    <div class="page-gap"></div>
 
     {!hasBuilds && (
       <div class="callout"><p><strong>No builds yet.</strong> Nothing has been published here so far. Check back soon.</p></div>
@@ -47,12 +60,21 @@ const appRows = [win && row(win, 'Windows installer'), appimage && row(appimage,
           )}
         </div>
         <p class="faint small" style="margin-top:14px">No Mac app yet: a Mac can run the browser client from the <a href="#all">server files</a> with <code>decibel client --open</code>. New here? <a href="/get-started">Get started</a> walks you through your first steps.</p>
+        <div class="invite-note">
+          <h2>Got an invite?</h2>
+          <ol>
+            <li>Install the app and create your local account. Make a backup straight away.</li>
+            <li>Open the invite link from your friend, or paste it into <b>Join a server</b> in the app.</li>
+            <li>Compare the fingerprint with the host, read the server label, then join.</li>
+          </ol>
+          <p class="faint small">Invite links point at your friend's server. They never pass through this website. <a href="/get-started#join">Joining step by step</a></p>
+        </div>
       </section>
     )}
 
     {hasBuilds && (
       <section class="section" id="server">
-        <h2>Host a place</h2>
+        <h2>Run a server</h2>
         <p class="muted">Only if you want to run a server for others. The <a href="/host">hosting guide</a> explains everything. <span class="faint mono small">Server {server.version}</span></p>
         <div class="grid cols-2">
           {winServer && (
@@ -117,6 +139,13 @@ const appRows = [win && row(win, 'Windows installer'), appimage && row(appimage,
   </div>
 </Base>
 <style>
+  .page-gap { height: 32px; }
+  #app, #server { scroll-margin-top: 16px; }
+  .invite-note { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--db-border); border-left: 4px solid var(--db-accent); border-radius: var(--db-radius); background: var(--db-surface); max-width: var(--measure); }
+  .invite-note h2 { font-size: 1.3rem; margin: 0 0 8px; }
+  .invite-note ol { margin: 0 0 10px; padding-left: 1.3em; }
+  .invite-note li { margin-bottom: 4px; }
+  .invite-note p { margin: 0; }
   .dl-card { display: flex; flex-direction: column; gap: 10px; }
   .dl-card .btn { align-self: flex-start; }
   .dl-card h3 { font-size: 1.5rem; }

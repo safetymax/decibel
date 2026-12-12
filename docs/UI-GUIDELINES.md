@@ -1,33 +1,42 @@
-# Decibel UI guidelines
+# Decibel interface rules
 
-From a research pass on 2025-26 guidance (Apple Liquid Glass, Material 3 Expressive, Fluent 2, WCAG 2.2), adapted to
-Max's rules: no emoji in UI chrome (SVG icons only), every element has a purpose and explains itself, **no flashing or
-fast flicker** (photosensitivity). A dedicated visual design session with Max is still planned; these are the baseline.
+Read [Poster, Signal D and refined Rosie](../brand/BRAND.md) first. This guide translates the approved design into real product states. Screenshots in the private docs/brand folder are visual references only. The site examples are p1440P and p390P, with layout details under .poster2 and .loud in second.css and rosie.css. Home, chat, voice and invite studies illustrate priority and spacing. The final request expands the bold Poster treatment beyond those studies. The product’s existing features, permissions, theme options and error handling take precedence over demo simplifications.
 
-## Motion
-- Tokens (theme.css): `--db-dur-micro 120ms`, `--db-dur-fast 160ms`, `--db-dur-base 220ms`, `--db-dur-panel 280ms`. Nothing above 400ms.
-- Easing: `--db-ease` cubic-bezier(0.2,0,0,1) (standard), `--db-ease-enter` cubic-bezier(0.05,0.7,0.1,1), `--db-ease-exit` cubic-bezier(0.3,0,0.8,0.15). Exits ~0.65x enter duration.
-- Animate only `transform` and `opacity`. Never animate layout or large shadows/blur during scroll.
-- Don't animate message arrival in the open channel, repeated badges, or voice state that users watch constantly.
-- Stagger at most 25ms/item, 8 items, 200ms total.
-- Reduced motion: OS `prefers-reduced-motion` **or** the in-app "Reduce motion" toggle (sets `html[data-reduce-motion]`) replaces movement with short opacity fades.
-- No flashing at all: nothing faster than 1 Hz, no alternating colors, no pulsing badges. Unread = static dot/bold. Profile effects pass the flash check (max 1 luminance flash per second).
+## Website
 
-## Accessibility
-- Text contrast 4.5:1, UI components 3:1 on every surface state. Never color alone (presence dot has a text label/tooltip).
-- Focus ring 2px solid accent, 2px offset, never hidden behind sticky bars (WCAG 2.4.11).
-- Targets min 24px; 32px for chat actions, 40px for voice controls.
+- The hero is a full-width coral poster with the real Signal D lockup, large italic decibel, waving Rosie, headline, social proof from the product itself and clear routes for guest and host. Keep one H1. Use real release metadata for platform facts. A link to a selection page should say “Get Decibel” or “Get the desktop app”. Use “Download for …” when it actually selects that file. Keep direct URLs usable without JavaScript.
+- Make the first decision clear. Guests need the app, an invite from a person and a local account. Hosts need a machine that stays on, reachability and a server download. Show how to use an invite near the download. Never send its contents to a central site. Phone visitors should see Windows/Linux support and a way to take the link to their desktop. Do not promise mobile or Mac availability without an actual release.
+- Immediately after the poster, show the real product and a legible conversation or active call. Give phone readers a useful crop or zoomable full capture with caption. Full desktop UI reduced to phone width cannot explain the product alone. Use a single consistent Friday Club demo. Never expose real user data, reusable invites, account secrets or private server addresses.
+- State who hosts, what hosts can see and where identity lives. Keep links to deeper explanations near the claims. Give hosting a short path to prerequisites, installation, owner claim, connection check and invite. Surface the difference between confirmed, likely, private and unavailable. Keep troubleshooting and diagnostics accessible.
+- Extend the poster into selected download, getting started, host and press openings with compact typography, coral strips and purposeful art. Keep guides, tables and code on calm surfaces. Preserve developer, FAQ, comparison, legal and footer routes. Keep keyboard nav, skip link, focus targets, theme preference and anchor offsets. Check wide tables, unbreakable checksums and commands on phones.
+- Press and social artwork must echo the hero with readable name, mascot and category in a 1200 × 630 crop. Supply both label and artwork as accessible text and separate assets. Compare facts honestly and date claims. Refresh actual screenshots after UI changes. No autoplay, third-party fonts, embeds, analytics, fabricated testimonials, tracking or sign-up prompts.
 
-## Layout and color
-- Background never #000; surfaces step up in lightness (bg, surface, surface-2, surface-3).
-- Accent slightly desaturated on dark; text primary #E7E7EC, secondary #A6A7B2.
-- Chat body 15px / 1.45-1.5; metadata 12px; labels 13-14px.
-- Dense, keyboard-first, subtle borders (Linear/Raycast direction); skip heavy glass/glow/gradients in chrome. Expressive visuals belong to user content (profiles, effects, server flair).
+## Desktop shell and Home
 
-## Chat patterns
-- Message hover toolbar: appears after ~200ms hover, also on keyboard focus, not while scrolling.
-- Reactions: count + pressed state, no burst animations.
-- Composer: grows to ~6 lines then scrolls; Enter sends, Shift+Enter newline.
-- Loading: skeleton rows for first channel load; spinners only for actions (upload, join).
-- Sends: show immediately (pending, reduced opacity), settle on server ack, retry on failure. No success toasts.
-- Empty states: one line of purpose + one primary action.
+- Preserve a left server rail, familiar context sidebar, main conversation and optional secondary pane. Favor one discoverable Settings control. Keep switching identities, mic, deafen, connection and leave reachable from other views. Do not break keyboard paths or the existing quick switcher. Keep server names, role colors and readable text at normal orientation.
+- Home answers “Who is here?” before “What is left to set up?” Use a compact greeting and a summary derived from real activity. The current call comes first. Otherwise, a joinable occupied room is the strongest feature. Feature one room with a Poster strip. Include name, server, avatars or names, overflow count, live state and permission-aware action. Other rooms stay compact and completely accessible. Preserve the voice state and the ability to get back into a call. Never imply that a click will be muted unless it really is.
+- Keep the rail, Overview, Friends and requests, Mentions history, Saved, Join, directory, recent direct and group messages, group creation, Settings, Safety and migration guide. Keep account switching, status, voice and server connectivity. Avoid duplicates taking prime space. Put activity ahead of checklists and text-heavy guides.
+- Maintain one inbox. Keep All, Mentions, Messages and Channels with correct counts, context and destinations. Respect notification settings and deduplication. Never mark messages read because they happened to render. Explain the empty result and leave a path to history. Preserve saved items, event RSVPs, friends around and their activity, unreachable server actions, quick actions for host/join/friend, version, changes and update checks. Layout may collapse less urgent content, never remove it.
+- At wide sizes show the inbox and next event or online people side by side. At narrow sizes stack in reading order. Busy rooms must not bury all unread items. Limit initial room display only if an explicit way to see the rest exists. Keep setup accessible below activity with completion and dismissal. Treat backup as recovery, separate from decoration. Retain the backup path even after dismissal.
+- With no server, lead with a bold welcome, invite action, host path and account recovery. When nobody is in voice, use a small quiet state and move the inbox up. If the server is offline, explain retries and keep other servers usable. If an identity changes, preserve blocking state, show the comparison and never suggest bypassing it.
+
+## Chat and voice
+
+- Keep full-width unboxed messages, grouped by author, compact vertical rhythm, quiet timestamps and a predictable alignment. Accent mentions with a butter edge and readable background. Let long URLs, names and file metadata wrap. Keep wide code and media usable. Keep thread, search, pins and people discoverable in a single secondary area. Protect composer space when the pane is narrow. Preserve the existing automatic member collapse and manual reopen.
+- Show a message toolbar on focus or intentional hover, with no side effects on scroll. Reactions show pressed state and count. Composer grows to about six lines. Enter sends and Shift+Enter adds a line. Preserve upload, reply, edit, scheduling, voice note, reactions, polling, moderation, signing and retry behavior. Pending messages settle on acknowledgment. Avoid noisy success toasts.
+- Fit 1–4 call participants without cutting off the last name at 1280 × 600. Measure the available stage after other panels. For three use three across or a balanced two-plus-one. For five to nine reduce tile height. Larger rosters scroll from the start. Keep a stable order while speaking. Use recognizable avatars with restrained color, plain name, speaking status and distinct mute, weak network, stage and audience states. Keep share focus and strip behavior.
+- Keep mute, deafen, screen share and leave together or in a consistent persistent cluster. Separate room chat from returning to a text channel through labels. Keep Activities and stage tools when available. Preserve source choice, audience, confirmation, stop sharing, channel limits, device permissions and reconnect handling. UI changes must never cause implicit joins, transmission, sharing or changes to saved audio defaults.
+- Profile editing may be expressive. Give display names a plain fallback. Keep user controls for effects, motion and mascot. Separate everyday contact actions from moderation. Show target, server and consequence in high-impact confirmations. Keep permission checks and report access. Preserve searchable personal settings, server community settings and distinct server administration.
+
+## Onboarding and administration
+
+- Keep context from an incoming invite through local account creation. Explain local labels versus public names. Restore remains first-class. Display actor, server, rules, identity and material risks before consent. A summary can lead with host visibility and retention. Keep logging, edits, bots and all other label facts available before joining. Put the full fingerprint in an accessible native disclosure only on ordinary matching paths. Changed or suspicious identities, claim errors and required rules stay prominent. Never hide a blocker behind a collapsed heading.
+- Hosting administration starts with the existing notice and ownership claim. Explain connection results as a next action. Invitation created and friend connected are different outcomes. Keep credentials, account keys, admin windows and server trust boundaries intact. Use brand art only on welcome or neutral status. Keep storage, backups, networking and diagnostics readable, including error states.
+
+## Accessibility and verification
+
+- Every action has a purpose and an accessible name. Use the existing stroke icons in interface chrome. No emoji as controls. Pair state colors with text or shape. Target normal text contrast ≥4.5:1 and required UI boundaries ≥3:1. Test focus on the actual background. A 2px visible outline with 2px offset must remain clear of sticky controls. Aim at least 24px targets, 32px chat actions and 40px voice controls. Support keyboard navigation, Escape, focus return and 200% zoom.
+- Keep motion calm. Use 120, 160, 220 and 280ms tokens with the existing easing. Under 400ms. Animate opacity or transform only. No scroll-activated layout or large shadow changes. Avoid stagger, or cap at 25ms per item and eight items. No flashing or pulsing badges. Do not animate incoming messages, repeated indicators or constantly changing state. Keep profile flash protections. OS reduced motion or the app preference means no positional transition and a steady speaking alternative.
+- Test both themes, custom accent, large type, long strings, missing images, empty and busy states, one and several servers, keyboard-only, offline, changed key, unread filters, restored account and active calls. Check website widths 320, 390, 768, 1024 and 1440. Check real app at 1280 × 600 and narrower windows, including 3-person voice, Home during a call and a side panel. Verify no horizontal page overflow or cropped primary action.
+- Run the client check, tests and build, the site tests, build and Playwright suite. Verify generated static art and site screenshots against actual current components. Keep independent brand sources in sync with distributed copies. Never commit generated test profiles or logs. Local verification does not imply publication.
+- The review’s experimental quiet invitations, scheduled auto-conversion of events, two-person network tests, server art picker and sample-only controls are future product ideas. Do not ship simulations. Features that require new behavior need their own designs and tests.

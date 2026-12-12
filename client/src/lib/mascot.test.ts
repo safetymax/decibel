@@ -17,8 +17,15 @@ describe('moth mascot', () => {
     }
   })
   it('gradient ids differ between moths on one page', () => {
-    const ids = [mothSvg('rosie', 'hello', 64), mothSvg('rosie', 'hello', 64)].map((s) => /id="(m\w+)f"/.exec(s)?.[1])
+    const ids = [mothSvg('luna', 'hello', 64), mothSvg('luna', 'hello', 64)].map((s) => /id="(m\w+)f"/.exec(s)?.[1])
     expect(ids[0]).not.toBe(ids[1])
+  })
+  it('keeps Night Rosie independent of document IDs and simplifies small decorations', () => {
+    const large = mothSvg('rosie', 'hello', 96)
+    expect(large).toContain('viewBox="0 0 480 372"')
+    expect(large).not.toContain(' id=')
+    expect(mothSvg('rosie', 'hello', 32).length).toBeLessThan(large.length)
+    expect(mothSvg('rosie', 'hello', 32)).toEqual(mothSvg('rosie', 'curious', 32))
   })
   it('knows light colors', () => {
     expect(isLight('#f2f0f8')).toBe(true)

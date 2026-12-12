@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Decibel compared" description="An honest comparison of Decibel with Discord, Stoat, Matrix/Element, Fluxer, TeamSpeak and Mumble: who runs it, who holds your account, and where each one is better.">
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Decibel compared, honestly</h1>
+      <p>Every app here is a good choice for someone. This page says who Decibel is for, and who should pick something else.</p>
+    </div>
+
+    <section class="section prose">
+      <h2>The short version</h2>
+      <p>Decibel is for friend groups and communities who want <strong>their own server</strong>, voice that feels instant, and a modern chat app around it, with <strong>no company in the middle</strong>. There is no Decibel company service at all: not for accounts, not for servers, not for messages.</p>
+      <p>If you want a big public app where you can find millions of people, or a service where someone else runs everything for you, one of the others will suit you better.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>At a glance</h2>
+      <table>
+        <thead>
+          <tr><th></th><th>Who runs the servers</th><th>Your account lives</th><th>Open source</th><th>Voice + screen share</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Decibel</strong></td><td>You or someone you know. There is no official server.</td><td>As a key on your own device</td><td>Yes (AGPL)</td><td>Yes</td></tr>
+          <tr><td>Discord</td><td>Discord, the company</td><td>At Discord</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Stoat (was Revolt)</td><td>Mostly the Stoat team's service; self-hosting is possible</td><td>On the server you sign up with</td><td>Yes</td><td>See their site</td></tr>
+          <tr><td>Matrix / Element</td><td>Many servers that copy rooms between each other</td><td>On your home server</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Fluxer</td><td>The Fluxer service; self-hosting is possible</td><td>On the server you sign up with</td><td>Yes (AGPL)</td><td>Yes</td></tr>
+          <tr><td>TeamSpeak</td><td>The host, or TeamSpeak's own hosting</td><td>As an identity on your device</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Mumble</td><td>The host</td><td>As a certificate on your device</td><td>Yes</td><td>Voice only</td></tr>
+        </tbody>
+      </table>
+      <p class="faint small">Other projects change quickly. We wrote this in December 2026 and checked what we could; if something here is out of date, <a href="https://github.com/safetymax/decibel/issues">tell us</a> and we fix it.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>Decibel or Discord?</h2>
+      <p><strong>Pick Decibel</strong> if you don't want one company to hold your account, read your servers or ask for your ID. Your account is a key on your device, and the people you know run the server. Nothing is behind a subscription and nothing is tracked.</p>
+      <p><strong>Pick Discord</strong> if you need its size: public communities with tens of thousands of members, a huge bot catalogue, phones and consoles. Decibel has no mobile app yet.</p>
+      <p>Moving is simple: the admin panel can copy a Discord server's channels, roles and, if you want, its history. See <a href="/faq">Moving from Discord</a>.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>Decibel or Stoat, Fluxer and other Discord-style apps?</h2>
+      <p>They look like Discord and most people use them as a hosted service, with self-hosting for those who want it. That is a fine model: someone else does the work.</p>
+      <p>Decibel takes the other road on purpose. There is <strong>no central service to sign up for</strong>, so there is nothing that can change its rules for everyone, get bought or shut down. Hosting is built to be easy instead: one program, an installer for Windows, Linux and the Raspberry Pi, and an admin panel in the browser.</p>
+      <p><strong>Pick Stoat or Fluxer</strong> if you want to sign up and go without anyone in your group running a server.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>Decibel or Matrix?</h2>
+      <p>Matrix copies rooms between many servers, so one account reaches the whole network. Decibel does not: you join one server at a time, by invite, and servers keep to themselves. That is easier to understand and keeps a server's history on that server.</p>
+      <p><strong>Pick Matrix</strong> if you need federation, bridges to other networks, or encrypted group rooms. Decibel encrypts private messages end to end, but server channels can be read by the host, and the app says so.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>Decibel or TeamSpeak and Mumble?</h2>
+      <p>These are the closest ideas: your own server, an identity on your device, voice first. Decibel keeps that and adds what people expect today: profiles, replies, threads, reactions, private messages, screen sharing, watching videos together, themes and moderation tools.</p>
+      <p><strong>Pick Mumble</strong> if you only want voice, with the smallest possible program. <strong>Pick TeamSpeak</strong> if your group already runs one and is happy.</p>
+    </section>
+
+    <section class="section prose">
+      <h2>Where Decibel is weaker today</h2>
+      <ul>
+        <li>No phone app yet, and no macOS app yet (desktop for Windows and Linux; macOS is next).</li>
+        <li>Someone in your group has to run a server: a home PC, a Raspberry Pi or a small rented server.</li>
+        <li>It is young and made by one developer, so there are fewer bots and fewer people to ask.</li>
+        <li>No public directory of millions of communities: Decibel is for groups who already know each other.</li>
+      </ul>
+    </section>
+  </div>
+</Base>

@@ -40,13 +40,13 @@
   </div>
   <button class="icon-btn" class:off={voice.muted} title={voice.muted ? 'Unmute' : 'Mute'} aria-pressed={voice.muted} onclick={() => voice.toggleMute()}><Icon name={voice.muted ? 'mic-off' : 'mic'} size={18} /></button>
   <button class="icon-btn" class:off={voice.deafened} title={voice.deafened ? 'Undeafen' : 'Deafen'} aria-pressed={voice.deafened} onclick={() => voice.toggleDeafen()}><Icon name={voice.deafened ? 'headphones-off' : 'headphones'} size={18} /></button>
-  <button class="icon-btn" title="Settings" onclick={() => (app.view = 'settings')}><Icon name="settings" size={18} /></button>
   {#if switching}<AccountSwitcher onclose={() => (switching = false)} />{/if}
 </div>
 
 <svelte:window onkeydown={(e) => { if (e.ctrlKey && e.altKey && e.key.toLowerCase() === 'a') { e.preventDefault(); switching = !switching } }} />
 
 <style>
+  button.icon-btn { min-width: 40px; min-height: 40px; }
   .panel { position: relative; display: flex; align-items: center; gap: 2px; padding: 8px; background: var(--db-rail); border-top: 1px solid var(--db-border); }
   .me { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: none; padding: 2px 4px 2px 2px; border-radius: var(--db-radius); text-align: left; color: inherit; }
   .me:hover { background: var(--db-hover); }

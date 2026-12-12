@@ -1,6 +1,6 @@
 [package]
 name = "decibel-desktop"
-version = "0.13.11"
+version = "0.14.0"
 edition = "2021"
 
 [lib]

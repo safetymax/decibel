@@ -1,13 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import Waveform from '../components/art/Waveform.astro';
-import Moth from '../components/art/Moth.astro';
 import releasesJson from '../data/releases.json';
-import { loadReleases, find, INSTALL_SH } from '../lib/releases';
+import { loadReleases, find, OS_LABEL, INSTALL_SH } from '../lib/releases';
 
 const { desktop, server } = loadReleases(releasesJson);
+const win = find(desktop, 'windows', 'installer');
+const appimage = find(desktop, 'linux', 'appimage');
 const winServer = find(server, 'windows', 'installer');
+// Platform facts come from the real release metadata, never from a hardcoded list.
+const platforms = [...new Set(desktop.assets.map((a) => OS_LABEL[a.os]))].sort((a, b) => (a === 'Windows' ? -1 : b === 'Windows' ? 1 : a.localeCompare(b)));
+const heroFacts = [
+  platforms.length ? platforms.join(' & ') : 'No builds published yet',
+  'Free and open source',
+  ...(desktop.version ? [`App ${desktop.version}`] : []),
+];
 
 const features = [
   ['Text', 'Replies, threads, forums, polls, events, pins, search, files and link previews.'],
@@ -24,39 +31,97 @@ const compare = [
   ['Private text messages', 'End-to-end encrypted', 'Readable by Discord', 'Readable by the server'],
   ['Source code', 'Open, AGPL-3.0', 'Closed', 'Closed'],
 ];
+// What the host can and cannot see, said plainly at the point where people decide.
+const trust = [
+  ['Channel posts', 'Stored on the server. The host can read them.'],
+  ['Voice', 'Goes through the server. The host can technically listen in.'],
+  ['Private and group messages', 'End-to-end encrypted. The server delivers them, so it sees that a message went to an account, not what it says.'],
+  ['Retention and logs', 'Each server shows its own label before you join: how long messages stay, what is logged, which bots run.'],
+  ['The fingerprint', 'A matching fingerprint proves you reached the right server. It says nothing about whether the host is someone to trust.'],
+  ['Your account', 'A key made on your device. No email, no phone number. Back it up: nobody else can restore it.'],
+  ['This site and the app', 'No usage analytics. The app checks a signed release list on GitHub for updates and asks before it installs one.'],
+];
 ---
-<Base title="Decibel" description="Decibel is a free, open-source chat app for friends and communities: text, voice and screen sharing on servers that you or your friends run.">
-  <section class="hero wrap">
-    <!-- The moth perches on the last word of the heading (Max 2026-11-26, option 3 of docs/brand/moth-placement).
-         It is positioned off the word, so it never changes how the heading wraps; pointing at it makes it wave. -->
-    <h1>A chat app for friends and <span class="last">communities<span class="head-moth" title="Hello!"><span class="rest"><Moth pose="perched" size={120} /></span><span class="wave-hi"><Moth pose="hello" size={120} /></span></span></span></h1>
-    <div class="hero-side">
-      <p class="lead">Text, voice and screen sharing on servers that you or your friends run. Free and open source.</p>
-      <div class="btn-row">
-        <a class="btn primary big" href="/download" id="hero-dl"><Icon name="download" size={20} /> <span>Download</span></a>
-        <a class="btn big" href="/host">Run a server</a>
+<Base title="Decibel" poster description="Decibel is self-hosted voice and chat for friend groups. One friend runs the server, everyone else joins with an invite. Talk, chat and share your screen.">
+  <section class="poster poster-zone" aria-labelledby="hero-title">
+    <div class="poster-land">
+      <div class="poster-in">
+        <h1 id="hero-title">
+          <span class="loud">decibel<img src="/rosie/night-hey.svg" alt="" width="480" height="372" decoding="async" fetchpriority="high" /></span>
+          <span class="tagline">Your server. Your sound.</span>
+        </h1>
+        <p class="poster-lead">One friend runs the server. Everyone else joins with an invite. Talk, chat and share your screen on Decibel.</p>
+        <div class="poster-actions">
+          <a class="btn ink" href="/download" id="hero-dl" data-windows={win?.url} data-linux={appimage?.url}><Icon name="download" size={18} /> <span>Get Decibel</span></a>
+          <button class="btn ink" type="button" id="hero-copy" hidden>Copy desktop link</button>
+          <a class="btn ink-line" href="/host">Run a server</a>
+        </div>
+        <p class="poster-status" id="hero-copy-status" role="status"></p>
+        <ul class="poster-facts">{heroFacts.map((f) => <li>{f}</li>)}</ul>
       </div>
-      {desktop.version && <p class="facts">Version {desktop.version}, Windows and Linux</p>}
     </div>
   </section>
 
-  <div class="bleed">
-    <Waveform />
-  </div>
-
-  <section class="wrap shot">
-    <img src="/shots/chat.png" width="1280" height="600" alt="The Decibel app: the server Friday Club, channel game-night, where Mira, Jonas, Ana and Theo plan a Valheim evening." />
+  <section class="wrap proof" aria-labelledby="proof-title">
+    <h2 id="proof-title" class="proof-title">This is Friday Club, on a server one of them runs.</h2>
+    <figure>
+      <a class="shot" href="/shots/chat.png">
+        <img src="/shots/chat.png" width="1280" height="600" alt="The Decibel app: the server Friday Club, channel game-night, where Mira, Jonas, Ana and Theo plan a Valheim evening." />
+      </a>
+      <figcaption class="faint small">The real desktop app, dark theme. <span class="phone-only">Tap the picture for the full window.</span> <a href="/press#screenshots">More screenshots</a></figcaption>
+    </figure>
   </section>
 
-  <section class="wrap row">
-    <h2>What's in it</h2>
+  <section class="wrap row" aria-labelledby="paths-title">
+    <h2 id="paths-title">Two ways in</h2>
+    <div class="paths">
+      <div class="path">
+        <h3>Join your friends</h3>
+        <ul>
+          <li>The desktop app for {platforms.length ? platforms.join(' or ') : 'Windows or Linux'}.</li>
+          <li>An invite link from the person who runs the server. Invites point at their server, never at this website.</li>
+          <li>A local account, made on your device. Make a backup right after.</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn primary" href="/download"><Icon name="download" size={18} /> Get the desktop app</a>
+          <a class="btn" href="/get-started#join">Join with an invite</a>
+        </div>
+      </div>
+      <div class="path">
+        <h3>Run the server</h3>
+        <ul>
+          <li>Any computer that stays on: a home PC, a Raspberry Pi or a rented server.</li>
+          <li>A way for friends to reach it. The hosting guide walks through the options.</li>
+          <li>The server download. You claim it, moderate it and decide who joins.</li>
+        </ul>
+        <pre class="cmd"><code>{INSTALL_SH}</code></pre>
+        <div class="btn-row">
+          {winServer && <a class="btn" href={winServer.url}><Icon name="download" size={18} /> Server for Windows</a>}
+          <a class="btn" href="/host">Hosting guide</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap row" aria-labelledby="trust-title">
+    <div>
+      <h2 id="trust-title">What the host can see</h2>
+      <p class="muted side-note">The server is your friend's computer. Here is what that means. <a href="/how-it-works">How it works</a></p>
+    </div>
+    <dl class="trust">
+      {trust.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
+    </dl>
+  </section>
+
+  <section class="wrap row" aria-labelledby="features-title">
+    <h2 id="features-title">What's in it</h2>
     <dl class="grid-lines">
       {features.map(([t, d]) => (<div><dt>{t}</dt><dd>{d}</dd></div>))}
     </dl>
   </section>
 
-  <section class="wrap row">
-    <h2>Compared</h2>
+  <section class="wrap row" aria-labelledby="compare-title">
+    <h2 id="compare-title">Compared</h2>
     <div class="table-wrap">
       <table class="compare">
         <thead><tr><th></th><th>Decibel</th><th>Discord</th><th>TeamSpeak</th></tr></thead>
@@ -64,24 +129,12 @@ const compare = [
           {compare.map(([k, d, dc, ts]) => (<tr><th scope="row">{k}</th><td class="us">{d}</td><td>{dc}</td><td>{ts}</td></tr>))}
         </tbody>
       </table>
-      <p class="faint small note">As of November 2026.</p>
+      <p class="faint small note">As of November 2026. <a href="/compare">More comparisons</a></p>
     </div>
   </section>
 
-  <section class="wrap row">
-    <h2>Run a server</h2>
-    <div class="host">
-      <p class="muted">Any computer that stays on: a home PC, a Raspberry Pi or a rented server. You moderate it and decide who joins.</p>
-      <pre class="cmd"><code>{INSTALL_SH}</code></pre>
-      <div class="btn-row">
-        {winServer && <a class="btn" href={winServer.url}><Icon name="download" size={18} /> Server for Windows</a>}
-        <a class="btn" href="/host">Hosting guide</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap row">
-    <h2>Build on it</h2>
+  <section class="wrap row" aria-labelledby="build-title">
+    <h2 id="build-title">Build on it</h2>
     <div class="host">
       <p class="muted">Write a bot in any language, add a small web app to a channel, or post from scripts with a webhook. No approval, no app store: the host of a server decides what runs there.</p>
       <div class="btn-row">
@@ -94,39 +147,107 @@ const compare = [
 
   <script is:inline>
     (function () {
-      var ua = navigator.userAgent, os = /Windows/.test(ua) ? 'Windows' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'Linux' : '';
-      var b = document.querySelector('#hero-dl span');
-      if (b && os) b.textContent = 'Download for ' + os;
+      var ua = navigator.userAgent;
+      var phone = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var dl = document.getElementById('hero-dl');
+      var copy = document.getElementById('hero-copy');
+      var status = document.getElementById('hero-copy-status');
+      if (!dl) return;
+      if (phone && copy) {
+        // No phone app: offer to take the download page to a desktop instead.
+        var link = location.origin + '/download';
+        copy.hidden = false;
+        dl.hidden = true;
+        copy.addEventListener('click', function () {
+          function said(t) { status.textContent = t; }
+          function fallback() {
+            if (navigator.share) {
+              navigator.share({ title: 'Decibel', url: link }).catch(function () {});
+            } else {
+              said('Copy this link and open it on your computer: ' + link);
+            }
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(link).then(function () {
+              said('Link copied. Open it on your Windows or Linux computer, for example by sending it to yourself.');
+            }, fallback);
+          } else fallback();
+        });
+        return;
+      }
+      // Only say "Download for ..." when the button really fetches that file.
+      var os = /Windows/.test(ua) ? 'windows' : /Linux|X11/.test(ua) ? 'linux' : '';
+      var url = os && dl.dataset[os];
+      if (url) {
+        dl.href = url;
+        dl.querySelector('span').textContent = 'Download for ' + (os === 'windows' ? 'Windows' : 'Linux');
+      }
     })();
   </script>
 </Base>
 <style>
-  .hero { display: grid; gap: 24px 56px; align-items: end; padding-top: clamp(48px, 9vh, 104px); padding-bottom: 8px; }
-  @media (min-width: 1000px) { .hero { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } }
-  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 6rem); line-height: .98; letter-spacing: -0.035em; margin: 0; max-width: 14ch;
-    font-variation-settings: "SOFT" 50, "opsz" 144; }
-  .hero-side { padding-bottom: 10px; }
-  .lead { font-size: 1.15rem; color: var(--db-text-2); max-width: 34ch; margin-bottom: 0; }
-  .facts { margin: 14px 0 0; font-size: .9rem; color: var(--db-text-3); }
-  .btn.big { min-height: 50px; padding: 12px 22px; }
+  /* Full poster, after docs/brand second.css .poster2/.loud: one coral field, one oversized italic name, waving Rosie. */
+  .poster { overflow: hidden; overflow: clip; }
+  .poster-land { container-type: inline-size; max-width: 2100px; margin: 0 auto; }
+  .poster-in { padding: 1cqw 6cqw 4cqw; }
+  .poster h1 { margin: 0; padding-top: 2.5cqw; font: inherit; letter-spacing: normal; }
+  /* The h1 stays upright and reserves room for the tilted lettering's overhang. */
+  .loud {
+    display: block; position: relative; white-space: nowrap;
+    font-family: var(--db-font-display); font-style: italic; font-weight: 850; font-size: 23cqw; line-height: .98;
+    letter-spacing: -.07em; font-variation-settings: "opsz" 144, "SOFT" 90, "WONK" 1;
+    transform: rotate(-5deg); margin: 0 0 2cqw -1cqw;
+  }
+  .loud img { position: absolute; width: 30%; height: auto; right: -1%; top: 11%; transform: rotate(15deg); pointer-events: none; user-select: none; }
+  .tagline { display: block; font: 750 2rem/1.15 var(--db-font); letter-spacing: -.03em; margin: 0 0 .35em; }
+  .poster-lead { font-size: clamp(1.05rem, 1.44cqw, 1.58rem); line-height: 1.4; max-width: 39ch; margin: 0; }
+  .poster-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .poster-actions .btn { min-height: 50px; padding: 14px 20px; font-size: 1.05rem; }
+  .poster-status { margin: 10px 0 0; font-size: .95rem; font-weight: 600; max-width: 46ch; }
+  .poster-status:empty { display: none; }
+  .poster-facts { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 0; font-size: .85rem; }
+  .poster-facts li:not(:last-child)::after { content: "\00b7"; padding: 0 12px; }
+  @container (max-width: 980px) { .tagline { font-size: 1.8rem; } }
+  @container (max-width: 720px) {
+    .poster-in { padding: 18px 5cqw 36px; }
+    .poster h1 { padding-top: 3cqw; }
+    .tagline { font-size: 1.5rem; }
+    .poster-actions { gap: 7px; margin-top: 22px; }
+    .poster-actions .btn { min-height: 44px; padding: 11px; font-size: .95rem; }
+    .poster-facts { font-size: .8rem; }
+  }
 
-  .bleed { margin-top: clamp(32px, 6vh, 64px); }
-  .shot { padding-top: 24px; }
-  .bleed { position: relative; }
-  .hero h1 .last { position: relative; white-space: nowrap; }
-  /* about one letter tall, sitting on the end of the word (the drawing's feet are at ~80% of its box) */
-  .head-moth { position: absolute; left: 100%; bottom: .02em; margin-left: -.04em; display: inline-flex; letter-spacing: 0; }
-  .head-moth :global(svg) { width: .95em; height: .95em; }
-  .head-moth .wave-hi { display: none; }
-  .head-moth:hover .rest { display: none; }
-  .head-moth:hover .wave-hi { display: inline-flex; }
+  /* Real product right after the poster. Phones get a readable crop and a tap to the full capture. */
+  .proof { padding-top: clamp(40px, 6vw, 72px); }
+  .proof-title { font-size: clamp(1.4rem, 2.6vw, 2rem); max-width: 30ch; margin-bottom: 18px; }
+  .proof figure { margin: 0; }
+  .shot { display: block; border-radius: var(--db-radius-lg); }
   .shot img { display: block; width: 100%; height: auto; border-radius: var(--db-radius-lg); border: 1px solid var(--db-border); box-shadow: var(--db-shadow); }
+  .proof figcaption { margin-top: 10px; }
+  .phone-only { display: none; }
+  @media (max-width: 640px) {
+    .shot img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 46% 0; }
+    .phone-only { display: inline; }
+  }
 
   /* Editorial rows: the heading sits in a narrow left column, a hairline runs across the full row. */
   .row { display: grid; gap: 12px 56px; padding-top: 28px; margin-top: 88px; position: relative; }
   .row::before { content: ""; position: absolute; top: 0; left: var(--gutter); right: var(--gutter); border-top: 1px solid var(--db-border); }
   @media (min-width: 1000px) { .row { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); } }
   .row h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0; }
+  .side-note { font-size: .98rem; margin: 10px 0 0; max-width: 32ch; }
+
+  .paths { display: grid; gap: 32px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+  .path h3 { font-size: 1.3rem; margin-bottom: 10px; }
+  .path ul { margin: 0; padding-left: 1.2em; color: var(--db-text-2); }
+  .path li { margin-bottom: 6px; max-width: 44ch; }
+  .path .cmd { margin: 16px 0 0; }
+  .cmd code { white-space: pre-wrap; word-break: break-all; }
+
+  .trust { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 32px; }
+  .trust div { padding: 12px 0 14px; border-top: 1px solid var(--db-border); }
+  .trust dt { font-weight: 700; margin-bottom: 4px; }
+  .trust dd { margin: 0; color: var(--db-text-2); font-size: .98rem; max-width: 44ch; }
 
   .grid-lines { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
   .grid-lines div { padding: 4px 24px 26px 0; }
@@ -145,5 +266,4 @@ const compare = [
 
   .host { max-width: 760px; }
   .host .muted { margin-top: 0; }
-  .cmd code { white-space: pre-wrap; word-break: break-all; }
 </style>

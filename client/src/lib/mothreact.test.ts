@@ -18,6 +18,10 @@ describe('moth reactions', () => {
     expect(reactionMoth('mark', true)).toBe('rosie')
     expect(reactionMoth(undefined, true)).toBe('dusk')
   })
+  it('preserves the meaning of all eight Rosie reactions at chat size', () => {
+    const drawings = MOTH_REACTIONS.map(({ token }) => mothReactionSvg(token, 20, 'rosie', false))
+    expect(new Set(drawings).size).toBe(8)
+  })
   it('draws an svg for tokens only', () => {
     expect(mothReactionSvg(':moth-hi:', 20, undefined, false)?.startsWith('<svg')).toBe(true)
     expect(mothReactionSvg(':pog:', 20, undefined, false)).toBeNull()
