@@ -20,7 +20,7 @@
 .own .sub { color: var(--db-text-2); font-size: .92rem; margin: 0 0 12px; }
 .own ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
 .own li { position: relative; padding-left: 18px; font-size: .96rem; }
-.own li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 4px 4px 4px 1.5px; background: var(--db-accent); }
+.own li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 4px 4px 4px 1.5px; background: var(--db-poster); box-shadow: inset 0 0 0 1px var(--db-poster-ink); }
 .own .server li::before { background: var(--db-info); }
 .own .nobody li::before { background: transparent; border: 1.5px solid var(--db-text-3); }
 .own .nobody li { color: var(--db-text-2); }
@@ -29,7 +29,7 @@
 .flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; counter-reset: f; }
 @media (min-width: 900px) { .flow { grid-template-columns: repeat(5, 1fr); gap: 18px; } .flow.four { grid-template-columns: repeat(4, 1fr); } }
 .flow li { counter-increment: f; position: relative; background: var(--db-surface); border: 1px solid var(--db-border); border-radius: var(--db-radius); padding: 14px 16px 14px; }
-.flow li::before { content: counter(f); display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 10px 10px 10px 3px; background: var(--db-accent); color: var(--db-accent-text); font: 600 .95rem var(--db-font-display); margin-bottom: 8px; }
+.flow li::before { content: counter(f); display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 10px 10px 10px 3px; background: var(--db-poster); color: var(--db-poster-ink); font: italic 850 1rem var(--db-font-display); font-variation-settings: "opsz" 144, "SOFT" 90, "WONK" 1; margin-bottom: 8px; }
 .flow li b { display: block; font-family: var(--db-font-display); font-weight: 600; font-size: 1.05rem; margin-bottom: 3px; }
 .flow li span { font-size: .92rem; color: var(--db-text-2); display: block; }
 @media (min-width: 900px) { .flow li:not(:last-child)::after { content: ""; position: absolute; right: -14px; top: 26px; width: 10px; height: 10px; border-top: 2px solid var(--db-text-3); border-right: 2px solid var(--db-text-3); transform: rotate(45deg); } }
@@ -42,10 +42,11 @@
 .svg-fig .mono { font-family: var(--db-font-mono); font-size: 12px; fill: var(--db-text-2); }
 .svg-fig .dim { fill: var(--db-text-2); }
 .svg-fig .box { fill: var(--db-surface-2); stroke: var(--db-border); stroke-width: 1; }
-.svg-fig .box.you { fill: var(--db-accent-soft); stroke: var(--db-accent); }
+.svg-fig .box.you { fill: var(--db-poster); stroke: var(--db-poster-ink); stroke-width: 1.5; }
+.svg-fig .on-poster { fill: var(--db-poster-ink); }
 .svg-fig .box.srv { fill: var(--db-surface); }
 .svg-fig .wire { stroke: var(--db-text-3); stroke-width: 1.5; fill: none; }
-.svg-fig .wire.a { stroke: var(--db-accent); }
+.svg-fig .wire.a { stroke: var(--db-poster); stroke-width: 2.5; }
 
 /* Mock "label" and warning cards */
 .mock { background: var(--db-surface); border: 1px solid var(--db-border); border-radius: var(--db-radius-lg); padding: 18px 20px; max-width: 560px; box-shadow: var(--db-shadow); }

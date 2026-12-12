@@ -16,7 +16,7 @@ const nav = [
   ['/developers/', 'Developers'],
   ['/faq', 'FAQ'],
 ];
-// poster: the header joins the coral Poster field of a full-poster opening (home page only).
+// Every page uses the coral Poster header (brand/BRAND.md); `poster` is kept for the home page's full poster.
 const { bare = false, poster = false } = Astro.props;
 const full = title === 'Decibel' ? 'Decibel' : `${title} - Decibel`;
 ---
@@ -43,9 +43,9 @@ const full = title === 'Decibel' ? 'Decibel' : `${title} - Decibel`;
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class={`site-header${bare ? ' bare' : ''}${poster ? ' poster' : ''}`}>
+    <header class={`site-header poster${bare ? ' bare' : ''}`}>
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="Decibel, home">{poster ? <span class="mark-tile"><Mark size={32} /></span> : <Mark size={30} />}<span class="wordmark">decibel</span></a>
+        <a class="brand" href="/" aria-label="Decibel, home"><span class="mark-tile"><Mark size={32} /></span><span class="wordmark">decibel</span></a>
         <nav aria-label="Main">
           <ul>
             {nav.map(([href, label]) => (
@@ -63,7 +63,7 @@ const full = title === 'Decibel' ? 'Decibel' : `${title} - Decibel`;
     <footer class="site-footer">
       <div class="wrap foot">
         <div class="foot-about">
-          <div class="foot-brand"><Mark size={26} /><span class="wordmark">decibel</span></div>
+          <div class="foot-brand"><span class="mark-tile"><Mark size={26} /></span><span class="wordmark">decibel</span></div>
           <p>Decibel is a free, open-source chat app with voice and screen sharing.</p>
           <p class="faint small">Free software under the AGPL-3.0. Made by one developer with Claude, an AI coding assistant, which wrote most of the code and this site. <a href="/faq#ai">More about that</a>.</p>
         </div>

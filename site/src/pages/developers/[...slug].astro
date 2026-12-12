@@ -1,6 +1,7 @@
 ---
 // Developer docs: one Markdown file per page in src/content/dev (index.md = /developers/).
 import Base from '../../layouts/Base.astro';
+import PosterStrip from '../../components/PosterStrip.astro';
 import { getCollection, render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -14,6 +15,13 @@ const i = pages.findIndex((p) => p.id === page.id);
 const next = pages[i + 1];
 ---
 <Base title={page.data.title} description={page.data.summary}>
+  {page.id === 'index' ? (
+    <PosterStrip eyebrow="Developers" title={page.data.title} lead={page.data.summary} facts={['No approval', 'No app store', 'The host decides what runs']} rosie="night-curious">
+      <div class="btn-row"><a class="btn ink" href="/developers/bots/">Build a bot</a><a class="btn ink-line" href="/developers/apps/">Build an app</a></div>
+    </PosterStrip>
+  ) : (
+    <PosterStrip eyebrow="Developers" title={page.data.title} lead={page.data.summary} />
+  )}
   <div class="wrap">
     <div class="dev-layout">
       <nav class="dev-nav" aria-label="Developer docs">
@@ -33,10 +41,6 @@ const next = pages[i + 1];
         )}
       </nav>
       <article class="dev-main">
-        <div class="page-head">
-          <h1>{page.data.title}</h1>
-          <p>{page.data.summary}</p>
-        </div>
         <div class="prose dev-prose"><Content /></div>
         {next && <p class="dev-next"><a href={href(next.id)}>Next: {next.data.title}</a></p>}
       </article>

@@ -13,6 +13,13 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.14.1',
+    date: '2026-12-12',
+    changes: [
+      'Fix: the profile editor said "No profileEffect" and "advanced profileEffect editor". It says "No effect" and "advanced effect editor" again.',
+    ],
+  },
+  {
     version: '0.14.0',
     date: '2026-12-12',
     big: true,

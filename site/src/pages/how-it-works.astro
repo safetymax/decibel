@@ -1,18 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
+import PosterStrip from '../components/PosterStrip.astro';
 import JoinFlow from '../components/diagrams/JoinFlow.astro';
 import Fingerprint from '../components/diagrams/Fingerprint.astro';
 import Identities from '../components/diagrams/Identities.astro';
 import ServerLabel from '../components/diagrams/ServerLabel.astro';
 import Effects from '../components/diagrams/Effects.astro';
 import Ownership from '../components/diagrams/Ownership.astro';
+const sections = [
+  ['who-holds-what', 'Who holds what'], ['joining', 'Joining a server'], ['fingerprint', 'The fingerprint check'],
+  ['identities', 'Many identities'], ['label', 'The server label'], ['effects', 'Profile effects'], ['private', 'Private messages'],
+];
 ---
 <Base title="How it works" description="How Decibel keeps your identity yours: joining, fingerprints, identities, server labels and safe profile effects.">
-  <div class="wrap">
-    <div class="page-head">
-      <h1>Simple ideas, shown in pictures</h1>
-      <p>Decibel has no company in the middle. Here is what that means in practice.</p>
-    </div>
+  <PosterStrip
+    eyebrow="No company in the middle"
+    title="How it works"
+    lead="Simple ideas, shown in pictures: who holds what, how joining is checked, and what a host can see."
+    facts={['Keys stay on your device', 'Hosts can read their channels', 'Private messages are end-to-end encrypted']}
+    rosie="night-voice"
+  >
+    <div class="btn-row"><a class="btn ink" href="/get-started">Get started</a><a class="btn ink-line" href="/faq">Read the FAQ</a></div>
+  </PosterStrip>
+  <div class="wrap hiw-layout">
+    <nav class="toc" aria-label="On this page">
+      <ol>
+        {sections.map(([id, t]) => (<li><a href={`#${id}`}>{t}</a></li>))}
+      </ol>
+    </nav>
+    <div class="hiw-main">
 
     <section class="section" id="who-holds-what">
       <h2>Who holds what</h2>
@@ -59,12 +75,24 @@ import Ownership from '../components/diagrams/Ownership.astro';
       <p>You do not even need a shared server: a friend link is enough. Compare a safety number once, and you know nobody sits in between.</p>
     </section>
 
-    <section class="section">
-      <div class="card" style="max-width:720px">
-        <h3>Ready to try it?</h3>
-        <p>The step-by-step guide takes about ten minutes.</p>
-        <div class="btn-row" style="margin-top:12px"><a class="btn primary" href="/get-started">Get started</a><a class="btn" href="/faq">Read the FAQ</a></div>
-      </div>
-    </section>
+    </div>
   </div>
+  <section class="strip poster-zone hiw-end" aria-labelledby="try-h">
+    <div class="wrap strip-in">
+      <div class="strip-copy">
+        <h2 class="strip-title" id="try-h">Ready to try it?</h2>
+        <p class="strip-lead">The step-by-step guide takes about ten minutes. You need the app and an invite from a friend.</p>
+        <div class="btn-row"><a class="btn ink" href="/get-started">Get started</a><a class="btn ink-line" href="/download">Get the desktop app</a></div>
+      </div>
+      <img class="strip-rosie" src="/rosie/night-hey.svg" alt="" aria-hidden="true" width="480" height="372" decoding="async" />
+    </div>
+  </section>
 </Base>
+<style is:global>
+  .hiw-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding-top: 28px; }
+  @media (min-width: 900px) { .hiw-layout { grid-template-columns: 220px minmax(0, 1fr); gap: 48px; } }
+  .hiw-main > .section:first-child { padding-top: 8px; }
+  .hiw-main .section { scroll-margin-top: 16px; }
+  .hiw-end { margin-top: 32px; margin-bottom: -64px; }
+  .hiw-end .strip-title { font-size: clamp(2.2rem, 5.5cqw, 4.2rem); }
+</style>

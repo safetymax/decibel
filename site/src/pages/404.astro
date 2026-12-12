@@ -1,18 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import PosterStrip from '../components/PosterStrip.astro';
 ---
 <Base title="Page not found · Decibel" description="This page doesn't exist.">
-  <section class="wrap lost">
-    <img class="lost-rosie" src="/rosie/night-curious.svg" alt="" aria-hidden="true" width="480" height="372" decoding="async" />
-    <h1>This page flew off</h1>
-    <p class="lead">Rosie looked everywhere. Maybe the link is old, or a letter went missing.</p>
-    <div class="btn-row"><a class="btn primary" href="/">Back to the start</a><a class="btn" href="/download">Get Decibel</a></div>
-  </section>
+  <PosterStrip title="This page flew off" lead="Rosie looked everywhere. Maybe the link is old, or a letter went missing." rosie="night-curious">
+    <div class="btn-row"><a class="btn ink" href="/">Back to the start</a><a class="btn ink-line" href="/download">Get Decibel</a></div>
+  </PosterStrip>
 </Base>
-<style>
-  .lost { padding: 56px 0 96px; display: grid; justify-items: center; text-align: center; gap: 12px; }
-  .lost-rosie { width: min(220px, 60vw); height: auto; }
-  h1 { margin: 8px 0 0; }
-  .lead { color: var(--db-text-2); max-width: 46ch; margin: 0; }
-  .btn-row { justify-content: center; }
-</style>

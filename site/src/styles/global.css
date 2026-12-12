@@ -201,3 +201,11 @@ details.faq summary::-webkit-details-marker { display: none; }
 details.faq summary::after { content: "+"; color: var(--db-accent); font-family: var(--db-font); font-size: 1.3rem; }
 details.faq[open] summary::after { content: "\2212"; }
 details.faq .prose { padding: 0 14px 6px; }
+
+/* "On this page" list beside long pages (host, how it works). */
+.toc { align-self: start; }
+@media (min-width: 900px) { .toc { position: sticky; top: 16px; } }
+.toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--db-border); }
+.toc a { display: block; padding: 6px 14px; color: var(--db-text-2); text-decoration: none; font-size: .95rem; }
+.toc a:hover { color: var(--db-text); background: var(--db-hover); }
+@media (max-width: 899px) { .toc ol { display: flex; flex-wrap: wrap; gap: 4px 0; border: 0; } .toc a { border: 1px solid var(--db-border); border-radius: var(--db-radius); margin-right: 8px; } }

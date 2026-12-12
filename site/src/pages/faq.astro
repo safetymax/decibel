@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PosterStrip from '../components/PosterStrip.astro';
 import { getCollection, render } from 'astro:content';
 
 const entries = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
@@ -8,11 +9,8 @@ const groups = [...new Set(entries.map((e) => e.data.group))].sort((a, b) => (OR
 const rendered = await Promise.all(entries.map(async (e) => ({ e, Content: (await render(e)).Content })));
 ---
 <Base title="FAQ" description="Answers about privacy, keys, backups, hosts and how Decibel compares to Discord, TeamSpeak and Matrix.">
+  <PosterStrip title="Questions, answered plainly" lead="If something here is not built yet, we say so." rosie="night-curious" />
   <div class="wrap">
-    <div class="page-head">
-      <h1>Questions, answered plainly</h1>
-      <p>If something here is not built yet, we say so.</p>
-    </div>
     {groups.map((g) => (
       <section class="section" style="padding-top:28px">
         <h2>{g}</h2>

@@ -316,10 +316,10 @@
     <h3>Profile effect {@render over('effect')}</h3>
     <p class="muted small">Effects play on your profile card. They can't run code, and anything that flashes is rejected. <Explain topic="flashCheck" size={13} /></p>
     <div class="presets">
-      <button class="preset" class:on={!profileEffect} onclick={() => setEffect(null)}><b>None</b><small class="faint">No profileEffect</small></button>
+      <button class="preset" class:on={!profileEffect} onclick={() => setEffect(null)}><b>None</b><small class="faint">No effect</small></button>
       {#each PRESETS as pr (pr.name)}<button class="preset" class:on={profileEffect && JSON.stringify(profileEffect) === JSON.stringify(pr.def)} onclick={() => setEffect(pr.def)}><b>{pr.name}</b><small class="faint">{pr.description}</small></button>{/each}
     </div>
-    <button class="link" onclick={() => { advanced = !advanced; effectText = profileEffect ? JSON.stringify(profileEffect, null, 2) : '' }}>{advanced ? 'Hide' : 'Show'} advanced profileEffect editor (JSON)</button>
+    <button class="link" onclick={() => { advanced = !advanced; effectText = profileEffect ? JSON.stringify(profileEffect, null, 2) : '' }}>{advanced ? 'Hide' : 'Show'} advanced effect editor (JSON)</button>
     {#if advanced}<textarea class="input mono" rows="10" bind:value={effectText} oninput={() => { try { set('effect', effectText.trim() ? JSON.parse(effectText) : null) } catch { /* keep typing */ } }}></textarea>{/if}
 
     {#each problems as p}<p class="error-text">{p}</p>{/each}
