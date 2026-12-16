@@ -1,3 +1,5 @@
+<p align="center"><img alt="decibel: self-hosted voice and chat. Your server. Your sound." src=".github/assets/banner.png" width="820"></p>
+
 # Decibel
 
 Chat, voice and screen share for friend groups and communities, on a server you run yourself.
